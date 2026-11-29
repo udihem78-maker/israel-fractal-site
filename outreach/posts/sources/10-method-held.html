@@ -5,28 +5,28 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { width:1200px; height:1200px; background:#0a0908; color:#f8f4ea; font-family:'Inter',sans-serif;
+  body { width:1200px; height:1200px; background:#f4efe3; color:#15130f; font-family:'Inter',sans-serif;
          display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
   body::before { content:""; position:absolute; inset:0;
-    background: radial-gradient(ellipse at 50% 30%, rgba(63,96,19,0.14) 0%, transparent 55%); }
+    background: radial-gradient(ellipse at 50% 30%, rgba(63,96,19,0.12) 0%, transparent 55%); }
   .top { padding:80px 70px 20px; text-align:center; direction:rtl; position:relative; z-index:1; }
-  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:76px; color:#f8f4ea; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:76px; color:#15130f; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
   .hook .green { color:#3f6013; }
-  .sub-hook { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.28em; color:#a89e94; text-transform:uppercase; margin-top:20px; direction:ltr; }
+  .sub-hook { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.28em; color:#5a524b; text-transform:uppercase; margin-top:20px; direction:ltr; }
   .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:10px 70px; position:relative; z-index:1; direction:rtl; }
-  .rows { display:flex; flex-direction:column; gap:16px; max-width:1020px; margin:0 auto; direction:ltr; }
-  .row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; align-items:center; padding:14px 18px; border-bottom:1px solid rgba(248,244,234,0.08); }
-  .row .date { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.14em; color:#a89e94; }
+  .rows { display:flex; flex-direction:column; gap:0; max-width:1020px; margin:0 auto; direction:ltr; }
+  .row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; align-items:center; padding:14px 18px; border-bottom:1px solid rgba(21,19,15,0.08); }
+  .row .date { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.14em; color:#5a524b; }
   .row .predicted { font-family:'Playfair Display',serif; font-weight:900; font-size:32px; color:#9a1818; text-align:center; letter-spacing:-0.02em; }
-  .row .actual { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:22px; color:#f8f4ea; direction:rtl; text-align:right; }
+  .row .actual { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:22px; color:#15130f; direction:rtl; text-align:right; }
   .row .check { font-family:'Playfair Display',serif; font-weight:900; font-size:40px; color:#3f6013; text-align:center; }
-  .header-row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; padding:0 18px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.22em; color:#70645c; text-transform:uppercase; border-bottom:2px solid #3f6013; direction:ltr; }
+  .header-row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; padding:0 18px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.22em; color:#8e8680; text-transform:uppercase; border-bottom:2px solid #3f6013; direction:ltr; }
   .header-row > div:nth-child(3) { text-align:right; }
-  .score-line { margin-top:28px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:0.24em; color:#f8f4ea; text-transform:uppercase; direction:ltr; }
+  .score-line { margin-top:28px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:0.24em; color:#15130f; text-transform:uppercase; direction:ltr; }
   .score-line strong { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:#3f6013; font-size:36px; vertical-align:middle; margin:0 10px; }
   .act { background:#3f6013; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
   .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#70645c; letter-spacing:0.2em; text-transform:uppercase; background:#06050a; direction:ltr; }
+  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#8e8680; letter-spacing:0.2em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
 </style></head>
 <body>
 <div class="top">

@@ -1,105 +1,206 @@
-# Post Kit — Hemli / Israel Fractal
+# Post Kit · Hemli / Israel Fractal
 
-Five square 1200×1200 cards for LinkedIn, X, Facebook, Instagram.
-Netflix-doc aesthetic. No AI slop. Serif typography, deep ink, single accent in blood red.
+**10 פוסטים · 1200×1200 · ללינקדאין · X · פייסבוק · אינסטגרם.**
+
+- פוסטים 01—07 · **אסתטיקה כהה** · Netflix-doc · דיו #0a0908 · הכתב של המשבר
+- פוסטים 08—10 · **אסתטיקה בהירה** · נייר #f4efe3 · הכתב של האימות
+
+---
 
 ## Files
 
-| # | File | Hook |
-|---|------|------|
-| 1 | `01-hero.png` | F = 0.6 — the headline number |
-| 2 | `02-friction.png` | R = ↑232× — the bureaucracy, not the budget |
-| 3 | `03-segments.png` | 27× wider than OECD — segments bar |
-| 4 | `04-10trillion.png` | ₪10 trillion — the transfer |
-| 5 | `05-omega.png` | Ω = 0.73106 — the phase transition |
+| # | File | Hook | Theme |
+|---|------|------|---|
+| 01 | `01-hero.png` | "אתה לא מטורף." | כהה · משבר |
+| 02 | `02-friction.png` | "אומרים לך 'אין תקציב'. שיקרו." | כהה · משבר |
+| 03 | `03-segments.png` | "אתה גר באותה מדינה שבה בדואי חי פי 27 גרוע ממתנחל" | כהה · משבר |
+| 04 | `04-10trillion.png` | "גנבו ממך מיליון ורבע שקל." | כהה · משבר |
+| 05 | `05-omega.png` | "זה התחיל ב־2016." | כהה · משבר |
+| 06 | `06-coalition.png` | "אל תגיד 'אין פתרון'. יש אחד." | כהה · פתרון |
+| 07 | `07-results.png` | "זאת לא עוד תיאוריה. תחליף אותה אם לא עבדה." | כהה · התחייבות |
+| 08 | `08-prediction-held.png` | "חזינו 67. התממש 67." | בהיר · אימות |
+| 09 | `09-qatar-collapsed.png` | "'הבחירות נגנבו.' לא." | בהיר · אימות |
+| 10 | `10-method-held.png` | "11 ימים מראש. כל תחזית התממשה." | בהיר · אימות |
 
-## Captions (paste below the image)
+---
 
-### 01 — Hero
+## סדר הפצה מומלץ
+
+**גל 1 · המשבר (ימי חול · בוקר):**  
+01 → 02 → 04 → 03 → 05 — יום־יום, בוקר, לינקדאין + X.
+
+**גל 2 · הפתרון (ערב · שבת):**  
+06 → 07 — ערב של ויכוח, שבת של השלמה.
+
+**גל 3 · האימות (אחרי 30 יום · פתיחת שבוע):**  
+10 (הוא הרמת המחסום) → 08 (המתמטיקה) → 09 (הדחיה).
+
+---
+
+## Captions (העתק-הדבק מתחת לתמונה)
+
+### 01 — אתה לא מטורף
 ```
-Israel 1948: F = 100.
-Israel 2026: F = 0.6.
+אתה לא מטורף.
+7 מיליון ישראלים מרגישים את זה גם.
 
-Not opinion. Measurement.
-125,000 points. 40 primary sources. MIT.
+F של מדינת ישראל:
+1948 = 100.
+2026 = 0.6.
 
-F = D · U / R
-Decision throughput × Utility capture / Friction.
+ככה המדינה שהוריך קיבלו משווה למדינה שלך.
+לא דעה. מדידה. 125,000 נקודות · 40 מקורות · MIT.
 
-Full: israel-fractal.hemligroups.com
-E.N.H. · Falsifiable by design.
-```
-
-### 02 — Friction
-```
-Friction grew 232× in 78 years.
-
-The budget tripled.
-The bureaucracy multiplied by 232.
-That is the gap.
-
-Decisions are made.
-They don't reach citizens.
-
-Full: israel-fractal.hemligroups.com
-```
-
-### 03 — Segments
-```
-One country. 23 segments. F from 1 to 27.
-
-A settler lives in a state that works 27× better
-than the Bedouin in an unrecognized village.
-
-Not inequality of outcomes.
-Inequality of state function.
-
-Full: israel-fractal.hemligroups.com
+israel-fractal.hemligroups.com
+E.N.H. · Falsifiable by design
 ```
 
-### 04 — ₪10T
+### 02 — אומרים לך "אין תקציב"
 ```
-₪10 trillion missing from the vulnerable.
-78 years. 5× annual GDP.
-₪1.25 million per vulnerable citizen.
+אומרים לך "אין תקציב". שיקרו.
 
-Not loss. Transfer.
-From widows, children, elderly, disabled
-to a concentrated upper 5%.
+התקציב גדל פי 3 בין 1948 ל־2026.
+הביורוקרטיה גדלה פי 232.
 
-Full: israel-fractal.hemligroups.com
+הכסף מגיע. הוא פשוט לא יוצא מהצד השני.
+
+שלח לכל מי שאומר לך "אין פתרון".
+israel-fractal.hemligroups.com
 ```
 
-### 05 — Ω
+### 03 — 27× שונים
 ```
-Ω = e / (1 + e) = 0.73106
-The Hemli Point — phase transition threshold.
+אתה גר באותה מדינה שבה
+בדואי חי פי 27 גרוע יותר
+ממתנחל ברמת מגדלת.
 
-2015: F = 0.84 — above the line.
-2016: F = 0.67 — crossed. Cascade began.
-2026: F = 0.075 — ten years of free fall.
+אותה אזרחות. אותם דרכונים. 27× הבדל במדינה.
 
-Falsifiable: when F > 0.73106 sustained, the thesis is refuted.
-That is the test.
-
-E.N.H. · Full paper: israel-fractal.hemligroups.com
+אין "ישראל אחת". יש 23 ישראלות מקבילות.
+israel-fractal.hemligroups.com
 ```
+
+### 04 — ₪10 טריליון
+```
+גנבו ממך מיליון ורבע שקל.
+78 שנה. ברור מי. ברור לאן.
+
+₪10 טריליון חסרים מהאוכלוסייה הפגיעה.
+= ₪1,250,000 לכל אלמנה, יתום, קשיש, נכה.
+
+לא אובדן. העברה.
+מ־5% העליונים המרוכזים.
+
+שתף. חייבים לפרסם את זה.
+israel-fractal.hemligroups.com
+```
+
+### 05 — 2016
+```
+אתה חושב שזה היה תמיד ככה.
+זה התחיל ב־2016.
+
+2015: F = 0.84 — מעל הסף.
+2016: F = 0.67 — חצינו. הקסקאדה החלה.
+2026: F = 0.06 — 10 שנות שקיעה.
+
+Ω = 0.73106 — זה הסף.
+הקסקאדה לא "קרתה". היא נוסחה.
+
+ציין "2016" בכל ויכוח הבא. שאלו — תסביר.
+israel-fractal.hemligroups.com
+```
+
+### 06 — הקואליציה היחידה
+```
+אל תגיד "אין פתרון". יש אחד. הוא לא נוח.
+
+אייזנקוט (22) + לפיד (20) + בנט (13) +
+גולן (8) + ליברמן (7) + גנץ (6) = 76
++ רע"ם תמיכה חיצונית (5) = 81
+
+זאת הממשלה היחידה שהמתמטיקה מאפשרת.
+
+שלח לנבחר שלך. דרוש את זה בלבד.
+israel-fractal.hemligroups.com
+```
+
+### 07 — המבחן הפלסיפיקטיבי
+```
+זאת לא עוד תיאוריה.
+תחליף אותה אם היא לא עבדה.
+
+אם תוך 24 חודשים ה־F של ישראל
+לא יחצה את סף Ω — אני מודה שטעיתי.
+
+זה המבחן שאני מציב למחקר שלי עצמו.
+Falsifiable by design.
+
+הירשם למייל הרבעוני. נבחן יחד.
+israel-fractal.hemligroups.com
+```
+
+### 08 — 67 = 67
+```
+חזינו 67. התממש 67.
+סטייה: 0 מנדטים. 11 ימים מראש.
+
+27 באוקטובר 2026 · Hemli: "תרחיש 05 = 67 מנדטים"
+7 בנובמבר 2026 · הרצוג: מנדט לאייזנקוט · 67 ח"כ המליצו
+
+זאת לא תיאוריה. זאת מדידה.
+
+שלח למי שאמר "זאת סתם תיאוריה".
+israel-fractal.hemligroups.com
+```
+
+### 09 — הטענה הקטארית נפסלת
+```
+"הבחירות נגנבו." לא.
+
+26 יום של שתיקה מהשב"כ.
+משטרה (26.11): לא ממליצה לפתוח תיק פלילי.
+סולברג: "ממצאים לא יבטלו את תוצאות הבחירות."
+
+T1 · מימון קטארי: 2.1 → 0.3
+T3 · ₪10K פעילים: 1.68 → 0.2
+T4 · ח"כ ספציפי: 0.04 → 0
+
+ככה טענה קורסת כשבודקים אותה.
+
+שלח למי שדיבר על "הפיכה".
+israel-fractal.hemligroups.com
+```
+
+### 10 — 5/5 תחזיות
+```
+11 ימים מראש. כל תחזית התממשה.
+
+27.10 · 67 מנדטים לאופוזיציה → ✓ 7.11 · 67 ח"כ המליצו
+27.10 · תרחיש 05 · ✓ הרצוג מטיל מנדט
+27.10 · אף גוש ל־61 · ✓ אושר בתוצאות
+03.11 · T1 הקטארית ↓ · ✓ 26.11 · משטרה לא לפתוח
+03.11 · T8 לשכת ר"מ ↑ · ✓ מקור המודיעין נחשף
+
+Prediction accuracy: 5 / 5
+
+תן לזה 2026. דברים ייחזו מראש.
+israel-fractal.hemligroups.com
+```
+
+---
 
 ## Rendering
 
-Source HTML in `sources/`. Regenerate with:
+מקור HTML ב־`sources/`. ליצירה מחדש:
 
+```bash
+cd /tmp/claude-0/.../scratchpad
+node render-posts.mjs
 ```
-cd /home/user/israel-fractal-site/outreach/posts
-node /tmp/.../scratchpad/render-posts.mjs
-```
 
-Requires Playwright + Chromium at `/opt/pw-browsers/chromium-1194/`.
+דרוש Playwright + Chromium ב־`/opt/pw-browsers/chromium-1243/`.
 
-## Posting order
+---
 
-Post 1 → wait 24h → Post 2 → wait 24h → ...
-Each one is a thesis statement. Don't stack.
-Each one links to the full site.
-
-E.N.H. · H = R ↔ E ↔ O · Falsifiable by design
+**E.N.H. · F = D · U / R · Falsifiable by design**
