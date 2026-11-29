@@ -8,29 +8,34 @@
   body { width:1200px; height:1200px; background:#f4efe3; color:#15130f; font-family:'Inter',sans-serif;
          display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
   body::before { content:""; position:absolute; inset:0;
-    background: radial-gradient(ellipse at 50% 30%, rgba(63,96,19,0.12) 0%, transparent 55%); }
-  .top { padding:80px 70px 20px; text-align:center; direction:rtl; position:relative; z-index:1; }
-  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:76px; color:#15130f; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
+    background: radial-gradient(ellipse at 50% 28%, rgba(63,96,19,0.14) 0%, transparent 55%); }
+  .top { padding:68px 70px 14px; text-align:center; direction:rtl; position:relative; z-index:1; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:72px; color:#15130f; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
   .hook .green { color:#3f6013; }
-  .sub-hook { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.28em; color:#5a524b; text-transform:uppercase; margin-top:20px; direction:ltr; }
-  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:10px 70px; position:relative; z-index:1; direction:rtl; }
-  .rows { display:flex; flex-direction:column; gap:0; max-width:1020px; margin:0 auto; direction:ltr; }
-  .row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; align-items:center; padding:14px 18px; border-bottom:1px solid rgba(21,19,15,0.08); }
-  .row .date { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.14em; color:#5a524b; }
-  .row .predicted { font-family:'Playfair Display',serif; font-weight:900; font-size:32px; color:#9a1818; text-align:center; letter-spacing:-0.02em; }
-  .row .actual { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:22px; color:#15130f; direction:rtl; text-align:right; }
-  .row .check { font-family:'Playfair Display',serif; font-weight:900; font-size:40px; color:#3f6013; text-align:center; }
-  .header-row { display:grid; grid-template-columns: 180px 120px 1fr 80px; gap:16px; padding:0 18px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.22em; color:#8e8680; text-transform:uppercase; border-bottom:2px solid #3f6013; direction:ltr; }
+  .sub-hook { font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:0.26em; color:#5a524b; text-transform:uppercase; margin-top:16px; direction:ltr; }
+  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 70px; position:relative; z-index:1; direction:rtl; }
+  .rows { display:flex; flex-direction:column; gap:0; max-width:1000px; margin:0 auto; direction:ltr; }
+  .row { display:grid; grid-template-columns: 110px 100px 1fr 60px; gap:14px; align-items:center; padding:10px 16px; border-bottom:1px solid rgba(21,19,15,0.08); }
+  .row .date { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.14em; color:#5a524b; }
+  .row .predicted { font-family:'Playfair Display',serif; font-weight:900; font-size:26px; color:#9a1818; text-align:center; letter-spacing:-0.02em; }
+  .row .actual { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:19px; color:#15130f; direction:rtl; text-align:right; }
+  .row .check { font-family:'Playfair Display',serif; font-weight:900; font-size:34px; color:#3f6013; text-align:center; }
+  .header-row { display:grid; grid-template-columns: 110px 100px 1fr 60px; gap:14px; padding:0 16px 10px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.22em; color:#8e8680; text-transform:uppercase; border-bottom:2px solid #3f6013; direction:ltr; }
   .header-row > div:nth-child(3) { text-align:right; }
-  .score-line { margin-top:28px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:18px; letter-spacing:0.24em; color:#15130f; text-transform:uppercase; direction:ltr; }
-  .score-line strong { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:#3f6013; font-size:36px; vertical-align:middle; margin:0 10px; }
-  .act { background:#3f6013; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
-  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#8e8680; letter-spacing:0.2em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
+  .score-line { margin-top:18px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.22em; color:#15130f; text-transform:uppercase; direction:ltr; }
+  .score-line strong { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:#3f6013; font-size:32px; vertical-align:middle; margin:0 8px; }
+  .pitch-box { background:rgba(63,96,19,0.08); border:1px solid rgba(63,96,19,0.35); padding:18px 28px; margin:20px auto 0; max-width:900px; direction:rtl; }
+  .pitch-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.3em; color:#3f6013; text-transform:uppercase; margin-bottom:8px; direction:ltr; text-align:center; }
+  .pitch-line { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:24px; color:#15130f; line-height:1.3; text-align:center; direction:rtl; }
+  .pitch-line strong { color:#3f6013; }
+  .act { background:#3f6013; padding:28px 40px 24px; text-align:center; direction:rtl; position:relative; z-index:2; }
+  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:38px; color:#ffffff; line-height:1.15; direction:rtl; }
+  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:rgba(255,255,255,0.95); margin-top:10px; direction:ltr; }
+  .meta { padding:14px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:20px; color:#8e8680; letter-spacing:0.18em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
 </style></head>
 <body>
 <div class="top">
-  <div class="hook">11 ימים מראש.<br><span class="green">כל תחזית התממשה.</span></div>
+  <div class="hook">ב־31 יום האלה חזיתי <span class="green">5 דברים.</span><br>כולם קרו.</div>
   <div class="sub-hook">The research · 27 Oct → 28 Nov · validation ledger</div>
 </div>
 <div class="middle">
@@ -45,9 +50,14 @@
     <div class="row"><div class="date">3 Nov</div><div class="predicted">T8 ↑</div><div class="actual">מקור מודיעין: לשכת ראש הממשלה</div><div class="check">✓</div></div>
   </div>
   <div class="score-line">Prediction accuracy: <strong>5 / 5</strong></div>
+  <div class="pitch-box">
+    <div class="pitch-label">What I actually do</div>
+    <div class="pitch-line">אני לא מנחש. אני מודד. מתודולוגיה פתוחה שאפשר להפעיל על <strong>כל שאלה</strong> — פוליטיקה, כלכלה, מגזר.</div>
+  </div>
 </div>
 <div class="act">
-  <div class="cta">תן לזה 2026. דברים ייחזו מראש.</div>
+  <div class="cta">יש שאלה שחשוב לך? אני אנתח אותה.</div>
+  <div class="email">enh@hemligroups.com</div>
 </div>
-<div class="meta">E.N.H.  ·  Falsifiable by design  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
 </body></html>

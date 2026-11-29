@@ -9,43 +9,50 @@
          display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
   body::before { content:""; position:absolute; inset:0;
     background: radial-gradient(ellipse at 50% 25%, rgba(200,173,107,0.20) 0%, transparent 55%); }
-  .top { padding:85px 70px 20px; text-align:center; direction:rtl; position:relative; z-index:1; }
-  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:100px; color:#15130f; line-height:1; letter-spacing:-0.02em; direction:rtl; }
-  .hook .strike { color:#8e8680; text-decoration:line-through; text-decoration-color:#9a1818; text-decoration-thickness:6px; }
-  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:40px; color:#b8863a; line-height:1.1; margin-top:28px; direction:rtl; }
+  .top { padding:70px 70px 14px; text-align:center; direction:rtl; position:relative; z-index:1; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:78px; color:#15130f; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
+  .hook .fade { color:#8e8680; text-decoration:line-through; text-decoration-color:#9a1818; text-decoration-thickness:5px; }
+  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:30px; color:#5a524b; line-height:1.2; margin-top:22px; direction:rtl; }
   .middle { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 70px; position:relative; z-index:1; direction:rtl; text-align:center; }
-  .verdict-row { font-family:'IBM Plex Mono',monospace; font-size:17px; letter-spacing:0.22em; color:#b8863a; text-transform:uppercase; margin-bottom:12px; direction:ltr; }
-  .verdict { font-family:'Playfair Display',serif; font-weight:900; font-size:88px; color:#15130f; line-height:1.1; margin-bottom:36px; direction:rtl; }
+  .verdict-row { font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:0.22em; color:#b8863a; text-transform:uppercase; margin-bottom:10px; direction:ltr; }
+  .verdict { font-family:'Playfair Display',serif; font-weight:900; font-size:66px; color:#15130f; line-height:1.1; margin-bottom:28px; direction:rtl; }
   .verdict .red { color:#9a1818; }
-  .score-grid { display:flex; justify-content:center; gap:60px; direction:ltr; }
-  .score { display:flex; flex-direction:column; align-items:center; gap:6px; }
-  .score .label { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.18em; color:#5a524b; text-transform:uppercase; }
-  .score .value { font-family:'Playfair Display',serif; font-weight:900; font-size:72px; letter-spacing:-0.02em; }
-  .score .arrow { font-family:'IBM Plex Mono',monospace; font-size:17px; color:#8e8680; }
+  .score-grid { display:flex; justify-content:center; gap:50px; direction:ltr; margin-bottom:12px; }
+  .score { display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .score .label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.18em; color:#5a524b; text-transform:uppercase; }
+  .score .value { font-family:'Playfair Display',serif; font-weight:900; font-size:58px; letter-spacing:-0.02em; line-height:1; }
+  .score .arrow { font-family:'IBM Plex Mono',monospace; font-size:15px; color:#8e8680; }
   .score .before { color:#8e8680; text-decoration:line-through; text-decoration-color:#9a1818; text-decoration-thickness:3px; }
   .score .after { color:#3f6013; }
-  .explain { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-style:italic; font-size:30px; color:#15130f; line-height:1.3; max-width:980px; margin:32px auto 0; direction:rtl; }
-  .act { background:#c8ad6b; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
-  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#15130f; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#8e8680; letter-spacing:0.2em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
+  .pitch-box { background:rgba(200,173,107,0.14); border:1px solid rgba(184,134,58,0.4); padding:20px 28px; margin:22px auto 0; max-width:900px; direction:rtl; }
+  .pitch-label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.3em; color:#b8863a; text-transform:uppercase; margin-bottom:10px; direction:ltr; text-align:center; }
+  .pitch-line { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:26px; color:#15130f; line-height:1.3; text-align:center; direction:rtl; }
+  .pitch-line strong { color:#b8863a; }
+  .act { background:#c8ad6b; padding:28px 40px 24px; text-align:center; direction:rtl; position:relative; z-index:2; }
+  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:38px; color:#15130f; line-height:1.15; direction:rtl; }
+  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:#15130f; margin-top:10px; direction:ltr; }
+  .meta { padding:14px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:20px; color:#8e8680; letter-spacing:0.18em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
 </style></head>
 <body>
 <div class="top">
-  <div class="hook"><span class="strike">"הבחירות נגנבו."</span></div>
-  <div class="sub-hook">משטרה · סולברג · 26 יום של שתיקה.</div>
+  <div class="hook">מה שנקרא <span class="fade">"קטאר-גייט"</span><br>— נפסל.</div>
+  <div class="sub-hook">30 יום של חקירה. 0 ראיות. הטענה שאני דירגתי 2.1 מתוך 10 — התאמתה כ־0.3.</div>
 </div>
 <div class="middle">
   <div class="verdict-row">Verdict · Nov 26, 2026</div>
-  <div class="verdict">הטענה הקטארית — <span class="red">נפסלת.</span></div>
   <div class="score-grid">
     <div class="score"><div class="label">T1 · Qatari funding</div><div class="value before">2.1</div><div class="arrow">↓</div><div class="value after">0.3</div></div>
-    <div class="score"><div class="label">T3 · ₪10K activists</div><div class="value before">1.68</div><div class="arrow">↓</div><div class="value after">0.2</div></div>
+    <div class="score"><div class="label">T3 · ₪10K cash</div><div class="value before">1.68</div><div class="arrow">↓</div><div class="value after">0.2</div></div>
     <div class="score"><div class="label">T4 · MK transfer</div><div class="value before">0.04</div><div class="arrow">↓</div><div class="value after">0</div></div>
   </div>
-  <div class="explain">4.5/10 ל־2.5 ל־0.3. ככה טענה קורסת כשבודקים אותה.</div>
+  <div class="pitch-box">
+    <div class="pitch-label">What I actually do</div>
+    <div class="pitch-line">אני מדרג טענות ציבוריות לפי ראיות. לא דעה, לא הדהוד.<br><strong>ניתוח שלא מחזיק טובה לאף צד.</strong></div>
+  </div>
 </div>
 <div class="act">
-  <div class="cta">שלח למי שדיבר על "הפיכה".</div>
+  <div class="cta">יש טענה שאתה רוצה שאבדוק? דבר אליי.</div>
+  <div class="email">enh@hemligroups.com</div>
 </div>
-<div class="meta">E.N.H.  ·  Falsifiable by design  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
 </body></html>

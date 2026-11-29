@@ -8,39 +8,46 @@
   body { width:1200px; height:1200px; background:#f4efe3; color:#15130f; font-family:'Inter',sans-serif;
          display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
   body::before { content:""; position:absolute; inset:0;
-    background: radial-gradient(ellipse at 50% 35%, rgba(63,96,19,0.14) 0%, transparent 55%); }
-  .top { padding:90px 70px 20px; text-align:center; direction:rtl; position:relative; z-index:1; }
-  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:110px; color:#15130f; line-height:1; letter-spacing:-0.02em; direction:rtl; }
+    background: radial-gradient(ellipse at 50% 30%, rgba(63,96,19,0.14) 0%, transparent 55%); }
+  .top { padding:72px 70px 16px; text-align:center; direction:rtl; position:relative; z-index:1; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:88px; color:#15130f; line-height:1.05; letter-spacing:-0.02em; direction:rtl; }
   .hook .green { color:#3f6013; }
-  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:40px; color:#5a524b; line-height:1.1; margin-top:28px; direction:rtl; }
+  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:32px; color:#5a524b; line-height:1.15; margin-top:20px; direction:rtl; }
   .middle { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 70px; position:relative; z-index:1; direction:ltr; text-align:center; }
-  .equation { display:flex; justify-content:center; align-items:baseline; gap:50px; margin-bottom:32px; direction:ltr; }
-  .side { display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .side .n { font-family:'Playfair Display',serif; font-weight:900; font-size:260px; color:#3f6013; line-height:0.9; letter-spacing:-0.03em; }
-  .side .lb { font-family:'IBM Plex Mono',monospace; font-size:17px; letter-spacing:0.22em; color:#5a524b; text-transform:uppercase; }
-  .side .date { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.14em; color:#8e8680; }
-  .equals { font-family:'Playfair Display',serif; font-weight:900; font-size:160px; color:#15130f; align-self:center; }
-  .verdict { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-style:italic; font-size:44px; color:#15130f; line-height:1.3; margin-top:24px; direction:rtl; }
-  .verdict .green { color:#3f6013; font-style:normal; font-weight:900; }
-  .act { background:#3f6013; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
-  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#8e8680; letter-spacing:0.2em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
+  .equation { display:flex; justify-content:center; align-items:baseline; gap:48px; margin-bottom:28px; direction:ltr; }
+  .side { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .side .n { font-family:'Playfair Display',serif; font-weight:900; font-size:220px; color:#3f6013; line-height:0.9; letter-spacing:-0.03em; }
+  .side .lb { font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:0.22em; color:#5a524b; text-transform:uppercase; }
+  .side .date { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.14em; color:#8e8680; }
+  .equals { font-family:'Playfair Display',serif; font-weight:900; font-size:140px; color:#15130f; align-self:center; }
+  .pitch-box { background:rgba(63,96,19,0.08); border:1px solid rgba(63,96,19,0.35); padding:22px 28px; margin:16px auto 0; max-width:900px; direction:rtl; }
+  .pitch-label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.3em; color:#3f6013; text-transform:uppercase; margin-bottom:10px; direction:ltr; text-align:center; }
+  .pitch-line { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:28px; color:#15130f; line-height:1.3; text-align:center; direction:rtl; }
+  .pitch-line strong { color:#3f6013; }
+  .act { background:#3f6013; padding:28px 40px 24px; text-align:center; direction:rtl; position:relative; z-index:2; }
+  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:40px; color:#ffffff; line-height:1.15; direction:rtl; }
+  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:rgba(255,255,255,0.95); margin-top:10px; direction:ltr; }
+  .meta { padding:14px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:20px; color:#8e8680; letter-spacing:0.18em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
 </style></head>
 <body>
 <div class="top">
-  <div class="hook">חזינו <span class="green">67</span>.<br>התממש <span class="green">67</span>.</div>
-  <div class="sub-hook">סטייה: 0 מנדטים. 11 ימים מראש.</div>
+  <div class="hook">לפני חודש <span class="green">גחכו עלי.</span><br>היום זה היסטוריה.</div>
+  <div class="sub-hook">ב־27.10 אמרתי: 67 מנדטים. 11 ימים אחרי — הרצוג הטיל מנדט עם 67 ח"כ.</div>
 </div>
 <div class="middle">
   <div class="equation">
-    <div class="side"><div class="n">67</div><div class="lb">Predicted</div><div class="date">Oct 27, 2026</div></div>
+    <div class="side"><div class="n">67</div><div class="lb">Predicted</div><div class="date">Oct 27</div></div>
     <div class="equals">=</div>
-    <div class="side"><div class="n">67</div><div class="lb">Reality</div><div class="date">Nov 7, 2026</div></div>
+    <div class="side"><div class="n">67</div><div class="lb">Reality</div><div class="date">Nov 7</div></div>
   </div>
-  <div class="verdict">זאת לא תיאוריה. <span class="green">זאת מדידה.</span></div>
+  <div class="pitch-box">
+    <div class="pitch-label">What I actually do</div>
+    <div class="pitch-line">אני מודד מערכות שלטון. מתודולוגיה פתוחה, פלסיפיקטיבית, <strong>עובדת</strong>.<br>אותה שיטה אפשר להפעיל על חברה, מדיניות, או ענף.</div>
+  </div>
 </div>
 <div class="act">
-  <div class="cta">שלח למי שאמר "זאת סתם תיאוריה".</div>
+  <div class="cta">שאל אותי שאלה אחת. אני אנתח.</div>
+  <div class="email">enh@hemligroups.com</div>
 </div>
-<div class="meta">E.N.H.  ·  F = D · U / R  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
 </body></html>
