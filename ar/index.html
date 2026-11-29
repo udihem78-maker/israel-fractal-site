@@ -104,7 +104,7 @@
   table { width:100%; border-collapse:collapse; font-size:15px; margin:20px 0 28px; table-layout:auto; }
   table td, table th { word-break:break-word; overflow-wrap:anywhere; }
   .num { direction:ltr; unicode-bidi:isolate; }
-  @media (max-width:720px) { table { font-size:12px; } table th, table td { padding:6px 8px; } }
+  @media (max-width:720px) { table { font-size:12px; min-width:760px; } table th, table td { padding:6px 8px; } }
   table th { text-align:right; padding:12px 14px; background:var(--panel); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); border-bottom:1px solid var(--ink); }
   table th.n { text-align:left; }
   table td { padding:11px 14px; border-bottom:1px solid var(--rule-light); vertical-align:baseline; line-height:1.6; }
@@ -268,57 +268,57 @@
     <li><a href="#method">المنهجية — كيف نقيس الأداء الحكومي</a></li>
     <li><a href="#sources">عملية القياس ومصادر البيانات</a></li>
     <li><a href="#scope">النطاق والحدود</a></li>
-    <li><a href="#chart">نتيجة · اتجاه F · 1948—2026</a></li>
-    <li><a href="#pms">نتيجة · ترتيب رؤساء الوزراء</a></li>
-    <li><a href="#institutions">نتيجة · 12 منظومة عامة</a></li>
-    <li><a href="#leaders">نتيجة · 1,250 قائداً كبيراً</a></li>
-    <li><a href="#trust">نتيجة · انهيار الثقة 2000—2026</a></li>
-    <li><a href="#companies">نتيجة · 100 شركة — NCR</a></li>
-    <li><a href="#ngos">نتيجة · النقابات والجمعيات — NCR</a></li>
-    <li><a href="#media">نتيجة · خريطة الإعلام</a></li>
-    <li><a href="#club">نتيجة · "النادي" — محامون وأثرياء</a></li>
-    <li><a href="#academia">نتيجة · الأكاديميا — 9 جامعات</a></li>
-    <li><a href="#judiciary">نتيجة · المنظومة القضائية الكاملة</a></li>
-    <li><a href="#sectors">نتيجة · 48 قطاعاً وجمهوراً</a></li>
-    <li><a href="#oct7">نتيجة · 7 أكتوبر — فشل منظومي</a></li>
-    <li><a href="#crime">نتيجة · الجريمة المنظمة وتأثيرها المنظومي</a></li>
-    <li><a href="#rfactors">نتيجة · الاحتكاك، الإرهاب، التمويل، ومكانة الدولة</a></li>
-    <li><a href="#citizen">نتيجة · واقع المواطن — المال، الوقت، فصل السلطات</a></li>
+    <li><a href="#chart">اتجاه F · 1948—2026</a></li>
+    <li><a href="#pms">ترتيب رؤساء الوزراء</a></li>
+    <li><a href="#institutions">12 منظومة عامة</a></li>
+    <li><a href="#leaders">1,250 قائداً كبيراً</a></li>
+    <li><a href="#trust">انهيار الثقة 2000—2026</a></li>
+    <li><a href="#companies">100 شركة — NCR</a></li>
+    <li><a href="#ngos">النقابات والجمعيات — NCR</a></li>
+    <li><a href="#media">خريطة الإعلام</a></li>
+    <li><a href="#club">"النادي" — محامون وأثرياء</a></li>
+    <li><a href="#academia">الأكاديميا — 9 جامعات</a></li>
+    <li><a href="#judiciary">المنظومة القضائية الكاملة</a></li>
+    <li><a href="#sectors">48 قطاعاً وجمهوراً</a></li>
+    <li><a href="#oct7">7 أكتوبر — فشل منظومي</a></li>
+    <li><a href="#crime">الجريمة المنظمة وتأثيرها المنظومي</a></li>
+    <li><a href="#rfactors">الاحتكاك، الإرهاب، التمويل، ومكانة الدولة</a></li>
+    <li><a href="#citizen">واقع المواطن — المال، الوقت، فصل السلطات</a></li>
     <li><a href="#inforflow">ميتا · هندسة تدفق المعلومات · تعليم لا إقناع</a></li>
     <li><a href="#candidates">مرشحو 2027 · التصنيف الكامل لجميع أعضاء الكنيست</a></li>
-    <li><a href="#payroll">نتيجة · الأجور، الثروة والفساد على مدى 78 عاماً</a></li>
-    <li><a href="#subsectors">نتيجة · داخل القطاعات — 22 شريحة فرعية</a></li>
-    <li><a href="#authorities">نتيجة · 257 مجلساً محلياً وسلطة بلدية</a></li>
-    <li><a href="#religion">نتيجة · السلطات الدينية — الحاخامية، كشروت، قضاة شرعيون، درزية</a></li>
-    <li><a href="#education">نتيجة · التعليم — 5 تيارات، 2.1 مليون طالب</a></li>
-    <li><a href="#health">نتيجة · الصحة — الوزارة، 4 صناديق مرضى، 45 مستشفى</a></li>
-    <li><a href="#welfare">نتيجة · الرفاه والتأمين الوطني — 125 مليار شيكل/سنة</a></li>
-    <li><a href="#transport">نتيجة · النقل — حافلات، قطار، مترو، سيارات أجرة، طيران</a></li>
-    <li><a href="#infrastructure">نتيجة · البنية التحتية — كهرباء، مياه، غاز، طرق، إسكان، خلوي</a></li>
-    <li><a href="#taxation">نتيجة · الضرائب — 430 مليار شيكل/سنة، ضريبة دخل، قيمة مضافة، جمارك</a></li>
-    <li><a href="#economy">نتيجة · الاقتصاد — ناتج 2.2 تريليون، شيكل، فائدة، دين، بنوك</a></li>
-    <li><a href="#security">نتيجة · الأمن الداخلي — الشاباك، الموساد، الشرطة، السجون</a></li>
-    <li><a href="#military">نتيجة · الجيش — الجيش الإسرائيلي، 107 مليار، الاحتياط، الصناعات الدفاعية</a></li>
-    <li><a href="#foreign">نتيجة · العلاقات الخارجية — الوزارة، 103 سفارات، اتفاقيات، الأمم المتحدة</a></li>
-    <li><a href="#diplomacy">نتيجة · الدبلوماسية الفاعلة — أمريكا، أوروبا، المنطقة، 10/7</a></li>
-    <li><a href="#science">نتيجة · العلوم والبحث والتطوير — 12 نوبل، 5% من الناتج</a></li>
-    <li><a href="#culture">نتيجة · الثقافة والفنون — 230 متحفاً، 50 مسرحاً</a></li>
-    <li><a href="#environment">نتيجة · البيئة والمناخ — انبعاثات، نفايات، هدف 2050</a></li>
-    <li><a href="#demography">نتيجة · الديمغرافيا والعائلة — خصوبة 2.9، حريدي 50% بحلول 2065</a></li>
-    <li><a href="#diaspora">نتيجة · الشتات والعلياء — 15 مليون يهودي، الوكالة اليهودية</a></li>
-    <li><a href="#youth">نتيجة · الأطفال والشباب — 2.9 مليون، 28% فقر</a></li>
-    <li><a href="#women">نتيجة · النساء والمساواة — 32% كنيست، فجوة 17%، 23 ضحية/سنة</a></li>
-    <li><a href="#palestinians">نتيجة · الفلسطينيون — الضفة، غزة، القدس، لاجئون، الأونروا</a></li>
+    <li><a href="#payroll">الأجور، الثروة والفساد على مدى 78 عاماً</a></li>
+    <li><a href="#subsectors">داخل القطاعات — 22 شريحة فرعية</a></li>
+    <li><a href="#authorities">257 مجلساً محلياً وسلطة بلدية</a></li>
+    <li><a href="#religion">السلطات الدينية — الحاخامية، كشروت، قضاة شرعيون، درزية</a></li>
+    <li><a href="#education">التعليم — 5 تيارات، 2.1 مليون طالب</a></li>
+    <li><a href="#health">الصحة — الوزارة، 4 صناديق مرضى، 45 مستشفى</a></li>
+    <li><a href="#welfare">الرفاه والتأمين الوطني — 125 مليار شيكل/سنة</a></li>
+    <li><a href="#transport">النقل — حافلات، قطار، مترو، سيارات أجرة، طيران</a></li>
+    <li><a href="#infrastructure">البنية التحتية — كهرباء، مياه، غاز، طرق، إسكان، خلوي</a></li>
+    <li><a href="#taxation">الضرائب — 430 مليار شيكل/سنة، ضريبة دخل، قيمة مضافة، جمارك</a></li>
+    <li><a href="#economy">الاقتصاد — ناتج 2.2 تريليون، شيكل، فائدة، دين، بنوك</a></li>
+    <li><a href="#security">الأمن الداخلي — الشاباك، الموساد، الشرطة، السجون</a></li>
+    <li><a href="#military">الجيش — الجيش الإسرائيلي، 107 مليار، الاحتياط، الصناعات الدفاعية</a></li>
+    <li><a href="#foreign">العلاقات الخارجية — الوزارة، 103 سفارات، اتفاقيات، الأمم المتحدة</a></li>
+    <li><a href="#diplomacy">الدبلوماسية الفاعلة — أمريكا، أوروبا، المنطقة، 10/7</a></li>
+    <li><a href="#science">العلوم والبحث والتطوير — 12 نوبل، 5% من الناتج</a></li>
+    <li><a href="#culture">الثقافة والفنون — 230 متحفاً، 50 مسرحاً</a></li>
+    <li><a href="#environment">البيئة والمناخ — انبعاثات، نفايات، هدف 2050</a></li>
+    <li><a href="#demography">الديمغرافيا والعائلة — خصوبة 2.9، حريدي 50% بحلول 2065</a></li>
+    <li><a href="#diaspora">الشتات والعلياء — 15 مليون يهودي، الوكالة اليهودية</a></li>
+    <li><a href="#youth">الأطفال والشباب — 2.9 مليون، 28% فقر</a></li>
+    <li><a href="#women">النساء والمساواة — 32% كنيست، فجوة 17%، 23 ضحية/سنة</a></li>
+    <li><a href="#palestinians">الفلسطينيون — الضفة، غزة، القدس، لاجئون، الأونروا</a></li>
     <li><a href="#timeline">خط زمني تفاعلي · 1948—2026</a></li>
     <li><a href="#benchmarks">مقارنات دولية · إسرائيل مقابل الديمقراطيات</a></li>
     <li><a href="#scenarios">سيناريوهات 2030/2050 · 4 مسارات</a></li>
     <li><a href="#action">ماذا يمكنني أن أفعل · 10 إجراءات مواطن</a></li>
-    <li><a href="#vulnerable">نتيجة · النساء، المسنّون، الأطفال، ذوو الإعاقة — رأس المال المفقود لـ 78 عاماً</a></li>
-    <li><a href="#sacred">نتيجة · إبطال التوراة ومصائب القرآن · "هتك المقدسات" لـ 78 عاماً</a></li>
-    <li><a href="#hostile">نتيجة · إيران، قطر، تركيا · التكلفة، الضرر، إلى أين يقودون إسرائيل</a></li>
-    <li><a href="#network">نتيجة · خريطة شبكة القوة</a></li>
+    <li><a href="#vulnerable">النساء، المسنّون، الأطفال، ذوو الإعاقة — رأس المال المفقود لـ 78 عاماً</a></li>
+    <li><a href="#sacred">إبطال التوراة ومصائب القرآن · "هتك المقدسات" لـ 78 عاماً</a></li>
+    <li><a href="#hostile">إيران، قطر، تركيا · التكلفة، الضرر، إلى أين يقودون إسرائيل</a></li>
+    <li><a href="#network">خريطة شبكة القوة</a></li>
     <li><a href="#appendices">ملاحق · قوائم أسماء كاملة وتصنيف</a></li>
-    <li><a href="#findings">نتيجة · أهم النتائج</a></li>
+    <li><a href="#findings">أهم النتائج</a></li>
     <li><a href="#reports">تحميلات ومراجع</a></li>
   </ol>
 </nav>
@@ -351,7 +351,7 @@
   </p>
 
   <h3>00.0 · النتائج الفعلية · 28 أكتوبر 2026 · فُرز 85—93%</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 79b · Actual election results · partial count 85—93%</caption>
     <thead><tr><th>الحزب</th><th class="n">المقاعد</th><th>الكتلة</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -367,8 +367,8 @@
       <tr class="warning"><td>الصهيونية الدينية (سموتريتش)</td><td class="n">~5</td><td>نتنياهو</td><td>انفصال عن عوتسما</td></tr>
       <tr class="warning"><td>عوتسما يهوديت (بن غفير)</td><td class="n">~5</td><td>نتنياهو</td><td>انفصال عن الصهيونية الدينية</td></tr>
     </tbody>
-  </table>
-  <table>
+  </table></div>
+  <div class="table-scroll"><table>
     <caption>Tab. 79c · Bloc totals · provisional</caption>
     <thead><tr><th>الكتلة</th><th class="n">المقاعد</th><th>الوضع</th></tr></thead>
     <tbody>
@@ -379,7 +379,7 @@
       <tr><td>نتنياهو + ليبرمان</td><td class="n">60</td><td>مستحيل تاريخياً · رفض ليبرمان 4 مرات</td></tr>
       <tr><td>نتنياهو + الموحدة</td><td class="n">60</td><td>مستحيل تاريخياً · الصهيونية الدينية تنفجر</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الاستنتاج النظامي</strong>: وزّع الجمهور المقاعد بحيث لا يمكن تشكيل حكومة
     إلا عبر ائتلاف وسطي واسع مع دعم خارجي عربي. هذا بالضبط السيناريو 05 الذي تنبأ به
@@ -389,7 +389,7 @@
   </p>
 
   <h3>00.0b · التنبؤ مقابل الواقع · اختبار المنهجية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 79d · Prediction vs reality · F methodology accuracy</caption>
     <thead><tr><th>المؤشر</th><th class="n">تنبؤ Hemli (27.10)</th><th class="n">النتيجة الفعلية (28.10)</th><th>الفارق</th></tr></thead>
     <tbody>
@@ -399,7 +399,7 @@
       <tr class="notable"><td>أي كتلة تصل إلى 61</td><td>لا</td><td>لا</td><td>✓ تأكّد</td></tr>
       <tr class="notable"><td>السيناريو المُعظِّم لـ F</td><td>السيناريو 05</td><td>السيناريو 05</td><td>✓ تأكّد</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>اجتازت المنهجية اختبارها الأول</strong>: التنبؤ الحاسم — "لا كتلة تصل إلى
     61، وبالتالي الائتلاف المُعظِّم لـ F هو السيناريو 05" — تأكّد. تفاوتت أعداد المقاعد
@@ -407,7 +407,7 @@
   </p>
 
   <h3>00.1 · متوسط استطلاعات 26—27 أكتوبر 2026 (4 معاهد استطلاع)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 80 · Pre-election poll average · Oct 26—27, 2026</caption>
     <thead><tr><th>الكتلة · الحزب</th><th class="n">متوسط المقاعد</th><th class="n">النطاق</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -418,7 +418,7 @@
       <tr><td>إسرائيل بيتنا (ليبرمان)</td><td class="n">7</td><td class="n">6—8</td><td>ضعف · خطوط حمراء حريدية</td></tr>
       <tr><td>الاقتصادية-الاحتياطيين (هندل/زليخا)</td><td class="n">4</td><td class="n">3.6—4.5</td><td>عتبة الحسم — غير مؤكد</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الاستنتاج البارد</strong>: لا تصل أي كتلة إلى 61 مقعداً دون رعم أو ليبرمان.
     تشكيل حكومة يستلزم تنازلاً. السؤال هو <em>أي تنازل يُعظّم F</em>.
@@ -426,7 +426,7 @@
   </p>
 
   <h3>00.2 · درجة F لـ 7 سيناريوهات ائتلافية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 81 · F score per coalition scenario · D·U/R</caption>
     <thead><tr><th>السيناريو</th><th class="n">المقاعد</th><th class="n">D</th><th class="n">U</th><th class="n">R</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -438,7 +438,7 @@
       <tr><td class="rank">06</td><td>وحدة وطنية · نتنياهو + أيزنكوت</td><td class="n">75</td><td class="n">4.0</td><td class="n">3.5</td><td class="n">5.5</td><td class="n">2.5</td></tr>
       <tr class="warning"><td class="rank">07</td><td>انقسام · انتخابات ثالثة 2027</td><td class="n">—</td><td class="n">1.0</td><td class="n">0.5</td><td class="n">9.0</td><td class="n">0.06</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>السلم</strong>: D (إنتاجية القرارات) 0—10 · U (التقاط المنفعة) 0—10 · R (الاحتكاك) 0—10 · F = D·U/R.
     <strong>Ω = e/(1+e) = 0.73106</strong> — عتبة الانتقال الطوري لنقطة هملي.
@@ -446,7 +446,7 @@
   </p>
 
   <h3>00.3 · التوصية · السيناريو 05 — "ائتلاف تعظيم F"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 82 · Recommended coalition composition</caption>
     <thead><tr><th>الحزب</th><th class="n">المقاعد</th><th>الحقيبة المقترحة</th><th>ملاءمة F للحقيبة</th></tr></thead>
     <tbody>
@@ -458,7 +458,7 @@
       <tr><td>الوحدة الوطنية · غانتس</td><td class="n">6</td><td>الدفاع · لجنة تحقيق 7.10</td><td>رئيس أركان سابق · F 7.8</td></tr>
       <tr><td><strong>مجموع الائتلاف</strong></td><td class="n"><strong>76</strong></td><td colspan="2">+ دعم رعم من الخارج 5 = <strong>81</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>رعم — دعم من الخارج، لا تدخل الحكومة.</strong> شروط النظام: ميزانيات متكافئة
     للبلديات العربية · أجندة مشتركة بشأن الجريمة في المجتمع العربي · لا حقائب
@@ -475,7 +475,7 @@
   </ol>
 
   <h3>00.5 · الأيام الـ 100 الأولى · 7 إجراءات تُعيد F فوق Ω</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 83 · First 100 days · 7 actions</caption>
     <thead><tr><th class="rank">#</th><th>الإجراء</th><th>هدف F</th><th class="n">ΔF المُتوقَّع</th></tr></thead>
     <tbody>
@@ -488,7 +488,7 @@
       <tr><td class="rank">07</td><td>قانون شفافية الائتلاف · نشر جميع البنود · حظر "البنود السرية"</td><td>R ↓</td><td class="n">+1.5</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td colspan="2"><strong>ΔF تراكمياً عبر 100 يوم</strong></td><td class="n"><strong>+14.3</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>00.6 · اختبار الفشل · 7 شروط تُعيد F تحت Ω</h3>
   <ul style="font-size:14px; color:var(--muted);">
@@ -560,7 +560,7 @@
   </p>
 
   <h3>00B.2 · الادعاءات الثمانية الرئيسية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 84 · Election integrity claims · Oct 31—Nov 3, 2026</caption>
     <thead><tr><th class="rank">#</th><th>الادعاء</th><th>المصدر</th><th class="n">النتيجة (E·A·I·M/1000)</th></tr></thead>
     <tbody>
@@ -573,10 +573,10 @@
       <tr class="warning"><td class="rank">T7</td><td>"الانتخابات سُرقت من قبل الأحزاب العربية"</td><td>الليكود · تصريح سياسي</td><td class="n">0 (خطاب · ليس ادعاءً تجريبياً)</td></tr>
       <tr class="notable"><td class="rank">T8</td><td><strong>مكتب رئيس الحكومة زوّد الشرطة بالمعلومات · اعتقالات بدون مذكرات · "الملف ضعيف" وفق إنفاذ القانون</strong></td><td>walla · ynet · mako</td><td class="n"><strong>6.5 (محتمل)</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>00B.3 · البيانات القابلة للرصد — نسب الاقتراع في القرى العربية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 85 · Arab-sector turnout anomalies · 2022 vs 2026</caption>
     <thead><tr><th>البلدة</th><th class="n">2022</th><th class="n">2026</th><th class="n">Δ نقاط</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -587,7 +587,7 @@
       <tr><td>متوسط القطاع العربي (تقدير)</td><td class="n">53.3%</td><td class="n">~70%</td><td class="n">+16.7</td><td>شاذ تاريخياً</td></tr>
       <tr><td>المتوسط الوطني</td><td class="n">70.6%</td><td class="n">77.7%</td><td class="n">+7.1</td><td>الأعلى منذ 1999</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     قفزة +22—33 نقطة في قرى بعينها <em>هي</em> شذوذ إحصائي. لا يُثبت هذا تمويلاً خارجياً —
     بل يستوجب تحقيقاً. تفسيرات بديلة: تداعيات 7 أكتوبر، غضب قطاعي، أزمة الإسكان.
@@ -595,7 +595,7 @@
   </p>
 
   <h3>00B.4 · تركيز الأصوات لحزب واحد</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 86 · Single-party vote concentration in Arab villages</caption>
     <thead><tr><th>البلدة (صناديق مفروزة)</th><th class="n">رعام</th><th class="n">القائمة المشتركة</th><th class="n">أخرى</th></tr></thead>
     <tbody>
@@ -603,10 +603,10 @@
       <tr class="warning"><td>كفر قاسم (7 صناديق)</td><td class="n">74.1%</td><td class="n">22.9%</td><td class="n">3.0%</td></tr>
       <tr><td>متوسط القطاع العربي 2022</td><td class="n">42%</td><td class="n">39%</td><td class="n">19%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>00B.5 · الأوراق اللاغية (T6) — في الواقع ليست شاذة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 87 · Invalid ballot rate · historical baseline</caption>
     <thead><tr><th>مرحلة الفرز</th><th class="n">لاغية</th><th class="n">النسبة</th><th>مقابل المعيار</th></tr></thead>
     <tbody>
@@ -615,10 +615,10 @@
       <tr><td>77.6% مفروزة</td><td class="n">~20 ألفاً</td><td class="n">1.0%</td><td>طبيعي</td></tr>
       <tr class="notable"><td>متوسط 2015—2022</td><td class="n">—</td><td class="n">0.8%—1.1%</td><td>ضمن النطاق</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>00B.6 · تقييم الاحتمالات الإجمالي · محدَّث الجولة 2</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 88 · Integrity probability scoring</caption>
     <thead><tr><th>السؤال</th><th class="n">النتيجة (0—10)</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -630,7 +630,7 @@
       <tr class="warning"><td><strong>احتمال أن مكتب رئيس الحكومة وظّف المعلومات الاستخباراتية لأغراض سياسية</strong></td><td class="n"><strong>6.5 ⚠</strong></td><td>ادعاء جديد</td></tr>
       <tr class="warning"><td><strong>احتمال أن تضر القضية بالثقة في المؤسسات</strong></td><td class="n"><strong>7.0 ⚠↑</strong></td><td>R يرتفع في كل الحالات</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>00B.7 · التوصية المنهجية</h3>
   <ol class="process-list">
@@ -706,7 +706,7 @@
     (سيولة القيمة) التي طوّرها إيهود حملي بقياس هذا التدفق في ثلاثة مكونات:
   </p>
 
-  <table class="explainer-table">
+  <div class="table-scroll"><table class="explainer-table">
     <thead>
       <tr>
         <th>المكوّن</th>
@@ -735,7 +735,7 @@
         <td class="low">بيروقراطية متشابكة، مبدّدة، معيقة</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الصيغة</h3>
   <p>
@@ -915,7 +915,7 @@
 <section id="pms">
   <h2><span class="sec-no">06</span>نتيجة · ترتيب رؤساء الوزراء</h2>
   <p>13 رئيس وزراء، 16 دخولاً (دورات منفصلة لرابين ونتنياهو).</p>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 01 · PM Score</caption>
     <thead><tr><th class="rank">#</th><th>رئيس الوزراء</th><th>الفترة</th><th class="n">F</th><th class="n">NFI</th></tr></thead>
     <tbody>
@@ -936,7 +936,7 @@
       <tr><td class="rank">15</td><td>بنيامين نتنياهو، 2—5</td><td class="years">2009—2021</td><td class="n">3.9</td><td class="n">−168B</td></tr>
       <tr class="warning"><td class="rank">16</td><td>بنيامين نتنياهو، السادسة</td><td class="years">2022—2026</td><td class="n">2.0</td><td class="n">−170B</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted); max-width:60ch;">
     F = D×U/R · NFI = التأثير المالي الصافي التراكمي بالشيكل، أسعار 2026.
     الضرر التراكمي لنتنياهو (19 سنة حكم): ₪−666B مالي + ₪−210B غير مباشر.
@@ -950,7 +950,7 @@
     الدرجة المركبة (Composite Score) لكل من المنظومات العامة الـ 12 الرئيسية. الدرجة مرجّحة
     من 9 مؤشرات فرعية: IF, NA, I-HDR, DUR (F), TORA, ITI, PTI, NCI. مقياس 0—10، 10 = ممتاز.
   </p>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 02 · Public institutions · composite F score</caption>
     <thead>
       <tr>
@@ -974,7 +974,7 @@
       <tr class="warning"><td class="rank">11</td><td>مصلحة السجون (شاباس)</td><td class="bar"><span class="barfill" style="width:25%"></span><span class="label">2.5</span></td><td>انهيار</td></tr>
       <tr class="warning"><td class="rank">12</td><td>الحاخامية ومنظومة الدين</td><td class="bar"><span class="barfill" style="width:20%"></span><span class="label">2.0</span></td><td>انهيار</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الدرجة الوطنية المرجّحة</strong>: 3.96 / 10. في المقارنة الدولية: النرويج 9.8 ·
     ألمانيا 8.5 · الولايات المتحدة 7.5 · إسرائيل 2015 — 7.2 · <strong>إسرائيل 2026 — 3.96</strong>
@@ -992,7 +992,7 @@
   </p>
 
   <h3>الدرجة المتوسطة حسب الفئة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 03 · Leader cohorts · average F score</caption>
     <thead>
       <tr>
@@ -1016,10 +1016,10 @@
       <tr><td class="rank">10</td><td>الوزراء (تاريخي تراكمي)</td><td>740</td><td class="n">6.8</td><td>بن غفير 1.0</td></tr>
       <tr class="warning"><td class="rank">11</td><td>وزراء الحكومة 37 (2022—26)</td><td>35</td><td class="n">2.8</td><td>روتمان 0.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Top 10 — "وزراء الذهب" (تاريخي)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 04 · Historical top ministers</caption>
     <thead><tr><th class="rank">#</th><th>الوزير</th><th>المنصب · الفترة</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -1034,10 +1034,10 @@
       <tr><td class="rank">09</td><td>أفراهام شوحط</td><td class="years">المالية · 1992—1996</td><td class="n">9.0</td></tr>
       <tr><td class="rank">10</td><td>إلعزر كابلان</td><td class="years">المالية · 1948—1952</td><td class="n">8.8</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Bottom 10 — "وزراء الفشل" (حكومة 37)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 05 · Bottom ministers · Government 37</caption>
     <thead><tr><th class="rank">#</th><th>الوزير</th><th>المنصب</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -1052,10 +1052,10 @@
       <tr class="warning"><td class="rank">09</td><td>شلومو كرعي</td><td>الاتصالات</td><td class="n">2.0</td></tr>
       <tr class="warning"><td class="rank">10</td><td>أفراهام هيرشزون</td><td>المالية · أُدين 2007</td><td class="n">2.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الاتجاه التاريخي — 1948—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 06 · Average leader F by era</caption>
     <thead><tr><th class="rank">الفترة</th><th>السمة</th><th class="n">F متوسط</th></tr></thead>
     <tbody>
@@ -1066,7 +1066,7 @@
       <tr><td class="rank">2015—22</td><td>نتنياهو 4—5</td><td class="n">7.3</td></tr>
       <tr class="warning"><td class="rank">2022—26</td><td>نتنياهو 6 (حكومة 37)</td><td class="n">6.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <!-- 09. PUBLIC TRUST -->
@@ -1076,7 +1076,7 @@
     مؤشر الثقة العامة (PTI) في 7 مؤسسات مركزية، عبر الزمن. المصدر: المعهد الإسرائيلي
     للديمقراطية (سلسلة سنوية منذ 1998) + استطلاعات CBS للثقة.
   </p>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 07 · Public Trust Index (% expressing trust)</caption>
     <thead>
       <tr>
@@ -1097,7 +1097,7 @@
       <tr><td>الإعلام</td><td class="n">50%</td><td class="n">35%</td><td class="n">25%</td><td class="n">20%</td><td class="n">−30</td></tr>
       <tr class="warning"><td>الكنيست</td><td class="n">35%</td><td class="n">30%</td><td class="n">20%</td><td class="n">15%</td><td class="n">−20</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>النتيجة</strong>: الثقة تنخفض في كل المؤسسات دون استثناء — حدث منظومي، لا مؤسسي.
     متوسط الثقة 2026: 29%. في 2000: 59%. انخفاض 30 نقطة في جميع المؤسسات في 26 عاماً.
@@ -1114,7 +1114,7 @@
   </p>
 
   <h3>Top 10 — "المساهمون الحقيقيون"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 08 · Top-contributing companies</caption>
     <thead><tr><th class="rank">#</th><th>الشركة</th><th>القطاع</th><th class="n">NCR</th></tr></thead>
     <tbody>
@@ -1129,10 +1129,10 @@
       <tr><td class="rank">09</td><td>Rami Levy</td><td>تجزئة</td><td class="n">2.5</td></tr>
       <tr><td class="rank">10</td><td>Osem-Nestle</td><td>أغذية</td><td class="n">2.1</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Bottom 10 — "تأخذ أكثر مما تساهم"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 09 · Extracting companies (NCR &lt; 1.5)</caption>
     <thead><tr><th class="rank">#</th><th>الشركة</th><th>القطاع</th><th class="n">NCR</th></tr></thead>
     <tbody>
@@ -1147,7 +1147,7 @@
       <tr><td class="rank">09</td><td>عميدار</td><td>إسكان عام</td><td class="n">1.10</td></tr>
       <tr><td class="rank">10</td><td>لوياثان (بعد اتفاقية 2023)</td><td>غاز طبيعي</td><td class="n">1.31</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الإمكانات الضائعة</strong>: لو أن الـ 10 الأدنى حقّقت NCR 2.0 — وفورات
@@ -1166,7 +1166,7 @@
   </p>
 
   <h3>Top 10 — الجمعيات الأكثر مساهمة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 11 · Top-contributing NGOs</caption>
     <thead><tr><th class="rank">#</th><th>الجمعية</th><th>المجال</th><th class="n">NCR</th></tr></thead>
     <tbody>
@@ -1181,10 +1181,10 @@
       <tr><td class="rank">09</td><td>بعامونيم</td><td>استشارة مالية · ₪50M</td><td class="n">15</td></tr>
       <tr><td class="rank">10</td><td>الكشافة الإسرائيلية</td><td>حركة شبيبة · 85K عضو</td><td class="n">15</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Bottom 10 — "الجمعيات المستنزفة"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 12 · Extracting NGOs & operations (NCR &lt; 1)</caption>
     <thead><tr><th class="rank">#</th><th>الجمعية</th><th>المجال · الميزانية</th><th class="n">NCR</th></tr></thead>
     <tbody>
@@ -1199,7 +1199,7 @@
       <tr><td class="rank">09</td><td>ريغافيم</td><td>لوبي أراضي · ₪22M</td><td class="n">0.9</td></tr>
       <tr><td class="rank">10</td><td>لجنة عمال بنك هبوعليم</td><td>10K عضو</td><td class="n">1.1</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>تأثير كوهيلت</strong>: ميزانية ₪40M، ضرر الانقلاب القضائي ₪85B — نسبة <strong>×2,125</strong>.
@@ -1217,7 +1217,7 @@
   </p>
 
   <h3>6 مالكين — تركز القوة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 13 · Top media owners</caption>
     <thead><tr><th>المالك</th><th>الوسائل</th><th class="n">القيمة التراكمية (₪B)</th></tr></thead>
     <tbody>
@@ -1228,10 +1228,10 @@
       <tr><td>كيشت + ريشت</td><td>القناة 12 + القناة 13</td><td class="n">2.5</td></tr>
       <tr><td>عائلة شوكن</td><td>هآرتس، TheMarker، دي-ماركر</td><td class="n">1.2</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>درجة الأخلاقيات · 4 قنوات تلفزيونية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 14 · TV channels · M score</caption>
     <thead><tr><th>القناة</th><th>الملكية</th><th class="n">M</th></tr></thead>
     <tbody>
@@ -1240,10 +1240,10 @@
       <tr><td>القناة 13 (ريشت)</td><td>خاصة</td><td class="n">7.2</td></tr>
       <tr class="warning"><td>القناة 14</td><td>يمينية، يتسحاق ميريلاشفيلي</td><td class="n">3.1</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>Top 5 صحفيين تحقيقيين (الدرجة 8+)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 15 · Top investigative journalists</caption>
     <thead><tr><th class="rank">#</th><th>الاسم</th><th>الوسيلة</th><th class="n">M</th></tr></thead>
     <tbody>
@@ -1253,7 +1253,7 @@
       <tr><td class="rank">04</td><td>ألوف بن</td><td>هآرتس (محرر)</td><td class="n">8.5</td></tr>
       <tr><td class="rank">05</td><td>نحوم بارنيع</td><td>يديعوت (مقال)</td><td class="n">8.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>"القضية 2000"</strong>: أدلسون استثمر ₪2B في إسرائيل هيوم المجاني — فقدت يديعوت
@@ -1272,7 +1272,7 @@
   </p>
 
   <h3>Top 15 محامين · "النادي"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 17 · "The Club" — top lawyers</caption>
     <thead><tr><th class="rank">#</th><th>المحامي</th><th>المكتب · التخصص</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -1288,7 +1288,7 @@
       <tr><td class="rank">10</td><td>آفي حيمي</td><td>مدني</td><td class="n">8.0</td></tr>
       <tr class="warning"><td class="rank">15</td><td>د. دافيد شيمرون</td><td>شركات · أُدين 2024 (قضية 3000)</td><td class="n">7.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>مدفوعات الدفاع · قضايا نتنياهو (2016—2026)</h3>
   <ul class="scope">
@@ -1300,7 +1300,7 @@
   </ul>
 
   <h3>المصارف — 5 بنوك = 93% من السوق</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 18 · Banking oligopoly</caption>
     <thead><tr><th>البنك</th><th class="n">NCR</th><th>عمولات زائدة (₪B/سنة)</th></tr></thead>
     <tbody>
@@ -1310,7 +1310,7 @@
       <tr class="warning"><td>بنك مزراحي طفاحوت</td><td class="n">0.95</td><td class="n">—</td></tr>
       <tr><td>البنك الدولي الأول</td><td class="n">1.02</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>مجموع العمولات الزائدة</strong>: ₪21B سنوياً — ×10 المعادل البريطاني.
@@ -1329,7 +1329,7 @@
   </p>
 
   <h3>الجامعات التسع</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 24 · Universities · F score</caption>
     <thead><tr><th class="rank">#</th><th>الجامعة</th><th>تأسست</th><th>طلاب</th><th class="n">F</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -1343,10 +1343,10 @@
       <tr><td class="rank">08</td><td>الجامعة المفتوحة</td><td class="years">1974</td><td>35,000</td><td class="n">13</td><td class="n">6.5</td></tr>
       <tr class="warning"><td class="rank">09</td><td>جامعة أريئيل (الضفة)</td><td class="years">2012</td><td>15,000</td><td class="n">10</td><td class="n">5.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>60 كلية · حسب الفئة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 25a · Colleges by category · overview</caption>
     <thead><tr><th>الفئة</th><th>العدد</th><th class="n">F متوسط</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -1355,10 +1355,10 @@
       <tr><td>كليات تدريب المعلمين (موروث انتداب)</td><td>12</td><td class="n">10</td><td>موروث تاريخي</td></tr>
       <tr class="warning"><td>كليات حريدية</td><td>6</td><td class="n">8</td><td>دعم مرتفع · إنتاج منخفض</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الكليات الأكاديمية (من أصل 32) · درجة F مفصلة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 25b · Academic colleges · named list</caption>
     <thead><tr><th class="rank">#</th><th>الكلية</th><th>التخصص</th><th>طلاب</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -1383,14 +1383,14 @@
       <tr class="warning"><td class="rank">19</td><td>جامعة أريئيل (الضفة) — ما قبل الجامعية</td><td>هندسة · قانون</td><td>15,000</td><td class="n">10</td></tr>
       <tr><td class="rank">20</td><td>أوهالو (قتسرين)</td><td>تربية · طبيعة</td><td>1,500</td><td class="n">9</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     هناك 12 كلية أكاديمية صغيرة إضافية (شاعنان، هداسا، الجليل الغربي، "جامعة العالم الحر" وغيرها)
     في نطاق F=8—10. متوسط الفئة: 11.
   </p>
 
   <h3>كليات الصهيونية الدينية (10)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 25c · Religious-Zionist colleges · named</caption>
     <thead><tr><th class="rank">#</th><th>الكلية</th><th>الموقع</th><th>التخصص</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -1405,14 +1405,14 @@
       <tr><td class="rank">09</td><td>بيت بيرل (كفار سابا)</td><td>الوسط</td><td>تربية · فن</td><td class="n">14</td></tr>
       <tr><td class="rank">10</td><td>كينيرت (وادي الأردن)</td><td>الشمال</td><td>هندسة · تكنولوجيا</td><td class="n">13</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     متوسط المجموعة: 14.5. <strong>ملاحظة</strong>: كليات الصهيونية الدينية تتلقى دعماً حكومياً
     للفرد أعلى بـ 1.4 مرة من الكليات الأكاديمية (بسبب "حرم جامعي مخصص لجمهور قوي").
   </p>
 
   <h3>الكليات الحريدية (6) · دعم مرتفع · إنتاج منخفض</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 25d · Haredi colleges · named</caption>
     <thead><tr><th class="rank">#</th><th>الكلية</th><th>الموقع</th><th>التخصص</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -1423,7 +1423,7 @@
       <tr class="warning"><td class="rank">05</td><td>أونو — مسارات حريدية</td><td>بني براك · القدس</td><td>قانون · إدارة</td><td class="n">8</td></tr>
       <tr class="warning"><td class="rank">06</td><td>كلية البنات الحريدية (القدس)</td><td>القدس</td><td>تربية · اقتصاد منزلي</td><td class="n">7</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     متوسط المجموعة: 8. <strong>مشكلة بنيوية</strong>: دعم حكومي للفرد يعادل 1.8 مرة من الكليات
     الأكاديمية — لكن 60% من الخريجين لا يندمجون في سوق العمل. إمكانات ضائعة: ₪1.2B سنوياً.
@@ -1446,7 +1446,7 @@
   </ul>
 
   <h3>هجرة الأدمغة (2020—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 26 · Academic brain drain</caption>
     <thead><tr><th>المقياس</th><th class="n">القيمة</th></tr></thead>
     <tbody>
@@ -1455,10 +1455,10 @@
       <tr class="warning"><td>% قادة العلم الإسرائيلي في الخارج</td><td class="n">75%</td></tr>
       <tr><td>الباحثون الأكاديميون (كل الجامعات)</td><td class="n">20,000</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>التمويل · تراجع تدريجي في الدعم الحكومي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 27 · Government subsidy as % of university budget</caption>
     <thead><tr><th>السنة</th><th class="n">الدعم الحكومي</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -1467,7 +1467,7 @@
       <tr><td>2015</td><td class="n">60%</td><td>في تراجع</td></tr>
       <tr class="warning"><td>2026</td><td class="n">48%</td><td>ضرر وجودي</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>النتيجة الكبيرة</strong>: الأكاديميا هي <strong>أفضل منظومة عامة في إسرائيل</strong>
@@ -1489,7 +1489,7 @@
   </p>
 
   <h3>11 درجة قضائية · درجات مفصلة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 28 · 11 judicial instances · composite score</caption>
     <thead>
       <tr>
@@ -1513,10 +1513,10 @@
       <tr class="warning"><td class="rank">10</td><td>المحاكم الحاخامية (12 إقليمية + الكبرى)</td><td class="n">8</td><td class="n">5.0</td><td class="n">3.0</td></tr>
       <tr><td class="rank">11</td><td>هيئة الأوراق المالية (منظّم قانوني)</td><td class="n">15</td><td class="n">8.0</td><td class="n">7.4</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>15 قاضياً في المحكمة العليا (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 29 · Supreme Court justices</caption>
     <thead><tr><th class="rank">#</th><th>القاضي/ة</th><th>التعيين</th><th>الخلفية</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -1536,10 +1536,10 @@
       <tr><td class="rank">14</td><td>يشعياهو كيستر</td><td class="years">2024</td><td>محافظ</td><td class="n">7.0</td></tr>
       <tr><td class="rank">15</td><td>كان ساغي</td><td class="years">2024</td><td>محافظ</td><td class="n">7.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الأحكام ضد الحكومة · الاتجاه (2015—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 30 · % Supreme Court rulings against government</caption>
     <thead><tr><th>الفترة</th><th>الحكومة</th><th class="n">% ضد</th></tr></thead>
     <tbody>
@@ -1548,10 +1548,10 @@
       <tr class="warning"><td>2022—2024</td><td>نتنياهو 6 (الانقلاب)</td><td class="n">75%</td></tr>
       <tr><td>2024—2026</td><td>نتنياهو 6</td><td class="n">68%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>نسب الإدانة — حسب المحكمة / حسب الفئة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 32 · Conviction rates by court / class</caption>
     <thead><tr><th>المحكمة / الفئة</th><th class="n">% الإدانة</th></tr></thead>
     <tbody>
@@ -1563,7 +1563,7 @@
       <tr><td>الطبقة الوسطى</td><td class="n">68%</td></tr>
       <tr class="warning"><td>عملاء "النادي" (20 محامياً)</td><td class="n">35%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>صيغة العدالة الفراكتالية</strong>: % الإدانة = 100 − (استثمار الدفاع × 0.015).
     مثال: ₪100K دفاع → 85% إدانة · ₪10M → 35%. الفجوة بين النادي والدفاع العام: ×2.57.
@@ -1586,7 +1586,7 @@
   </p>
 
   <h3>8 قطاعات رئيسية · إسرائيل</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 19 · Major sectors in Israel · F score</caption>
     <thead><tr><th>القطاع</th><th>السكان</th><th class="n">F</th><th>الاتجاه</th></tr></thead>
     <tbody>
@@ -1598,7 +1598,7 @@
       <tr class="warning"><td>اليهود الإثيوبيون</td><td>165K · 1.65%</td><td class="n">1.5</td><td>تمييز منهجي</td></tr>
       <tr class="warning"><td>الفلسطينيون في غزة</td><td>2.3M</td><td class="n">0.1</td><td>أزمة إنسانية</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>النتيجة</strong>: مجموعتان في ارتفاع في F (الحريديم، الصهيونية الدينية المتطرفة) +
@@ -1616,7 +1616,7 @@
   </p>
 
   <h3>مقاييس المنظومة · قبل وبعد</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 22 · System metrics before/after Oct 7</caption>
     <thead><tr><th>المقياس</th><th class="n">قبل 10/7</th><th class="n">بعد 10/7</th><th class="n">Δ</th></tr></thead>
     <tbody>
@@ -1626,7 +1626,7 @@
       <tr><td>الثقة بالحكومة</td><td class="n">35%</td><td class="n">20%</td><td class="n">−15</td></tr>
       <tr><td>F لرئيس الأركان (هليفي)</td><td class="n">7.5</td><td class="n">5.0</td><td class="n">−2.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>لجنة تحقيق رسمية</strong>: لم تُشكَّل بعد (أكتوبر 2026).
@@ -1646,7 +1646,7 @@
   </p>
 
   <h3>18.1 · 12 منظمة إجرامية رئيسية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 48 · Major crime organizations · 2026</caption>
     <thead>
       <tr>
@@ -1671,14 +1671,14 @@
       <tr><td class="rank">11</td><td>الشبكة البخارية (إسرائيل-أوكرانيا)</td><td>سوفيتي سابق</td><td>تبييض، تشفير، ماس</td><td class="n">3.5</td></tr>
       <tr><td class="rank">12</td><td>الشبكة الجورجية / الشيشانية</td><td>سوفيتي سابق</td><td>ابتزاز، استيراد أسلحة</td><td class="n">1.8</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>12 منظمة مجتمعة</strong>: ~₪20B دوران سنوي · <strong>مجموع الجريمة المنظمة
     (شاملة الشبكات الأصغر)</strong>: ₪40B سنوياً · تقدير من بنك إسرائيل ومراقب الدولة 2024.
   </p>
 
   <h3>18.2 · الجريمة · بيانات البلاغات مقابل المعالجة (2024—2025)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 49 · Reports vs. investigations vs. convictions</caption>
     <thead>
       <tr>
@@ -1702,7 +1702,7 @@
       <tr><td>تجارة مخدرات (تجزئة)</td><td class="n">—</td><td class="n">8,500</td><td class="n">6,800</td><td class="n">—</td></tr>
       <tr class="warning"><td>تجارة مخدرات (جملة/استيراد)</td><td class="n">—</td><td class="n">85</td><td class="n">41</td><td class="n">منخفض</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الفجوة الرئيسية</strong>: القتل في المجتمع العربي يعالَج بنسبة 15% فقط — أقل بـ 4.6
     مرات من المجتمع اليهودي. الجرائم الإلكترونية 0.2%.
@@ -1710,7 +1710,7 @@
   </p>
 
   <h3>18.3 · التكلفة السنوية على الاقتصاد</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 50 · Annual economic cost of crime (₪B)</caption>
     <thead><tr><th>العنصر</th><th class="n">₪B/سنة</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -1725,14 +1725,14 @@
       <tr><td>تأمين · أمن خاص</td><td class="n">4.2</td><td>إنفاق "دفاعي" على الاقتصاد</td></tr>
       <tr class="warning"><td><strong>مجموع التكلفة السنوية</strong></td><td class="n"><strong>57.2</strong></td><td><strong>نحو 2.6% من ناتج 2026</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>المقارنة الدولية</strong>: إسرائيل 2.6% · متوسط OECD 1.4% · النمسا 0.9% ·
     السويد 1.2% · إيطاليا 2.9%. إسرائيل في المركز 30/36 في OECD في تكلفة الجريمة على الاقتصاد.
   </p>
 
   <h3>18.4 · قطاعات مفاجئة وُجد فيها تغلغل · 2024—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 51 · Surprising sectors with documented infiltration</caption>
     <thead>
       <tr>
@@ -1755,7 +1755,7 @@
       <tr class="warning"><td>بورصات تشفير · OTC</td><td>تبييض دولي</td><td class="n">مرتفع</td></tr>
       <tr><td>فرشة أغنام · زيت زيتون</td><td>تزوير الجودة · ضرائب مزدوجة</td><td class="n">25%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>النتيجة المفاجئة</strong>: القطاعات "اليومية" (مغاسل، سوبرماركت صغير، مواقف) هي
     القنوات الرئيسية للتبييض في إسرائيل. تقرير سلطة الضرائب 2024: 60% من التبييض المحلي يمر عبر
@@ -1763,7 +1763,7 @@
   </p>
 
   <h3>18.5 · التأثير على العلاقات الخارجية والدول المجاورة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 52 · Foreign relations impact</caption>
     <thead><tr><th>الدولة / الهيئة</th><th>الصلة</th><th>حدث رئيسي 2020—2026</th></tr></thead>
     <tbody>
@@ -1780,7 +1780,7 @@
       <tr><td>FATF</td><td>تقييم 2024: "ممتثلة جزئياً"</td><td>ضغط دولي للإصلاحات</td></tr>
       <tr class="warning"><td>المحكمة الجنائية الدولية · لاهاي</td><td>ليس مرتبطاً مباشرة — لكن نفس منظومة الإنفاذ</td><td>مذكرات اعتقال نتنياهو/غالانت · 2024</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>الضرر الأساسي على العلاقات الخارجية</strong>: (أ) الأردن — انهارت العلاقات عام 2023
     بسبب التهريب التراكمي. (ب) مصر — تهديد لمعاهدة السلام بسبب مخدرات سيناء. (ج) الولايات المتحدة
@@ -1788,7 +1788,7 @@
   </p>
 
   <h3>18.6 · التأثير السياسي · العلاقات المتبادلة سياسيون—جريمة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 53 · Political-crime reciprocal relations</caption>
     <thead><tr><th>المحور · التبادل</th><th>الوصف</th><th class="n">الضرر المقدَّر (₪B)</th></tr></thead>
     <tbody>
@@ -1802,7 +1802,7 @@
       <tr class="warning"><td>ميزانيات ائتلافية ↔ جمعيات NCR&lt;1</td><td>₪8B/سنة "بنود مخفية" (انظر القسم 11)</td><td class="n">8.0</td></tr>
       <tr><td><strong>مجموع التكلفة المنظومية · البعد السياسي</strong></td><td>الفجوة بين "الحكومة" و"مستوى الشارع"</td><td class="n"><strong>21.6</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الخلاصة المنظومية</h3>
   <p style="font-size:14.5px; color:var(--text); max-width:68ch;">
@@ -1830,7 +1830,7 @@
   </p>
 
   <h3>19.1 · 15 عاملاً أشد للاحتكاك (R) · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 54 · Top 15 systemic friction (R) factors · 2026</caption>
     <thead>
       <tr>
@@ -1858,10 +1858,10 @@
       <tr><td class="rank">14</td><td>تهديد سيبراني على البنية التحتية (ماء، كهرباء، بنوك)</td><td class="n">7</td><td class="n">4</td><td class="n">1.75</td></tr>
       <tr class="warning"><td class="rank">15</td><td>تبعية الولايات المتحدة (مساعدات $3.8B، أسلحة، غطاء الأمم المتحدة)</td><td class="n">9</td><td class="n">9</td><td class="n">1.00</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>19.2 · 10 منظمات إرهابية رئيسية · محور إسرائيل 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 55 · 10 major terror organizations</caption>
     <thead>
       <tr>
@@ -1885,10 +1885,10 @@
       <tr><td class="rank">09</td><td>"دفع الثمن" / "شباب التلال"</td><td>مستوطنات</td><td>~300 ناشط</td><td>غير معروف</td><td>داخلي · جمعيات</td></tr>
       <tr><td class="rank">10</td><td>شبكة كاهان (محظورة قانونياً)</td><td>إسرائيل</td><td>~500</td><td>$2M</td><td>متبرعون أمريكيون</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>19.3 · آليات تمويل الإرهاب · التدفقات السنوية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 56 · Terror funding mechanisms</caption>
     <thead><tr><th>المصدر</th><th>الهدف</th><th>قناة التحويل</th><th class="n">المبلغ السنوي</th></tr></thead>
     <tbody>
@@ -1904,10 +1904,10 @@
       <tr><td>تشفير (محافظ OFAC)</td><td>حماس · PIJ · حزب الله</td><td>USDT, Bitcoin · OTC</td><td class="n">$40—80M</td></tr>
       <tr><td><strong>إجمالي محور إيران-حماس-حزب الله</strong></td><td colspan="2">تقدير 2026</td><td class="n"><strong>$2.5—3.5B/سنة</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>19.4 · آليات المساعدات لإسرائيل · ماذا يدخل وأين يذهب</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 57 · Aid mechanisms into Israel · 2024—2026</caption>
     <thead><tr><th>المصدر</th><th>القناة</th><th class="n">سنوي (متوسط)</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -1924,10 +1924,10 @@
       <tr class="warning"><td><strong>إجمالي "التدفقات الواردة"</strong></td><td colspan="2">مساعدات + تصدير + R&D أجنبي</td><td class="n"><strong>~$30B/سنة</strong></td></tr>
       <tr class="warning"><td colspan="2"><strong>نسبة إيران—إسرائيل</strong></td><td colspan="2" class="n"><strong>×10 — إسرائيل تحصل على 10 أضعاف البنية التحتية لمحور التهديد</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>19.5 · مكانة الدولة — إسرائيل في المنظومة العالمية 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 58 · Israel's position · global metrics 2026</caption>
     <thead><tr><th>البُعد</th><th>المؤشر</th><th class="n">إسرائيل 2026</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -1950,7 +1950,7 @@
       <tr><td>اجتماعي</td><td>معامل جيني</td><td class="n">0.38</td><td>من الأعلى في OECD</td></tr>
       <tr><td>اجتماعي</td><td>HDI</td><td class="n">0.919 · #25</td><td>انخفض من #19 في 2019</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>مكانة إسرائيل الفراكتالية</strong>: <em>كبيرة اقتصادياً، صغيرة دبلوماسياً.</em>
     إسرائيل #17 اقتصادياً · #85 ديمقراطياً · #130 في تصويتات الأمم المتحدة · #3 علمياً · #7
@@ -1984,7 +1984,7 @@
   </p>
 
   <h3>20.1 · كم يبقى من المال فعلياً · 10 ملفات أسرية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 59 · Monthly disposable income · ₪ 2026</caption>
     <thead>
       <tr>
@@ -2008,7 +2008,7 @@
       <tr><td class="rank">09</td><td>زوجان متقاعدان · معاشات معقولة</td><td class="n">14,000</td><td class="n">12,200</td><td class="n">11,000</td><td class="n">+1,200</td></tr>
       <tr><td class="rank">10</td><td>متقاعد عسكري · معاش مبكر</td><td class="n">21,000</td><td class="n">16,800</td><td class="n">14,500</td><td class="n">+2,300</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>★ العائلة الحريدية</strong> (6 أطفال، الأب يدرس): فجوة ₪4,400/شهر تُغطى من مخصصات
     الأطفال (₪2,500 لـ 6 أطفال)، دعم المدارس (₪800)، دعم الجمعيات (₪900)، دخل غير رسمي.
@@ -2016,7 +2016,7 @@
   </p>
 
   <h3>20.2 · تفصيل النفقات الإلزامية · عائلة "متوسطة"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 60 · Mandatory monthly expenses breakdown</caption>
     <thead><tr><th>البند</th><th class="n">₪/شهر</th><th class="n">% من الإجمالي</th></tr></thead>
     <tbody>
@@ -2029,10 +2029,10 @@
       <tr><td>خلوي · اشتراكات رقمية</td><td class="n">400</td><td class="n">2%</td></tr>
       <tr><td><strong>إجمالي النفقات الإلزامية</strong></td><td class="n"><strong>17,500</strong></td><td class="n"><strong>100%</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>20.3 · الوقت · كيف تتوزع 168 ساعة في الأسبوع</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 61 · Weekly time allocation · 168 hours</caption>
     <thead><tr><th>النشاط</th><th class="n">ساعة/أسبوع</th><th class="n">%</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -2049,7 +2049,7 @@
       <tr class="warning"><td>احتياط (متوسط 2024—26)</td><td class="n">1.6</td><td class="n">1.0%</td><td>25 يوماً/سنة للمجنّدين = 4 ساعات/أسبوع</td></tr>
       <tr><td><strong>إجمالي</strong></td><td class="n"><strong>168</strong></td><td class="n"><strong>100%</strong></td><td>أسبوع كامل</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>النتيجة</strong>: <strong>3.5 ساعات أسبوعية من الترفيه الحقيقي</strong>
     (0.5 ساعة/يوم) — أقل من أي دولة في OECD. نسبة العمل-للترفيه: <strong>12:1</strong>
@@ -2057,7 +2057,7 @@
   </p>
 
   <h3>20.4 · كيف تنقسم السلطات — 11 ذراع حكم، لا 3</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 62 · 11 branches of government in Israel · 2026</caption>
     <thead>
       <tr>
@@ -2082,7 +2082,7 @@
       <tr><td class="rank">11</td><td>الإعلام ("السلطة الرابعة")</td><td>خاص (مركّز)</td><td>مالكون ↔ تنظيم</td><td class="n">3.3</td></tr>
       <tr class="warning"><td class="rank">12</td><td>الضغط الخارجي · الولايات المتحدة، ICC، EU</td><td>غير رسمي · فعّال</td><td>مؤثر جداً</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13.5px; color:var(--muted); max-width:68ch;">
     <strong>البنية الحقيقية</strong>: 11 ذراع + ضغط خارجي = 12 قوة تشكّل السياسة.
     <strong>التناقض</strong>: الأذرع الأكثر استقراراً (المستشار القضائي 9.0 · بنك إسرائيل 8.7 ·
@@ -2113,7 +2113,7 @@
   </p>
 
   <h3>21.1 · الفرق بين الإقناع والتعليم</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 64 · Persuasion vs. teaching</caption>
     <thead><tr><th>البُعد</th><th>إقناع (بلاغة)</th><th>تعليم (منهجية)</th></tr></thead>
     <tbody>
@@ -2128,10 +2128,10 @@
       <tr><td>العاطفة</td><td>مُفعَّلة</td><td>غير ذات صلة · أرقام فقط</td></tr>
       <tr><td>الأثر على استقلالية الناخب</td><td>يُضيّق</td><td>يُوسّع</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>21.2 · هندسة تدفق المعلومات · 3 طبقات</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 65 · 3-layer information architecture</caption>
     <thead><tr><th>الطبقة</th><th>المحتوى</th><th>مكانه في البحث</th><th>ما يستطيع القارئ فعله</th></tr></thead>
     <tbody>
@@ -2139,10 +2139,10 @@
       <tr><td><strong>الطبقة 2 · منهجية + حساب</strong></td><td>17 مؤشراً · صيغة F · خوارزميات NCR, NFI, GQS</td><td>القسم 02 (المنهجية) · README.md</td><td>إعادة إنتاج الحساب</td></tr>
       <tr><td><strong>الطبقة 3 · نتائج · تفسير</strong></td><td>درجات، تصنيفات، نتائج</td><td>الأقسام 05—20 (النتائج)</td><td>الاعتراض، إعادة التفسير، حساب F الخاص</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>21.3 · أربعة مسارات قراءة · حسب الحاجة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 66 · 4 reading paths</caption>
     <thead><tr><th>المسار</th><th>وقت القراءة</th><th>الأقسام</th><th>للقارئ الذي —</th></tr></thead>
     <tbody>
@@ -2151,13 +2151,13 @@
       <tr><td>ج · "أريد فهم المنهجية"</td><td>25 دقيقة</td><td>+ الأقسام 02—04 + 06 + 07</td><td>يريد التحقق من جدية التحليل</td></tr>
       <tr><td>د · "أريد كل شيء"</td><td>2—3 ساعات</td><td>كل الأقسام الـ 25 · +240 اسماً · 3 PDF</td><td>باحث / صحفي / ناشط مدني</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>21.4 · كيف تحسب F الخاص بك</h3>
   <p style="font-size:14px; color:var(--text); max-width:68ch;">
     صيغة F = D × U / R تعمل على مستوى المواطن. إليك 5 أسئلة تعطيك F الخاص بك:
   </p>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 67 · Compute your own F</caption>
     <thead><tr><th>المكوّن</th><th>السؤال</th><th>مقياس الإجابة</th></tr></thead>
     <tbody>
@@ -2167,7 +2167,7 @@
       <tr><td><strong>U2</strong></td><td>هل كانت النتيجة جيدة فعلاً في نظرك (ليس فقط ما توقعته)؟</td><td>0—10</td></tr>
       <tr><td><strong>R</strong></td><td>كم من الاحتكاك المنظومي (المال، البيروقراطية، الوقت) وقف في الطريق؟</td><td>1—10 (1 = سلس · 10 = محجوب)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:14px; color:var(--text); max-width:68ch;">
     <strong>الحساب</strong>: D = (D1 + D2) / 2 · U = (U1 + U2) / 2 · F = D × U / R.
     المواطن الإسرائيلي المتوسط: D=5, U=4, R=3 → F = 6.7.
@@ -2177,7 +2177,7 @@
   </p>
 
   <h3>21.5 · كيف تعترض على النتائج · 5 طرق مشروعة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 68 · 5 legitimate ways to challenge</caption>
     <thead><tr><th>#</th><th>نوع الاعتراض</th><th>كيف</th></tr></thead>
     <tbody>
@@ -2187,10 +2187,10 @@
       <tr><td>04</td><td>اعتراض على التفسير</td><td>البيانات نفسها — السياق التاريخي مختلف</td></tr>
       <tr><td>05</td><td>اعتراض على النطاق</td><td>"X، Y، Z ناقصة" — سنضيفها في الإصدار التالي</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>21.6 · تدقيق التغطية · ما غطّينا وما ينقص</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 69 · Coverage audit</caption>
     <thead><tr><th>المجال</th><th>التغطية</th><th>ملاحظة</th></tr></thead>
     <tbody>
@@ -2218,7 +2218,7 @@
       <tr class="warning"><td>صناعة السايبر المدنية</td><td>✗ ناقصة</td><td>Pegasus، NSO، Cellebrite · +₪10B</td></tr>
       <tr class="warning"><td>منظومة الكيبوتس (255 كيبوتس)</td><td>✗ ناقصة</td><td>125 ألف ساكن</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>الخلاصة الميتا</h3>
   <p style="font-size:14.5px; color:var(--text); max-width:68ch;">
@@ -2245,7 +2245,7 @@
   </p>
 
   <h3>22.1 · 13 قائمة · التصنيف الكلي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 70 · All lists · SR + F + composite ranking</caption>
     <thead>
       <tr>
@@ -2272,10 +2272,10 @@
       <tr class="warning"><td class="rank">12</td><td>الليكود (نتنياهو)</td><td class="n">32</td><td class="n">5.5</td><td class="n">2.0</td><td class="n">2.5</td></tr>
       <tr class="warning"><td class="rank">13</td><td>قوة يهودية (بن غفير)</td><td class="n">6</td><td class="n">2.1</td><td class="n">0.1</td><td class="n">1.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>22.2 · Top 20 عضو كنيست في المجلس كاملاً</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 71 · Top 20 MKs · SR 7.0+</caption>
     <thead><tr><th class="rank">#</th><th>عضو الكنيست</th><th>القائمة</th><th class="n">SR</th></tr></thead>
     <tbody>
@@ -2300,10 +2300,10 @@
       <tr><td class="rank">19</td><td>متان كاهانا</td><td>المعسكر الوطني</td><td class="n">7.0</td></tr>
       <tr><td class="rank">20</td><td>منصور عباس</td><td>القائمة الموحدة</td><td class="n">6.8</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>22.3 · Bottom 10 · غير مؤهلين منهجياً (SR &lt; 3)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 72 · Bottom 10 MKs · unsuitable per method</caption>
     <thead><tr><th class="rank">#</th><th>عضو الكنيست</th><th>القائمة · المنصب</th><th class="n">SR</th></tr></thead>
     <tbody>
@@ -2318,10 +2318,10 @@
       <tr class="warning"><td class="rank">09</td><td>سمحا روتمان</td><td>الصهيونية الدينية · الدستور</td><td class="n">3.3</td></tr>
       <tr class="warning"><td class="rank">10</td><td>أوريئل بوسو</td><td>شاس · الصحة</td><td class="n">3.3</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>22.4 · 4 سيناريوهات لانتخابات 2027</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 73 · 4 scenarios for 2027</caption>
     <thead><tr><th>السيناريو</th><th class="n">الاحتمال</th><th>التركيبة</th><th class="n">درجة الحكومة المتوقعة</th></tr></thead>
     <tbody>
@@ -2330,7 +2330,7 @@
       <tr class="notable"><td>ج · وحدة وطنية (الليكود بدون نتنياهو + الوسط)</td><td class="n">20%</td><td>ليكود بدون نتنياهو 25 · أيزنكوت 15 · يش عتيد 18 · غانتس 8 · ليبرمان 5 = 71</td><td class="n">8.0</td></tr>
       <tr class="warning"><td>د · التفكك · لا ائتلاف</td><td class="n">10%</td><td>انتخابات ثالثة · انهيار سياسي</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>كيف يختار المواطن</h3>
   <p style="font-size:14.5px; color:var(--text); max-width:68ch;">
@@ -2358,7 +2358,7 @@
   </p>
 
   <h3>23.1 الراتب الرسمي في المنصب · 2026 (شيكل، شهرياً، إجمالي)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>المصدر: وزارة المالية · لجنة جرشوني-تمير لرواتب كبار المسؤولين · تقارير أجور كبار المسؤولين في القطاع العام 2024</caption>
     <thead><tr><th>المنصب</th><th class="n">شهري</th><th class="n">سنوي</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -2379,7 +2379,7 @@
       <tr><td>مدير شركة في مؤشر تل أبيب-35</td><td class="n">₪200—1,500K</td><td class="n">₪2.4—18M</td><td>شاملاً الخيارات وقيمة المزايا</td></tr>
       <tr><td>رئيس الهستدروت</td><td class="n">₪68,000</td><td class="n">₪816,000</td><td>+ سيارة، مكتب، صندوق تعليم</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:14.5px; max-width:68ch;">
     <strong>مُضاعف "الباب الدوّار".</strong> الراتب في المنصب هو وجه واحد. الوجه الآخر هو ما
@@ -2389,7 +2389,7 @@
   </p>
 
   <h3>23.2 رؤساء الحكومة · الأجر في المنصب مقابل الثروة المتراكمة بعد التقاعد</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الثروة = صافي الأصول المقدَّر عند التقاعد أو اليوم، حسب الصحافة الاقتصادية (TheMarker, Globes, Calcalist) وإقرارات الذمة المالية لرئيس الحكومة</caption>
     <thead><tr><th>رئيس الحكومة</th><th>السنوات</th><th class="n">الأجر المتراكم</th><th class="n">الثروة المقدَّرة اليوم</th><th>مصدر الثروة</th></tr></thead>
     <tbody>
@@ -2410,7 +2410,7 @@
       <tr class="notable"><td>نفتالي بينيت</td><td>2021—22</td><td class="n">متوسط</td><td class="n">~₪100—200M</td><td>Soluto / Cyota (قبل السياسة)</td></tr>
       <tr><td>يائير لبيد</td><td>2022</td><td class="n">متوسط</td><td class="n">~₪20—40M</td><td>إعلام، كتب، محاضرات (قبل السياسة)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted); max-width:68ch;">
     النمط: رؤساء الحكومة حتى التسعينيات تقاعدوا فقراء أو من الطبقة المتوسطة. منذ عام 2000،
     "مُضاعف الباب الدوّار" يتراوح بين <strong>5—20×</strong>: ضاعف باراك راتبه في المنصب 20
@@ -2419,7 +2419,7 @@
   </p>
 
   <h3>23.3 رؤساء الأجهزة الأمنية · الأجر مقابل "الباب الدوّار"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>عينات من 23 رئيس أركان · 14 رئيس شاباك · 13 رئيس موساد · 20 مفتش شرطة · أرقام من الصحافة الاقتصادية وتحقيقات TheMarker</caption>
     <thead><tr><th>الاسم</th><th>المنصب</th><th>السنوات</th><th>بعد المنصب</th><th class="n">الثروة المقدَّرة (₪)</th></tr></thead>
     <tbody>
@@ -2447,10 +2447,10 @@
       <tr><td>يوحنان دانينو</td><td>مفتش الشرطة</td><td>2011—15</td><td>Danino &amp; Co · استشارات</td><td class="n">~₪10M</td></tr>
       <tr><td>كوبي شبتاي</td><td>مفتش الشرطة</td><td>2021—23</td><td>انتهى · استشارات</td><td class="n">— بعد</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.4 رؤساء الجهاز القضائي · الأجر و"بعد المنصب"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وفق الصحافة القانونية، إقرارات الذمة المالية لقضاة العليا، Globes، Calcalist · رؤساء العليا، المستشارون القضائيون، النواب العامون</caption>
     <thead><tr><th>الاسم</th><th>المنصب</th><th>السنوات</th><th>بعد المنصب</th><th class="n">الثروة المقدَّرة</th></tr></thead>
     <tbody>
@@ -2467,10 +2467,10 @@
       <tr><td>أفيحاي مندلبليت</td><td>مستشار قضائي</td><td>2016—22</td><td>مكتب محاماة خاص</td><td class="n">~₪30—60M</td></tr>
       <tr><td>غالي بهراف-ميارا</td><td>مستشارة قضائية</td><td>2022—</td><td>في المنصب (بمواجهة علنية مع الحكومة)</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.5 الحاخامون الأكبرون · الأجر و"بعد"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>أجر الحاخام الأكبر: ₪42K/شهر رسمي · 15 حاخاماً أكبر إشكنازياً + سفاردياً (1948—2026). الحاخامية الكبرى · تقارير مراقب الدولة</caption>
     <thead><tr><th>الحاخام</th><th>السنوات</th><th class="n">الدرجة</th><th>بعد المنصب</th></tr></thead>
     <tbody>
@@ -2487,10 +2487,10 @@
       <tr><td>الحاخام كلمان بر</td><td>2024—</td><td class="n">7.0</td><td>في المنصب</td></tr>
       <tr><td>الحاخام دافيد يوسف</td><td>2024— (سفاردي)</td><td class="n">7.0</td><td>في المنصب · ابن الحاخام عوفاديا</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.6 رؤساء الجامعات · 2026 · الراتب العام مقابل الدخل الخارجي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مجلس التعليم العالي (مل"غ) · إقرارات الرؤساء · ملف Haaretz (2024)</caption>
     <thead><tr><th>الجامعة</th><th>الرئيس</th><th class="n">راتب سنوي</th><th>دخل إضافي / خارجي</th></tr></thead>
     <tbody>
@@ -2504,10 +2504,10 @@
       <tr><td>الجامعة المفتوحة</td><td>بروف. ميمي أيزنشطادت</td><td class="n">~₪900K</td><td>—</td></tr>
       <tr><td>أرئيل</td><td>بروف. يهودا دانون</td><td class="n">~₪900K</td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.7 رؤساء الهستدروت · "بعد"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الهستدروت العام للعمال · التاريخ من 1920 (مُدرج هنا من 1948)</caption>
     <thead><tr><th>الرئيس</th><th>السنوات</th><th>بعد</th><th class="n">الثروة المقدَّرة</th></tr></thead>
     <tbody>
@@ -2519,10 +2519,10 @@
       <tr><td>أفي نيسنكورن</td><td>2014—19</td><td>وزير عدل · محاضرات · استشارات</td><td class="n">~₪15—25M</td></tr>
       <tr><td>أرنون بار-دافيد</td><td>2019—</td><td>في المنصب</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.8 محافظو بنك إسرائيل · "بعد" (10 محافظين)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>بنك إسرائيل · تغطية التقاعد في الصحافة الاقتصادية</caption>
     <thead><tr><th>المحافظ</th><th>السنوات</th><th>بعد</th><th class="n">الثروة المقدَّرة</th></tr></thead>
     <tbody>
@@ -2537,10 +2537,10 @@
       <tr><td>كرنيت فلوغ</td><td>2013—18</td><td>معهد إسرائيل للديمقراطية · لجان</td><td class="n">~₪10M</td></tr>
       <tr><td>أمير يارون</td><td>2018—</td><td>في المنصب</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.9 أكبر 20 ثروة في إسرائيل 2026 · الثروة المتراكمة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Forbes Israel 2026 · TheMarker · Globes · أسهم عامة + تقديرات صحفيين اقتصاديين (بالمليار شيكل)</caption>
     <thead><tr><th>#</th><th>الاسم</th><th>مصدر الثروة</th><th class="n">الثروة (₪ مليار)</th><th>القطاعات</th></tr></thead>
     <tbody>
@@ -2565,7 +2565,7 @@
       <tr><td class="rank">19</td><td><strong>عائلة زبلودوفيتس</strong></td><td>نفط + بنوك</td><td class="n">3</td><td>بنوك</td></tr>
       <tr><td class="rank">20</td><td><strong>عائلة غطر</strong></td><td>صناعة</td><td class="n">2</td><td>صناعة</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted); max-width:68ch;">
     تمتلك هذه الأسر العشرون ثروة تراكمية بقيمة <strong>260 مليار ₪</strong> — 1.5 ضعف ميزانية
     الدفاع السنوية. أيال عوفر وحده — 55 مليار ₪، أكثر من ميزانية وزارة التربية والتعليم بأكملها
@@ -2573,7 +2573,7 @@
   </p>
 
   <h3>23.10 كل القادة المدانين — القائمة الكاملة 1948—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مُدانون بجريمة جزائية في المحكمة · 9 قضايا · مصادر: لوائح اتهام علنية، أحكام قضائية</caption>
     <thead><tr><th>#</th><th>الاسم</th><th>المنصب عند الإدانة / سابقاً</th><th>السنة</th><th>الجريمة</th><th>العقوبة</th></tr></thead>
     <tbody>
@@ -2587,7 +2587,7 @@
       <tr class="warning"><td class="rank">08</td><td><strong>أرييه درعي (الثانية)</strong></td><td>وزير المالية · الداخلية</td><td>2022</td><td>مخالفات ضريبية · إقرار كاذب</td><td>موقوف التنفيذ · عُزل</td></tr>
       <tr class="warning"><td class="rank">09</td><td><strong>نوحي دانكنر</strong> (رجل أعمال، ليس سياسياً)</td><td>رئيس IDB</td><td>2017</td><td>تلاعب بالأسهم</td><td>سنتان</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>الخلاصة:</strong> 9 قادة نظاميون أُدينوا خلال 78 عاماً — <strong>0.7% من 1,250
     قائداً</strong> مُسحوا، منخفض بالمقارنة مع ديمقراطيات مماثلة (إيطاليا ~5%، روسيا ~15%)،
@@ -2596,7 +2596,7 @@
   </p>
 
   <h3>23.11 قادة تحت التحقيق النشط · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>ملفات مفتوحة · لوائح اتهام مقدَّمة أو تحقيقات شرطية جارية · 2026</caption>
     <thead><tr><th>الاسم</th><th>المنصب</th><th>القضايا</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -2611,7 +2611,7 @@
       <tr class="warning"><td><strong>النائب دافيد بيتان</strong></td><td>الليكود</td><td>قضايا رشوة من فترة رئاسة بلدية ريشون لتسيون</td><td>محاكمة مفتوحة · 2023—</td></tr>
       <tr class="warning"><td><strong>أهارون حليفا</strong> · <strong>إسحاق فيليب</strong> وآخرون</td><td>ضباط جيش كبار</td><td>تحقيق 7/10 · قضية "القبو"</td><td>الجيش تحت لجنة تحقيق 2026</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>23.12 خريطة كثافة الفساد · 1948—2026 (حسب العقد والقطاع)</h3>
   <figure>
@@ -2765,7 +2765,7 @@
   </p>
 
   <h3>23.13 "الباب الدوّار" · تقدير الضرر المتراكم</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الضرر المتراكم مقدَّر على افتراض أن كل قائد كبير ينتقل للقطاع الخاص يؤثر على نحو 50 مليون شيكل من قرارات الحكومة المستقبلية خلال 10 سنوات بعد المنصب. أرقام إجمالية — بهامش ثقة واسع.</caption>
     <thead><tr><th>نوع الانتقال</th><th>العدد</th><th class="n">الضرر المتراكم (مليار ₪)</th></tr></thead>
     <tbody>
@@ -2776,7 +2776,7 @@
       <tr><td>رئيس حكومة → استشارات دولية · صناديق</td><td>5</td><td class="n">1.0</td></tr>
       <tr class="warning"><td><strong>مجموع الضرر المقدَّر خلال 30 عاماً (1996—2026)</strong></td><td><strong>~50</strong></td><td class="n"><strong>5.1</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p>
     <strong>الحد الأعلى للتقدير</strong> (وفق مؤشر النزاهة العامة): يُكلّف "الباب الدوّار"
@@ -2808,7 +2808,7 @@
   </p>
 
   <h3>24.1 اليهود العلمانيون · 3.8 مليون · 38% من السكان</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>5 شرائح فرعية · F اليوم مقابل الذروة التاريخية · المصدر: CBS المسح الاجتماعي · V-Dem · تقارير المجتمع</caption>
     <thead><tr><th>الشريحة الفرعية</th><th class="n">السكان</th><th class="n">%</th><th class="n">F اليوم</th><th>الاتجاه</th><th>التصويت السائد</th></tr></thead>
     <tbody>
@@ -2818,10 +2818,10 @@
       <tr class="warning"><td>علماني إثيوبي</td><td class="n">165K</td><td class="n">1.65</td><td class="n">3.6</td><td>↓ هبوط</td><td>المعسكر الحكومي · بلا حليف واضح</td></tr>
       <tr class="warning"><td>علماني من مواليد البلاد "الجيل الثالث"</td><td class="n">380K</td><td class="n">3.8</td><td class="n">1.7</td><td>↓↓ انهيار</td><td>هجرة متصاعدة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.2 اليهود الصهاينة الدينيون · 1.2 مليون · 12%</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>3 شرائح فرعية · استقطاب داخلي حاد</caption>
     <thead><tr><th>الشريحة الفرعية</th><th class="n">السكان</th><th class="n">%</th><th class="n">F اليوم</th><th>الاتجاه</th><th>التصويت</th></tr></thead>
     <tbody>
@@ -2829,10 +2829,10 @@
       <tr class="warning"><td>حرد"ل (صهيوني ديني متشدد)</td><td class="n">420K</td><td class="n">4.2</td><td class="n">13.5</td><td>↑ صاعد</td><td>الصهيونية الدينية (سموتريتش)</td></tr>
       <tr class="warning"><td>صهيوني ديني فائق التشدد / بؤر استيطانية</td><td class="n">130K</td><td class="n">1.3</td><td class="n">20.0</td><td>↑↑ صعود حاد</td><td>عوتسما يهوديت (بن غفير)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.3 اليهود الحريديم · 800 ألف · 8%</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>3 شرائح فرعية · F متوسط 14—15 · 30 ضعف ما كان في 1948</caption>
     <thead><tr><th>الشريحة الفرعية</th><th class="n">السكان</th><th class="n">%</th><th class="n">F اليوم</th><th>الاتجاه</th><th>الحزب</th></tr></thead>
     <tbody>
@@ -2840,10 +2840,10 @@
       <tr class="warning"><td>الحريديم الحسيديم</td><td class="n">280K</td><td class="n">2.8</td><td class="n">15</td><td>↑↑ صعود حاد</td><td>أغودات يسرائيل (ساتمار · غور · حبد)</td></tr>
       <tr class="warning"><td>الحريديم السفارديم</td><td class="n">100K</td><td class="n">1.0</td><td class="n">12</td><td>↑ صاعد</td><td>شاس (درعي)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.4 اليهود المزراحيم (تعريف ذاتي) · 2.6 مليون · 26% · تداخل جزئي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>المزراحيم ليسوا كتلة واحدة بل يتوزّعون حسب التوجه — بعضهم يظهر أيضاً تحت العلمانيين والدينيين</caption>
     <thead><tr><th>الشريحة الفرعية</th><th class="n">السكان</th><th class="n">F اليوم</th><th>التصويت السائد</th></tr></thead>
     <tbody>
@@ -2854,10 +2854,10 @@
       <tr><td>من أصل عراقي/إيراني/أفغاني</td><td class="n">400K</td><td class="n">6.5</td><td>الليكود · شاس</td></tr>
       <tr><td>من أصل يوناني/بلغاري/يوغسلافي ("مزراحيم بيض")</td><td class="n">150K</td><td class="n">8.0</td><td>متنوع</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.5 عرب إسرائيل · 1.7 مليون · 17%</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>5 شرائح فرعية · الفجوة الداخلية من المسيحي (F=5.8) إلى البدوي (F=1.0) هي 5.8 ضعف</caption>
     <thead><tr><th>الشريحة الفرعية</th><th class="n">السكان</th><th class="n">%</th><th class="n">F اليوم</th><th>الاتجاه</th><th>التصويت السائد</th></tr></thead>
     <tbody>
@@ -2867,10 +2867,10 @@
       <tr class="warning"><td>العرب البدو</td><td class="n">240K</td><td class="n">2.4</td><td class="n">1.0</td><td>↓↓↓ انهيار</td><td>متنوع · 35 قرية "غير معترف بها"</td></tr>
       <tr><td>الشركس</td><td class="n">3.5K</td><td class="n">—</td><td class="n">7.0</td><td>→ مستقر</td><td>متنوع · يخدمون في الجيش</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.6 جدول ملخّص · 23 شريحة فرعية مرتّبة حسب F (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>جميع 10 ملايين مقيم في إسرائيل مُرتّبون حسب F لشريحتهم الفرعية · المصدر: توليف من 4 مصادر أولية</caption>
     <thead><tr><th class="rank">#</th><th>الشريحة الفرعية</th><th class="n">F</th><th class="n">السكان</th><th class="n">الاتجاه</th></tr></thead>
     <tbody>
@@ -2898,7 +2898,7 @@
       <tr class="warning"><td class="rank">22</td><td>علماني مواليد "الجيل الثالث"</td><td class="n">1.7</td><td class="n">380K</td><td>↓↓</td></tr>
       <tr class="warning"><td class="rank">23</td><td>البدو</td><td class="n">1.0</td><td class="n">240K</td><td>↓↓↓</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>24.7 نتيجة · "تباين F = 27 ضعفاً"</h3>
   <p>
@@ -2935,7 +2935,7 @@
   </p>
 
   <h3>25.1 بنية السلطات الـ 257</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الداخلية · CBS · 2024</caption>
     <thead><tr><th>النوع</th><th class="n">العدد</th><th class="n">السكان</th><th class="n">%</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -2944,10 +2944,10 @@
       <tr><td>مجالس إقليمية</td><td class="n">55</td><td class="n">1.0M</td><td class="n">10%</td><td>تضم تجمعات صغيرة</td></tr>
       <tr><td><strong>المجموع</strong></td><td class="n"><strong>257</strong></td><td class="n"><strong>10M</strong></td><td class="n"><strong>100%</strong></td><td>كل سكان إسرائيل</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>25.2 أكبر 20 مدينة · F واسم رئيس البلدية (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>CBS · وزارة الداخلية · السلطة المحلية · F محتسب من 6 مؤشرات</caption>
     <thead><tr><th class="rank">#</th><th>المدينة</th><th class="n">السكان</th><th>رئيس البلدية (2026)</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -2972,10 +2972,10 @@
       <tr class="notable"><td class="rank">19</td><td><strong>رعنانا</strong></td><td class="n">83,000</td><td>حاييم بروييدا</td><td class="n"><strong>17</strong></td></tr>
       <tr><td class="rank">20</td><td>حديرة</td><td class="n">100,000</td><td>نير بن حاييم</td><td class="n">11</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>25.3 توزيع إلى 8 فئات · F متوسط ونتيجة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>جميع السلطات الـ 257 مُجمَّعة في 8 مجموعات بقاسم مشترك قطاعي/جغرافي</caption>
     <thead><tr><th>الفئة</th><th class="n">عدد السلطات</th><th class="n">F متوسط</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -2988,7 +2988,7 @@
       <tr class="warning"><td>مدن عربية (الناصرة، سخنين، شفاعمرو، أم الفحم)</td><td class="n">15</td><td class="n">4</td><td>تمييز بنيوي · بطالة 28%</td></tr>
       <tr class="warning"><td>قرى بدوية (رهط، تل السبع + 35 "غير معترف بها")</td><td class="n">43</td><td class="n">2</td><td>35 قرية بلا كهرباء/مياه/بنية</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>25.4 فجوة التمويل · شيكل/مقيم/سنة</h3>
   <figure>
@@ -3022,7 +3022,7 @@
   </p>
 
   <h3>25.5 أكبر 15 قضية فساد في السلطات المحلية · 2015—2025</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · أحكام · تحقيقات شرطية · المصدر: النيابة العامة، تقارير مراقب الدولة</caption>
     <thead><tr><th class="rank">#</th><th>السلطة</th><th>رئيس البلدية</th><th>القضية</th><th>السنوات</th></tr></thead>
     <tbody>
@@ -3042,7 +3042,7 @@
       <tr class="warning"><td class="rank">14</td><td>حديرة</td><td>نير بن حاييم</td><td>مناقصات</td><td>2020</td></tr>
       <tr class="warning"><td class="rank">15</td><td>حولون</td><td>شاؤول ليفي</td><td>مناقصات</td><td>2019</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>إجمالي الضرر من الفساد في السلطات المحلية (2015—2025):</strong> <strong>5 مليار
     شيكل</strong> — بمعدل 42 قضية في العقد. أظهرت الفقرة 23.12 (الخارطة الإجمالية) 129 قضية
@@ -3050,7 +3050,7 @@
   </p>
 
   <h3>25.6 جدول 6 مؤشرات حسب الفئة (F · GQS · BE · CBE · I · P)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>GQS=جودة إدارة · BE=نسبة تنفيذ الميزانية (1.0 مثالي) · CBE=نسبة فائدة/تكلفة · I=ابتكار · P=نسبة اقتراع</caption>
     <thead><tr><th>الفئة</th><th class="n">F</th><th class="n">GQS</th><th class="n">BE</th><th class="n">CBE</th><th class="n">I</th><th class="n">P</th></tr></thead>
     <tbody>
@@ -3063,7 +3063,7 @@
       <tr class="warning"><td><strong>مدن عربية</strong></td><td class="n">4</td><td class="n">4.0</td><td class="n">1.20</td><td class="n">35%</td><td class="n">5</td><td class="n">35%</td></tr>
       <tr class="warning"><td><strong>قرى بدوية</strong></td><td class="n">2</td><td class="n">3.0</td><td class="n">1.30</td><td class="n">25%</td><td class="n">4</td><td class="n">25%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>25.7 قوانين فركتالية في السلطات المحلية</h3>
   <ul style="margin:14px 0 20px; padding-right:24px; font-size:15px; line-height:1.7;">
@@ -3073,7 +3073,7 @@
   </ul>
 
   <h3>25.8 فرصة الوفورات · 10 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>المنطق: 257 سلطة مع 257 نظام محاسبة، رواتب، خزائن — تشتّت بلا قيمة مضافة. دمج + تمويل متساوٍ سيوفر ~10% من إنفاق الحكم المحلي</caption>
     <thead><tr><th>الفرصة</th><th class="n">وفورات سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -3085,7 +3085,7 @@
       <tr><td>تقليل الفساد (إنفاذ النيابة) في السلطات</td><td class="n">1.5</td></tr>
       <tr class="notable"><td><strong>إجمالي الوفورات المحتملة</strong></td><td class="n"><strong>10</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الداخلية · CBS الكتاب الإحصائي السنوي 2024 · مركز الحكم
@@ -3107,7 +3107,7 @@
   </p>
 
   <h3>26.1 بنية منظومة الدين · 8 فروع</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الخدمات الدينية · الحاخامية الكبرى · تقارير مراقب الدولة 2023 · ميزانيات 2024</caption>
     <thead><tr><th>الفرع</th><th class="n">العدد</th><th class="n">ميزانية (مليون ₪/سنة)</th><th class="n">موظفون</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3124,10 +3124,10 @@
       <tr><td>يشيفات + كوللِل (دعم حكومي)</td><td class="n">~1,700</td><td class="n">480</td><td class="n">—</td><td>ليسوا موظفي دولة مباشرين</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>8 فروع</strong></td><td class="n"><strong>3,220</strong></td><td class="n"><strong>5,820</strong></td><td>+ 50 ألف طالب يشيفا على دعم</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>26.2 7 هيئات كشروت متنافسة · احتكارات قطاعية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>كل هيئة تسيطر على شريحة سوقية قطاعية · المصدر: وزارة الخدمات الدينية، تقرير مراقب الدولة 2022</caption>
     <thead><tr><th>هيئة الكشروت</th><th>مَن تدعمها</th><th class="n">حصة السوق</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3139,10 +3139,10 @@
       <tr><td><strong>بد"ص "أغودات يسرائيل"</strong></td><td>أغودات يسرائيل</td><td class="n">~3%</td><td>حسيدي</td></tr>
       <tr><td>كشرويات صغيرة (الحاخام روبين، أور يوسف وغيرها)</td><td>خاص</td><td class="n">~5%</td><td>باسم الحاخام</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>26.3 F لـ 6 أنظمة دينية فرعية (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>F = D×U/R · المصدر: توليف من ملفات البحث · CBS المسح الاجتماعي 2024</caption>
     <thead><tr><th>النظام الفرعي</th><th class="n">D</th><th class="n">U</th><th class="n">R</th><th class="n">F</th><th>الاتجاه</th></tr></thead>
     <tbody>
@@ -3153,10 +3153,10 @@
       <tr><td>القضاة الشرعيون</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">5.0</td><td>→ مستقر</td></tr>
       <tr><td>المجلس الروحاني الدرزي</td><td class="n">6</td><td class="n">6</td><td class="n">3</td><td class="n">12.0</td><td>→ مستقر</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>26.4 فساد في السلطات الدينية · قضايا رئيسية 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · تقارير مراقب الدولة 2018، 2022، 2024 حول السلطات الدينية والكشروت</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>العقوبة / الحالة</th></tr></thead>
     <tbody>
@@ -3171,7 +3171,7 @@
       <tr class="warning"><td class="rank">09</td><td><strong>قضية "أغوداث يسرائيل" ($30M)</strong></td><td>2016</td><td>أغوداث يسرائيل أمريكا</td><td>أموال أجنبية غير مسجّلة · FBI</td></tr>
       <tr class="warning"><td class="rank">10</td><td><strong>قضية شهادات تهوّد مزوّرة</strong></td><td>2024</td><td>محاكم خاصة</td><td>إدانة حاخام واحد · إلغاء 300 تهوّد</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>26.5 فجوات الميزانية بين القطاعات الدينية · ₪/مقيم/سنة</h3>
   <figure>
@@ -3204,7 +3204,7 @@
   </p>
 
   <h3>26.6 "الباب الدوّار" من الحاخامية إلى السياسة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>حاخامات أكبرون فتحوا دروب السلطة السياسية · أبناؤهم يخدمون في حاخاميات أو يشيفات عائلية</caption>
     <thead><tr><th>الحاخام / القطاع</th><th>الانتقال</th><th>الامتداد</th></tr></thead>
     <tbody>
@@ -3214,10 +3214,10 @@
       <tr><td>الحاخام دافيد لاو (الحاخام الأكبر 2013—23)</td><td>أخوه — عضو كنيست · ابن أخيه — عضو كنيست</td><td>عائلي</td></tr>
       <tr><td>الحاخام درعي (ليس حاخاماً، لكنه يسيطر على الحاخامية)</td><td>وزير الداخلية × 3 · أُدين مرتين · يخدم من جديد</td><td>35 عاماً</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>26.7 فرصة الوفورات · 1.5 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إن دُمجت السلطات الدينية في السلطات المحلية (كما في معظم الديمقراطيات) وفُتح سوق الكشروت — الوفر السنوي</caption>
     <thead><tr><th>الفرصة</th><th class="n">الوفورات السنوية (مليون ₪)</th></tr></thead>
     <tbody>
@@ -3230,7 +3230,7 @@
       <tr><td>إنفاذ الرقابة على البد"صات الخاصة</td><td class="n">150</td></tr>
       <tr class="notable"><td><strong>مجموع الوفورات المحتملة</strong></td><td class="n"><strong>1,500</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الخدمات الدينية · الحاخامية الكبرى · تقرير مراقب الدولة
@@ -3251,7 +3251,7 @@
   </p>
 
   <h3>27.1 5 تيارات التعليم · طلاب، ميزانية، أساسيات</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>CBS · وزارة التربية والتعليم، التقرير السنوي 2024 · تغطية المنهاج الأساسي حسب التيار</caption>
     <thead><tr><th>التيار</th><th class="n">طلاب</th><th class="n">% من الإجمالي</th><th class="n">مدارس</th><th class="n">المنهاج الأساسي</th><th>الإشراف</th></tr></thead>
     <tbody>
@@ -3263,7 +3263,7 @@
       <tr class="warning"><td>التعليم البدوي (تيار فرعي)</td><td class="n">65,000</td><td class="n">3%</td><td class="n">140</td><td class="n">90%</td><td>الوزارة — نوعية متدنية</td></tr>
       <tr><td><strong>المجموع</strong></td><td class="n"><strong>2,100,000</strong></td><td class="n"><strong>100%</strong></td><td class="n"><strong>5,000</strong></td><td class="n">—</td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>27.2 فجوة التمويل · شيكل/طالب/سنة (2024)</h3>
   <figure>
@@ -3299,7 +3299,7 @@
   </p>
 
   <h3>27.3 نتائج PISA 2022 حسب التيار — فجوة 2.5×</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>PISA 2022 · OECD · متوسط درجة الرياضيات · المصدر: OECD + رمه (السلطة الوطنية للقياس والتقييم)</caption>
     <thead><tr><th>التيار</th><th class="n">PISA رياضيات</th><th class="n">PISA قراءة</th><th class="n">PISA علوم</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3312,10 +3312,10 @@
       <tr><td>متوسط إسرائيل</td><td class="n">470</td><td class="n">465</td><td class="n">470</td><td>دون OECD 490</td></tr>
       <tr><td>متوسط OECD</td><td class="n">490</td><td class="n">480</td><td class="n">485</td><td>مرجع المقارنة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>27.4 30 وزير تربية 1948—2026 · أعلى 10 والأخيرون</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة التربية والتعليم · 30 وزيراً في 78 عاماً · متوسط الولاية 2.6 سنة (قصير جداً)</caption>
     <thead><tr><th>الوزير</th><th>السنوات</th><th>الإنجاز / الإخفاق الرئيسي</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -3331,10 +3331,10 @@
       <tr class="warning"><td>رافي بيرتس (البيت اليهودي)</td><td>2019—20</td><td>ولاية قصيرة · كورونا</td><td class="n">4.0</td></tr>
       <tr class="warning"><td><strong>يوآف كيش</strong> (الليكود)</td><td>2022—</td><td>تقليص ميزانيات مراكز البحث · نزاع مع لجنة الآباء</td><td class="n">3.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>27.5 نقابات المعلمين · السيطرة على سوق العمل</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>3 نقابات معلمين · الهستدروت · اتفاقيات مفاوضة جماعية</caption>
     <thead><tr><th>النقابة</th><th class="n">أعضاء</th><th>القطاع</th><th>الرئيس (2026)</th></tr></thead>
     <tbody>
@@ -3343,7 +3343,7 @@
       <tr><td>اتحاد المعلمين الحريديم</td><td class="n">8,000</td><td>المستقل + معيان</td><td>الحاخام يعقوب كوهين</td></tr>
       <tr><td>رابطة المعلمين العرب (غير رسمية)</td><td class="n">35,000</td><td>التعليم العربي</td><td>تابع لهستدروت المعلمين</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:14px; max-width:68ch;">
     <strong>موازين القوى.</strong> في المجتمع الغربي المتوسط، يكسب المعلم 90% من راتب خريج
     جامعي. في إسرائيل — <strong>65%</strong>. من هنا نقص <strong>15,000 وظيفة تعليم</strong>
@@ -3352,7 +3352,7 @@
   </p>
 
   <h3>27.6 أعلى 15 مدرسة ثانوية في إسرائيل 2026 (بغروت + منهاج أساسي)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>المصدر: وزارة التربية والتعليم تقرير 2024 · نسبة بغروت + رياضيات 5 وحدات · توزع جغرافي</caption>
     <thead><tr><th class="rank">#</th><th>المدرسة</th><th>المدينة</th><th class="n">% بغروت</th><th class="n">% رياضيات 5 وحدات</th></tr></thead>
     <tbody>
@@ -3372,10 +3372,10 @@
       <tr><td class="rank">14</td><td>القرية الخضراء</td><td>رمات هشارون</td><td class="n">90%</td><td class="n">48%</td></tr>
       <tr><td class="rank">15</td><td>كارميل زفولون (عاليم)</td><td>حيفا</td><td class="n">89%</td><td class="n">45%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>27.7 معدل التسرّب حسب القطاع · 2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>ترك المدرسة قبل سن 18 · تقرير التسرّب الوزاري 2024</caption>
     <thead><tr><th>القطاع</th><th class="n">معدل التسرّب</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3388,7 +3388,7 @@
       <tr class="warning"><td>التعليم البدوي</td><td class="n">22.5%</td><td>9× يهودي المركز · الأعلى في إسرائيل</td></tr>
       <tr><td>متوسط إسرائيل</td><td class="n">8.5%</td><td>فوق OECD (4.5%)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>27.8 العلاقة بين التعليم والناتج المحلي</h3>
   <p style="max-width:68ch;">
@@ -3400,7 +3400,7 @@
   </p>
 
   <h3>27.9 فرصة الوفورات + النمو · 25 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>ملخص إمكانية التحسين في منظومة التعليم — وفورات تشغيلية + نمو إضافي للناتج</caption>
     <thead><tr><th>الفرصة</th><th class="n">مليار ₪/سنة</th></tr></thead>
     <tbody>
@@ -3412,7 +3412,7 @@
       <tr><td>إصلاح تعيينات المعلمين (إنهاء التعيينات السياسية)</td><td class="n">0.8</td></tr>
       <tr class="notable"><td><strong>مجموع إمكانية النمو + الوفورات</strong></td><td class="n"><strong>25+</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة التربية والتعليم تقرير سنوي 2024 · CBS · رمه (السلطة
@@ -3434,7 +3434,7 @@
   </p>
 
   <h3>28.1 بنية منظومة الصحة · 6 فروع</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الصحة · مشروع ميزانية 2025 · تقرير OECD Health at a Glance 2023</caption>
     <thead><tr><th>الفرع</th><th class="n">العدد</th><th class="n">ميزانية (مليار ₪/سنة)</th><th class="n">موظفون</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3446,10 +3446,10 @@
       <tr><td>الصحة النفسية (دُمجت في الصناديق 2015)</td><td class="n">—</td><td class="n">3.2</td><td class="n">6,000</td><td>ناقصة التمويل تاريخياً</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>6 فروع</strong></td><td class="n"><strong>~90</strong></td><td class="n"><strong>162,000</strong></td><td>7.4% من الناتج · OECD 9.2%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>28.2 4 صناديق المرضى · F وخدمة (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الصحة · "رضا المؤمَّنين" (مسح دوري) · صناديق المرضى الإسرائيلية منذ 1912</caption>
     <thead><tr><th>الصندوق</th><th class="n">مؤمَّنون</th><th class="n">% حصة</th><th>الرئيس (2026)</th><th class="n">الرضا (/10)</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -3458,7 +3458,7 @@
       <tr><td><strong>مئوحيدت</strong></td><td class="n">1.3M</td><td class="n">14%</td><td>سوفي بن-شيطريت</td><td class="n">7.8</td><td class="n">10</td></tr>
       <tr class="warning"><td><strong>لئوميت</strong></td><td class="n">750K</td><td class="n">8%</td><td>إيلا حيموفيتش</td><td class="n">6.5</td><td class="n">6</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:14px; max-width:68ch;">
     <strong>النمط.</strong> تتصدّر مكابي (F=14) الرضا، لكن كلاليت تخدم 52% من السكان — بمن
     فيهم معظم الأطراف، الحريديم، والعرب، حيث النقص أشد. تعاني لئوميت (F=6) من مرافق هزيلة
@@ -3466,7 +3466,7 @@
   </p>
 
   <h3>28.3 أكبر 15 مستشفى في إسرائيل · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Newsweek World's Best Hospitals 2025 · مؤشر جودة المستشفيات لوزارة الصحة 2024 · 15 من أصل 45 مستشفى عام/خاص</caption>
     <thead><tr><th class="rank">#</th><th>المستشفى</th><th>المدينة</th><th class="n">أسرة</th><th>الملكية</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -3486,10 +3486,10 @@
       <tr><td class="rank">14</td><td>الجليل الغربي (نهاريا)</td><td>نهاريا</td><td class="n">650</td><td>حكومي</td><td class="n">6.8 · أضرار حرب الشمال</td></tr>
       <tr class="warning"><td class="rank">15</td><td>بوريا (بديه)</td><td>طبريا</td><td class="n">320</td><td>حكومي</td><td class="n">6.5 · أطراف شديدة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>28.4 فجوات الخدمة · مركز مقابل أطراف (2024)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>تقرير "فجوات الأطراف" لوزارة الصحة 2024 · OECD Health at a Glance · مؤشر الوصول</caption>
     <thead><tr><th>المؤشر</th><th class="n">تل أبيب</th><th class="n">المركز</th><th class="n">الشمال</th><th class="n">الجنوب</th><th>متوسط OECD</th></tr></thead>
     <tbody>
@@ -3500,7 +3500,7 @@
       <tr class="warning"><td>وفيات الرضّع (لكل 1,000 ولادة)</td><td class="n">2.4</td><td class="n">2.9</td><td class="n">5.1</td><td class="n">6.8</td><td>4.2</td></tr>
       <tr><td>متوسط العمر المتوقع (سنوات)</td><td class="n">84.2</td><td class="n">83.1</td><td class="n">80.5</td><td class="n">79.2</td><td>80.6</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>فجوة ×2.</strong> يعيش ساكن تل أبيب في المتوسط <strong>5 سنوات أكثر</strong> من
     ساكن الجنوب، في بيئة فيها <strong>×2.3</strong> أطباء، ويصل إلى طبيب اختصاصي
@@ -3532,7 +3532,7 @@
   </figure>
 
   <h3>28.6 وزراء الصحة 1996—2026 · آخر 10</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الصحة · آخر 10 وزراء · متوسط الولاية 3.0 سنوات · ليتسمان (شاس) الأطول — 10 سنوات</caption>
     <thead><tr><th>الوزير</th><th>السنوات</th><th>الحزب</th><th>الإنجاز / الإخفاق الرئيسي</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -3545,10 +3545,10 @@
       <tr><td>نيتسان هوروفيتس</td><td>2021—22</td><td>مريتس</td><td>فتح الحشيش الطبي · إزالة الوصمة</td><td class="n">8.0</td></tr>
       <tr><td>أوريئيل بوسو</td><td>2022—</td><td>شاس</td><td>في المنصب · تقليصات · نزاع مع الاتحاد الطبي</td><td class="n">4.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>28.7 الفساد في الطب · قضايا 2010—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · تقرير مراقب الدولة 2023 (شراء الأدوية) · النيابة العامة</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -3560,10 +3560,10 @@
       <tr class="warning"><td class="rank">06</td><td>قضية الطب الخاص في المستشفيات العامة</td><td>مستمر</td><td>أطباء كبار</td><td>أطباء يستخدمون غرف مستشفيات عامة لعمل خاص</td></tr>
       <tr class="warning"><td class="rank">07</td><td>قضية أسوتا (فلترة مؤمَّني مكابي)</td><td>2023</td><td>أسوتا + مكابي</td><td>تحديد مواعيد حسب شابان · لجنة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>28.8 فرصة التحسين · 15 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين منظومة الصحة · مقارنات OECD · بنك إسرائيل 2024</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -3575,7 +3575,7 @@
       <tr><td>زيادة ميزانية الصحة النفسية (+40%)</td><td class="n">+1 (ناتج · أقل أيام مرض)</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين + الوفورات</strong></td><td class="n"><strong>15+</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الصحة التقرير السنوي 2024 · OECD Health at a Glance 2023 ·
@@ -3596,7 +3596,7 @@
   </p>
 
   <h3>29.1 البنية · منظومتان + 7 مخصّصات رئيسية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مؤسسة التأمين الوطني + وزارة الرفاه · ميزانيات 2024</caption>
     <thead><tr><th>المكوّن</th><th class="n">الميزانية (مليار ₪/سنة)</th><th class="n">المتلقّون</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3616,10 +3616,10 @@
       <tr><td>— مهاجرون جدد + محتاجون</td><td class="n">4.5</td><td class="n">120K</td><td>هجرة من أوروبا الشرقية · إثيوبيا</td></tr>
       <tr class="notable"><td><strong>مجموع الرفاه + التأمين الوطني</strong></td><td class="n"><strong>125</strong></td><td class="n"><strong>1.3M+750K</strong></td><td>18% من ميزانية الدولة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>29.2 معدل الفقر حسب القطاع (2024)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مؤسسة التأمين الوطني · تقرير أبعاد الفقر 2024 · خط الفقر: ₪3,700/فرد/شهر</caption>
     <thead><tr><th>القطاع</th><th class="n">% في الفقر</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3636,7 +3636,7 @@
       <tr><td>المسنّون</td><td class="n">15%</td><td>×1.5 OECD</td></tr>
       <tr><td>الأسر وحيدة الوالد</td><td class="n">33%</td><td>×3 العلماني</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>29.3 ظاهرة شاذة · "العاملون الفقراء"</h3>
   <p style="max-width:68ch;">
@@ -3648,7 +3648,7 @@
   </p>
 
   <h3>29.4 فجوة تحصيل الحقوق · "الاستحقاق الأسود"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>نسبة المستحقين الذين لا يتحصّلون على المخصّصات · التأمين الوطني 2023 · "الاستحقاق الأسود"</caption>
     <thead><tr><th>المخصّصات</th><th class="n">مستحقون</th><th class="n">متحصّلون</th><th class="n">% تحصيل</th><th>السبب</th></tr></thead>
     <tbody>
@@ -3658,14 +3658,14 @@
       <tr class="warning"><td>تكميلة شيخوخة للمحتاج</td><td class="n">350K</td><td class="n">230K</td><td class="n">66%</td><td>صعوبات تقنية · 70+ سنة</td></tr>
       <tr><td>مخصّصات أطفال (غير مسجّلين)</td><td class="n">22K</td><td class="n">8K</td><td class="n">36%</td><td>بدو "غير معترف بهم" · لاجئو حرب</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>الخسارة للدولة: 3 مليار ₪ سنوياً</strong> لا تصل للمستحقين — خسارة لو تم تحصيلها
     تلقائياً لخفّضت الفقر 3—5 نقاط مئوية.
   </p>
 
   <h3>29.5 أزمة الأخصائيين الاجتماعيين · "1:150 بدل 1:50"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>تقرير وزارة الرفاه 2024 · اتحاد الأخصائيين الاجتماعيين · نقص 3,000+ وظيفة</caption>
     <thead><tr><th>المؤشر</th><th class="n">إسرائيل 2024</th><th class="n">المعيار الدولي</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3675,10 +3675,10 @@
       <tr><td>متوسط الراتب (إجمالي)</td><td class="n">₪11,200</td><td class="n">—</td><td>72% من متوسط الأجور</td></tr>
       <tr class="warning"><td>وفيات أطفال تحت الإشراف (/سنة)</td><td class="n">8—15</td><td class="n">0—2</td><td>فشل نظامي</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>29.6 قضايا فساد في الرفاه</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · تقرير مراقب الدولة 2022 (أطفال في خطر) · النيابة العامة</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -3688,10 +3688,10 @@
       <tr class="warning"><td class="rank">04</td><td>قضية دعم المهاجرين</td><td>2019—20</td><td>جمعيات دعم مدعومة من الدولة</td><td>تسجيل مزدوج · إدانة 2</td></tr>
       <tr class="warning"><td class="rank">05</td><td>قضية احتيال إعاقة (ادعاءات كاذبة)</td><td>مستمر</td><td>مؤسسة التأمين الوطني</td><td>8,000 حالة قيد التحقيق · ضرر 500 مليون ₪</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>29.7 فرصة التحسين · 20 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين منظومة الرفاه · اقتراحات بنك إسرائيل 2024 + معهد ميلوت</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -3704,7 +3704,7 @@
       <tr><td>إصلاح المؤسسات (الانتقال للكفالة · ترشيد تكاليف)</td><td class="n">1</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>20</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: مؤسسة التأمين الوطني تقرير أبعاد الفقر 2024 · وزارة الرفاه
@@ -3727,7 +3727,7 @@
   </p>
 
   <h3>30.1 البنية · 6 وسائل نقل</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة النقل · مشروع ميزانية 2025 · سلطة الشركات الحكومية</caption>
     <thead><tr><th>الوسيلة</th><th class="n">ميزانية (مليار ₪/سنة)</th><th class="n">موظفون</th><th class="n">ركاب (مليون/سنة)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3739,10 +3739,10 @@
       <tr><td>الطيران المدني (إل عال، إسرائير، أركيع)</td><td class="n">—</td><td class="n">—</td><td class="n">24M</td><td>عودة إل عال للدولة 2020</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>41</strong></td><td class="n"><strong>50,700</strong></td><td class="n"><strong>929M</strong></td><td>+ نتيفي يسرائيل للطرق</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>30.2 F لكل مشغّل نقل · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة النقل · مؤشر رضا الركاب · دقة المواعيد · توزيع الخطوط</caption>
     <thead><tr><th>المشغّل</th><th>النوع</th><th class="n">F</th><th class="n">الدرجة (/10)</th><th>الحالة 2026</th></tr></thead>
     <tbody>
@@ -3755,10 +3755,10 @@
       <tr><td>إيغد</td><td>حافلات</td><td class="n">10</td><td class="n">5.0</td><td>متوسط · معظم القدس</td></tr>
       <tr class="warning"><td><strong>قطار إسرائيل</strong></td><td>قطار</td><td class="n">8</td><td class="n">4.0</td><td><strong>تأخيرات مزمنة · 28%</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>30.3 تنفيذ الميزانية (BE) · 2015—2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة المالية · لجنة المالية تقرير 2024 · BE=1.0 مثالي · BE=1.5 = تجاوز 50%</caption>
     <thead><tr><th>المشغّل</th><th class="n">BE</th><th class="n">تجاوز سنوي (مليار ₪)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3769,10 +3769,10 @@
       <tr class="warning"><td>القطار الخفيف القدس</td><td class="n">1.65</td><td class="n">0.5</td><td>تكاليف نهائية في البناء</td></tr>
       <tr class="warning"><td><strong>مترو تل أبيب</strong></td><td class="n"><strong>1.90</strong></td><td class="n"><strong>7.5</strong></td><td><strong>×1.9 الميزانية!</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>30.4 الفساد في النقل · 2008—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · مراقب الدولة 2019، 2022، 2024 (قطار، مترو، إيغد)</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th class="n">المبلغ (مليون ₪)</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -3785,7 +3785,7 @@
       <tr class="warning"><td class="rank">07</td><td>قضية إل عال (دعم كورونا حريدي)</td><td>2020—21</td><td class="n">80</td><td>قيد التحقيق</td></tr>
       <tr><td><strong>إجمالي الضرر</strong></td><td></td><td></td><td class="n"><strong>2,200</strong></td><td>2.2 مليار شيكل تراكمي</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>30.5 الأثر على المواطن · زمن التنقل (العمل-البيت)</h3>
   <figure>
@@ -3816,7 +3816,7 @@
   </p>
 
   <h3>30.6 الطرق · نتيفي يسرائيل + وزارة النقل</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>نتيفي يسرائيل · وزارة النقل تقرير البنية التحتية للطرق 2024</caption>
     <thead><tr><th>المكوّن</th><th class="n">الكمية</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3827,10 +3827,10 @@
       <tr><td>حوادث طرق (2024)</td><td class="n">11,500</td><td>395 قتيلاً · ×1.5 OECD</td></tr>
       <tr class="warning"><td>ميزانية صيانة (نسبية)</td><td class="n">أدنى بـ 2.5 ضعف من OECD</td><td>طرق مهترئة · تدهور السلامة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>30.7 فرصة التحسين · 10 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين منظومة النقل · وزارة المالية · بنك إسرائيل 2024</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -3842,7 +3842,7 @@
       <tr><td>إنفاذ تنفيذ الميزانية (BE ≤ 1.1)</td><td class="n">0.5</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>10</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة النقل تقرير سنوي 2024 · CBS مسح النقل · نتيفي يسرائيل ·
@@ -3864,7 +3864,7 @@
   </p>
 
   <h3>31.1 مزيج الطاقة 2000—2026 · "من إدمان الفحم إلى إدمان الغاز"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة الكهرباء · وزارة الطاقة 2024 · إسرائيل نفّذت تحوّلاً دراماتيكياً</caption>
     <thead><tr><th>المصدر</th><th class="n">% كهرباء 2000</th><th class="n">% 2015</th><th class="n">% 2026</th><th class="n">هدف 2030</th></tr></thead>
     <tbody>
@@ -3874,10 +3874,10 @@
       <tr><td>رياح</td><td class="n">0%</td><td class="n">1%</td><td class="n">2%</td><td class="n">10%</td></tr>
       <tr><td>كتلة حيوية + حراري أرضي + تخزين</td><td class="n">28%</td><td class="n">9%</td><td class="n">3%</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>31.2 حقول الغاز الطبيعي · "كاريش-تمار-لفياثان"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>3 حقول غاز رئيسية · إيرادات 78 مليار ₪/سنة (3.5% من الناتج) · "إطار الغاز" خفض الإتاوات 30% → 21% في 2022</caption>
     <thead><tr><th>الحقل</th><th>سنة الاكتشاف</th><th class="n">إيرادات (مليار ₪/سنة)</th><th>السيطرة</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3886,7 +3886,7 @@
       <tr><td>كاريش-تنين</td><td>2016</td><td class="n">18</td><td>Energean (خاص)</td><td>يخلق منافسة</td></tr>
       <tr class="warning"><td><strong>اتفاق سموتريتش 2022</strong> — خفض الإتاوات 30% → 21%</td><td colspan="4"><strong>خسارة للدولة: 1.5 مليار ₪/سنة</strong> · 20 مليار حتى 2040 · لم يُصحَّح</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>قصة الغاز.</strong> قبل 2010 كانت إسرائيل تستورد 95% من الطاقة. في 2026 إسرائيل
     <strong>تصدّر الغاز</strong> للأردن ومصر (12 مليار ₪/سنة). الحقول ولّدت لإسرائيل
@@ -3895,7 +3895,7 @@
   </p>
 
   <h3>31.3 المياه · شركة ميكوروت + 5 محطات تحلية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>ميكوروت (شركة حكومية) · سلطة المياه · وزارة الطاقة · إسرائيل تعيد تدوير 85% من مياه الصرف — الأولى عالمياً</caption>
     <thead><tr><th>المحطة</th><th class="n">السنة</th><th class="n">الإنتاج (مليون م³/سنة)</th><th>الملكية</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3907,7 +3907,7 @@
       <tr><td>شوريك 2</td><td class="n">2026</td><td class="n">200</td><td>IDE + Hutchison</td><td>تدخل الخدمة</td></tr>
       <tr class="notable"><td><strong>إجمالي التحلية</strong></td><td colspan="2" class="n"><strong>803 مليون م³/سنة</strong></td><td colspan="2">80% من مياه الشرب</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>نجاح هادئ.</strong> حلّت إسرائيل أزمة المياه خلال 15 عاماً. 80% من مياه الشرب
     من التحلية · 85% من مياه الصرف تُعاد لتدوير الزراعة (الأولى عالمياً · متوسط OECD: 20%) ·
@@ -3915,7 +3915,7 @@
   </p>
 
   <h3>31.4 الكهرباء · شركة كهرباء إسرائيل + 4 منتجين خاصين</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة الكهرباء · شركة كهرباء إسرائيل (IEC) · 2024</caption>
     <thead><tr><th>الجهة</th><th class="n">الطاقة (ميغاواط)</th><th class="n">% سوق</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3925,10 +3925,10 @@
       <tr><td>IPP (23 منتجاً مستقلاً)</td><td class="n">3,800</td><td class="n">20%</td><td>شمسي · غاز · يُباع لـ IEC</td></tr>
       <tr><td>طاقة المستهلكين (استيراد منزلي)</td><td class="n">—</td><td class="n">4.5%</td><td>ألواح شمسية منزلية · ينمو 25%/سنة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>31.5 الاتصالات والخلوي · 3 شركات خلوي، 3 مزوّدي إنترنت · "بيزك الكبرى"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الاتصالات · سلطة الاتصالات (2024) · 2024—2026</caption>
     <thead><tr><th>الشركة</th><th>الخدمة</th><th class="n">% سوق</th><th>الملكية</th></tr></thead>
     <tbody>
@@ -3939,7 +3939,7 @@
       <tr><td>بيليفون</td><td>خلوي</td><td class="n">22% خلوي</td><td>بيزك (حتى 2020) · مستقلة</td></tr>
       <tr><td>HOT Mobile · 019 · غولان تلكوم · We4G وغيرها</td><td>MVNO خلوي</td><td class="n">20%</td><td>منافسة · أسعار من الأدنى عالمياً</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:14px; max-width:68ch;">
     <strong>نجاح.</strong> فكّكت إسرائيل احتكار بيزك في 2012، وخفضت المنافسة سعر الخلوي من
     ₪200/شهر إلى ₪20—40 (الأرخص عالمياً). ومع ذلك، <strong>الألياف البصرية ما زالت تصل إلى
@@ -3947,7 +3947,7 @@
   </p>
 
   <h3>31.6 الإسكان · وزارة الإسكان + سلطة أراضي إسرائيل</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة أراضي إسرائيل (ILA · 93% من الأرض) · وزارة الإسكان · "سعر للمستأجر" · "شقة للإيجار"</caption>
     <thead><tr><th>المؤشر</th><th class="n">2000</th><th class="n">2015</th><th class="n">2026</th><th>OECD</th></tr></thead>
     <tbody>
@@ -3959,7 +3959,7 @@
       <tr><td>وحدات سكن عام</td><td class="n">30K</td><td class="n">11K</td><td class="n">8K</td><td>—</td></tr>
       <tr class="warning"><td>قائمة انتظار سكن عام</td><td class="n">8K</td><td class="n">30K</td><td class="n">52K</td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>الأزمة.</strong> شقة في إسرائيل 2026 تساوي 14 ضعف الأجر السنوي · في 2000 كانت 7
     أضعاف. إسرائيل الثالثة عالمياً في نسبة السعر/الأجر (بعد هونغ كونغ وسنغافورة). 14% فقط من
@@ -3967,7 +3967,7 @@
   </p>
 
   <h3>31.7 الموانئ · 4 موانئ بحرية + مطاران</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة الملاحة والموانئ · "إصلاح الموانئ" 2015—2024 (تحرير)</caption>
     <thead><tr><th>الميناء</th><th class="n">إيرادات (مليار ₪/سنة)</th><th>الملكية</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -3978,10 +3978,10 @@
       <tr><td>بن غوريون (نتباغ)</td><td class="n">8.5</td><td>سلطة المطارات</td><td>24M مسافر/سنة · الأكثر ازدحاماً</td></tr>
       <tr><td>رامون (إيلات)</td><td class="n">0.3</td><td>سلطة المطارات</td><td>2019 · فتح خطوط جديدة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>31.8 الفساد في البنية التحتية · 2010—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · مراقب الدولة 2021 (مياه) · 2023 (طاقة) · 2024 (إسكان)</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -3993,10 +3993,10 @@
       <tr class="warning"><td class="rank">06</td><td>قضية سلطة أراضي إسرائيل</td><td>2017—19</td><td>ILA</td><td>تحويلات غير قانونية · 350 مليون ₪</td></tr>
       <tr class="warning"><td class="rank">07</td><td>قضية ميناء الخليج (الصين)</td><td>2021—26</td><td>وزارة النقل · SIPG</td><td>اتفاق أمني غير اعتيادي · بلا لجنة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>31.9 فرصة التحسين · 20 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين البنية التحتية · بنك إسرائيل 2024 · وزارة المالية · اتحاد المهندسين</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4010,7 +4010,7 @@
       <tr><td>إنفاذ الفساد (ملف 4000، بيزك، ميكوروت)</td><td class="n">+2.5</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>20</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الطاقة تقرير سنوي 2024 · سلطة الكهرباء · ميكوروت ·
@@ -4034,7 +4034,7 @@
   </p>
 
   <h3>32.1 البنية · 4 فروع لسلطة الضرائب</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة الضرائب · وزارة المالية · 2024—2026 · تقرير الجباية السنوي</caption>
     <thead><tr><th>الفرع</th><th class="n">الجباية (مليار ₪/سنة)</th><th class="n">% من المجموع</th><th>الدور</th></tr></thead>
     <tbody>
@@ -4045,10 +4045,10 @@
       <tr><td>جمارك + ضريبة شراء</td><td class="n">10</td><td class="n">2%</td><td>على الاستيراد فقط · هبوط</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>430</strong></td><td class="n"><strong>100%</strong></td><td>35% من الناتج (OECD 34%)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>32.2 شرائح ضريبة الدخل للفرد · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة الضرائب · شرائح الحد الأقصى الشهري 2026 · 50% حد أقصى هو الأعلى في OECD</caption>
     <thead><tr><th>دخل شهري إجمالي (₪)</th><th class="n">معدل حدي</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4060,10 +4060,10 @@
       <tr class="warning"><td>46,691—60,130</td><td class="n">47%</td><td>+ ضريبة سيف 3%</td></tr>
       <tr class="warning"><td>فوق 60,130</td><td class="n"><strong>50%</strong></td><td>الأعلى في OECD (متوسط 45%)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>32.3 معدل ضريبي فعلي حسب القطاع · 2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة المالية · مشروع ميزانية 2025 · معهد يونه حين · فجوة كبيرة بين القطاعات</caption>
     <thead><tr><th>القطاع</th><th class="n">دخل متوسط (₪/شهر)</th><th class="n">ضريبة فعلية</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4077,7 +4077,7 @@
       <tr class="warning"><td>قطب مال (العشير الأعلى)</td><td class="n">500,000+</td><td class="n">15%</td><td>تخطيط ضريبي · صناديق · خارج</td></tr>
       <tr><td><strong>متوسط مرجّح</strong></td><td class="n">—</td><td class="n"><strong>25%</strong></td><td>فجوة ×5 بين طالب كولل حريدي وموظف علماني</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>المفارقة.</strong> موظف علماني متوسط يدفع <strong>×4</strong> من طالب كولل حريدي
     في الضريبة الفعلية · ×2.5 من مالك شركة م.ض. · ×2.5 من قطب مال. منظومة الضرائب
@@ -4114,7 +4114,7 @@
   </p>
 
   <h3>32.5 20 وزير مالية 1948—2026 · الأفضل والأسوأ</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة المالية · 20 وزيراً في 78 عاماً · متوسط ولاية 3.9 سنة</caption>
     <thead><tr><th>الوزير</th><th>السنوات</th><th>الحزب</th><th>الإنجاز / الإخفاق الرئيسي</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -4127,10 +4127,10 @@
       <tr class="warning"><td><strong>بتسلئيل سموتريتش</strong></td><td>2022—</td><td>الصهيونية الدينية</td><td>اتفاق الغاز (−20 مليار) · تقليصات تعليم · صفقات حريدية ₪14B</td><td class="n">3.0</td></tr>
       <tr class="warning"><td>أبراهام هيرشزون</td><td>2006—07</td><td>كاديما</td><td>أُدين 2008 · سرقة · 5.5 سنوات سجن</td><td class="n">1.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>32.6 الثغرات الضريبية الرئيسية (مليار ₪/سنة خسارة)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>معهد يونه حين · أبحاث الكنيست 2024 · وزارة المالية تقرير الثغرات 2023</caption>
     <thead><tr><th>الثغرة</th><th class="n">خسارة سنوية (مليار ₪)</th><th>المستفيدون</th></tr></thead>
     <tbody>
@@ -4144,10 +4144,10 @@
       <tr><td>مزايا صناديق استكمال + تقاعد</td><td class="n">6.5</td><td>موظفو الأجر العالي</td></tr>
       <tr class="notable"><td><strong>مجموع الثغرات</strong></td><td class="n"><strong>49.5</strong></td><td>لو أُغلقت: إسرائيل بفائض لا بعجز</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>32.7 الفساد في سلطة الضرائب</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · مراقب الدولة 2020 (سلطة الضرائب) · 2023 (جمارك) · النيابة العامة</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -4157,10 +4157,10 @@
       <tr class="warning"><td class="rank">04</td><td>قضية استرداد ضريبة قيمة مضافة مزيّفة</td><td>2020—22</td><td>مكاتب ضريبة قيمة مضافة إقليمية</td><td>45 متهم · 350 مليون ₪ احتيال</td></tr>
       <tr class="warning"><td class="rank">05</td><td>قضية المستشارين (موريس بولاك)</td><td>2022—24</td><td>مستشارو ضرائب خاصون</td><td>قيد التحقيق · 1.2 مليار ₪ تهرب</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>32.8 فرصة التحسين · 50 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين منظومة الضرائب · بنك إسرائيل 2024 · معهد شورش · OECD</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4173,7 +4173,7 @@
       <tr><td>إغلاق ثغرة الشركات المفضّلة (الهايتك)</td><td class="n">+4</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>50</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: سلطة الضرائب تقرير الجباية 2024 · وزارة المالية ميزانية 2025 ·
@@ -4194,7 +4194,7 @@
   </p>
 
   <h3>33.1 بنية الاقتصاد · فروع الناتج (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>CBS · بنك إسرائيل التقرير السنوي 2024 · ناتج 2.2 تريليون شيكل</caption>
     <thead><tr><th>الفرع</th><th class="n">% من الناتج</th><th class="n">عمال (مليون)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4209,10 +4209,10 @@
       <tr><td>زراعة</td><td class="n">1.8%</td><td class="n">0.045</td><td>هبوط حاد من 11% في 1948</td></tr>
       <tr><td><strong>المجموع</strong></td><td class="n"><strong>100%</strong></td><td class="n"><strong>3.9M</strong></td><td>نصيب الفرد 220 ألف ₪</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>33.2 بنك إسرائيل · 10 محافظين · F والحالة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>بنك إسرائيل 1954—2026 · 10 محافظين · F متوسط 11 (مستقر)</caption>
     <thead><tr><th>المحافظ</th><th>السنوات</th><th class="n">التضخم في المنصب</th><th>الحدث الرئيسي</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -4227,10 +4227,10 @@
       <tr><td>كرنيت فلوغ</td><td>2013—18</td><td class="n">0—1%</td><td>السياسة النقدية في عصر الفائدة الصفرية</td><td class="n">13</td></tr>
       <tr class="warning"><td>أمير يارون</td><td>2018—</td><td class="n">0 → 4.5% (2023) → 2.5%</td><td>كورونا · 10/7 · تضخم عالمي</td><td class="n">10</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>33.3 5 بنوك · احتكار قليل نظامي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>بنك إسرائيل · الإشراف على البنوك · 2024—2026 · 5 بنوك تسيطر على 93% من السوق</caption>
     <thead><tr><th>البنك</th><th class="n">أصول (مليار ₪)</th><th class="n">% سوق</th><th>المدير (2026)</th><th class="n">أخلاقيات (/10)</th></tr></thead>
     <tbody>
@@ -4241,7 +4241,7 @@
       <tr class="notable"><td><strong>الدولي الأول</strong></td><td class="n">165</td><td class="n">8%</td><td>سمدار برابر-تسديك</td><td class="n">7.5</td></tr>
       <tr><td>أوستاب، Pepper، Union</td><td class="n">165</td><td class="n">7%</td><td>—</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>تركّز = 21 مليار شيكل رسوم/سنة.</strong> نتيجة التركّز الحاد: <strong>2,100 شيكل
     لكل مواطن إسرائيلي سنوياً</strong> كرسوم بنك · ×10 من بريطانيا (200 ₪/مواطن). خلافاً
@@ -4250,7 +4250,7 @@
   </p>
 
   <h3>33.4 الفائدة، التضخم، الشيكل · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>بنك إسرائيل · الإشراف على العملة · 2000—2026 · 7 دورات فائدة في 20 عاماً</caption>
     <thead><tr><th>السنة</th><th class="n">فائدة بنك إسرائيل</th><th class="n">تضخم سنوي</th><th class="n">شيكل/دولار</th><th>الحدث</th></tr></thead>
     <tbody>
@@ -4263,7 +4263,7 @@
       <tr class="warning"><td><strong>2024</strong></td><td class="n">4.50%</td><td class="n">3.2%</td><td class="n">3.75</td><td>10/7 · عجز 7.4%</td></tr>
       <tr><td>2025—26</td><td class="n">3.5—4.0%</td><td class="n">2.5%</td><td class="n">3.70—3.85</td><td>استقرار · الفائدة تنخفض</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>33.5 الدين العام · 2000—2026</h3>
   <figure>
@@ -4297,7 +4297,7 @@
   </figure>
 
   <h3>33.6 تصنيف إسرائيل الائتماني · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Moody's، S&P، Fitch · 3 تصنيفات دولية · هبطت إسرائيل درجتين بعد 10/7</caption>
     <thead><tr><th>السنة</th><th class="n">Moody's</th><th class="n">S&P</th><th class="n">Fitch</th><th>الحدث</th></tr></thead>
     <tbody>
@@ -4310,7 +4310,7 @@
       <tr class="warning"><td><strong>2024 (أكتوبر)</strong></td><td class="n"><strong>Baa1 (هبوط ثانٍ)</strong></td><td class="n">A (هبوط ثانٍ)</td><td class="n">A (هبوط)</td><td>تصاعد مع حزب الله</td></tr>
       <tr><td>2026 (حالياً)</td><td class="n">Baa1 (مستقر)</td><td class="n">A</td><td class="n">A</td><td>مستقر · أدنى من 2022</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>هبوط درجتين في 12 شهراً</strong> نادر في الدول الديمقراطية. إسرائيل 2024 توازي
     روسيا 2014 (بعد القرم) وإيطاليا 2011 (أزمة اليورو). المعنى: <strong>+0.3—0.6% فائدة</strong>
@@ -4318,7 +4318,7 @@
   </p>
 
   <h3>33.7 الهجرة الاقتصادية · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سلطة السكان · وزارة الاستيعاب · CBS · "تراجع سلبي" في 2023—26</caption>
     <thead><tr><th>السنة</th><th class="n">مهاجرون جدد</th><th class="n">إسرائيليون مغادرون</th><th class="n">صافي الميزان</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4331,7 +4331,7 @@
       <tr class="warning"><td>2025</td><td class="n">25,000</td><td class="n">48,000</td><td class="n">−23,000</td><td>استمرار الحرب · عدم يقين</td></tr>
       <tr><td>2026 (تقدير)</td><td class="n">28,000</td><td class="n">42,000</td><td class="n">−14,000</td><td>استقرار لكن سلبي</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>ميزان هجرة سلبي لأول مرة منذ تأسيس الدولة.</strong> في 2024، غادر إسرائيل
     <strong>24 ألف شخص</strong> أكثر مما وصل — ما حوّل إسرائيل من "دولة مستوعِبة" إلى "دولة
@@ -4341,7 +4341,7 @@
   </p>
 
   <h3>33.8 "أمة الستارت أب" · الهايتك 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>IVC · Startup Nation Central · سلطة الابتكار · الهايتك الإسرائيلي 2026 بالأرقام</caption>
     <thead><tr><th>المؤشر</th><th class="n">إسرائيل 2026</th><th class="n">% من العالم</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4354,10 +4354,10 @@
       <tr class="warning"><td>الحريديم في الهايتك</td><td class="n">3%</td><td class="n">—</td><td>الكل 13% من السكان</td></tr>
       <tr><td>عمليات خروج سنوية (M&A)</td><td class="n">120</td><td class="n">—</td><td>معظمها لشركات أمريكية</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>33.9 الفساد في الاقتصاد · 2010—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · الإشراف على البنوك · هيئة الأوراق المالية · مراقب الدولة 2023 (بنوك)</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -4369,10 +4369,10 @@
       <tr class="warning"><td class="rank">06</td><td>قضية ملف 4000 (بيزك/إلوفيتش)</td><td>2015—</td><td>وزارة الاتصالات · بيزك</td><td>محاكمة مفتوحة · ضرر 2 مليار ₪+</td></tr>
       <tr class="warning"><td class="rank">07</td><td>قضية "المثلث الحديدي" (أديلسون، ميلشان)</td><td>2010—26</td><td>إعلام + سياسة + رأس مال</td><td>ملفات 1000+2000 · ضرر 10 مليار ₪+</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>33.10 فرصة التحسين · 80 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين الاقتصاد · بنك إسرائيل 2024 · OECD · معهد شورش</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4386,7 +4386,7 @@
       <tr><td>إنهاء إنفاق طوارئ كورونا · حرب</td><td class="n">+10</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>80</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: CBS · بنك إسرائيل التقرير السنوي 2024 · وزارة المالية · الإشراف
@@ -4411,7 +4411,7 @@
   </p>
 
   <h3>34.1 البنية · 4 أجهزة أمن داخلي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الدفاع · وزارة الأمن القومي · وزارة الداخلية · 2024—2026</caption>
     <thead><tr><th>الجهاز</th><th class="n">موظفون</th><th class="n">الميزانية (مليار ₪/سنة)</th><th>الرئيس (2026)</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -4423,10 +4423,10 @@
       <tr><td>مجلس الأمن القومي</td><td class="n">80</td><td class="n">0.3</td><td>تساحي هنغبي → خلف</td><td class="n">8</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>61,000+</strong></td><td class="n"><strong>~33</strong></td><td>+ حماية وزراء وسفارات</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>34.2 شرطة إسرائيل · 6 ألوية + وحدات خاصة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>شرطة إسرائيل 2024 · توزّع لوائي + وحدات قومية</caption>
     <thead><tr><th>الوحدة</th><th class="n">شرطيون</th><th class="n">ميزانية (مليون ₪)</th><th>الدور</th></tr></thead>
     <tbody>
@@ -4442,10 +4442,10 @@
       <tr><td>وحدة المخدرات القومية</td><td class="n">600</td><td class="n">250</td><td>مخدرات · جريمة منظمة</td></tr>
       <tr><td>وحدة المرور (إتران)</td><td class="n">480</td><td class="n">200</td><td>طرق · حوادث</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>34.3 الجريمة المنظمة · الصعود الدراماتيكي 2015—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>شرطة إسرائيل · CBS · تقرير القتل في الجريمة المنظمة · "أزمة الشمال" و"أزمة الجنوب"</caption>
     <thead><tr><th>السنة</th><th class="n">قتلى جريمة منظمة</th><th class="n">% في المجتمع العربي</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4458,7 +4458,7 @@
       <tr class="warning"><td>2025</td><td class="n">185</td><td class="n">85%</td><td>هبوط جزئي · "عملية رأس السنة"</td></tr>
       <tr><td>2026 (حتى أكتوبر)</td><td class="n">140</td><td class="n">82%</td><td>استمرار الهبوط · ما زال ×6 من 2015</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>الفجوة القطاعية.</strong> يواجه عربي إسرائيلي عمره 25 عام 2024 خطر <strong>1:4,000
     سنوياً</strong> للقتل في الجريمة المنظمة — <strong>×18</strong> أعلى من يهودي بنفس العمر.
@@ -4467,7 +4467,7 @@
   </p>
 
   <h3>34.4 مصلحة السجون · 36 سجناً، 18,000 سجين</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مصلحة السجون · فئات السجناء 2024 · اكتظاظ 138% من السعة</caption>
     <thead><tr><th>فئة السجين</th><th class="n">العدد</th><th class="n">% حصة</th><th>المنشآت الرئيسية</th></tr></thead>
     <tbody>
@@ -4480,10 +4480,10 @@
       <tr class="warning"><td><strong>معدل العودة للجريمة</strong></td><td class="n">72%</td><td class="n">—</td><td><strong>×2 من OECD</strong> · فشل إعادة التأهيل</td></tr>
       <tr class="warning"><td>سجناء مع اضطراب نفسي مُشخَّص</td><td class="n">4,500</td><td class="n">25%</td><td>×3 من OECD</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>34.5 الفساد في أجهزة الأمن · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · مراقب الدولة 2023 (الشرطة) · الشاباك</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهاز</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -4496,10 +4496,10 @@
       <tr class="warning"><td class="rank">07</td><td>قضية احتجاجات كابلان (اعتقالات غير قانونية)</td><td>2023—24</td><td>الشرطة · يسام</td><td>دفاعات · قيد التحقيق</td></tr>
       <tr class="warning"><td class="rank">08</td><td>قضية يوسي كوهين "آفك" (بعد الموساد)</td><td>2021—</td><td>الموساد · مدير سابق</td><td>قيد التحقيق · صلات NSO</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>34.6 NSO Group ("بيغاسوس") · قضية دولية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Citizen Lab · Amnesty International · قضية WhatsApp ضد NSO · إسرائيل صدّرت لـ 90 دولة</caption>
     <thead><tr><th>المعلمة</th><th class="n">القيمة</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4511,10 +4511,10 @@
       <tr><td>عقوبات أمريكية (NSO + Pegasus)</td><td>Nov 2021</td><td>قائمة سوداء · توتر حدود إسرائيل-أمريكا</td></tr>
       <tr><td>كلفة على الدولة (فقدان الثقة)</td><td>5—10 مليار ₪ تراكمي</td><td>صادرات دفاعية انخفضت 15% · 2022—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>34.7 فرصة التحسين · 8 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين الأمن الداخلي · وزارة المالية · مركز أبحاث الكنيست</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4525,7 +4525,7 @@
       <tr><td>دمج الاستخبارات (موساد + شاباك + مجلس أمن قومي)</td><td class="n">+1 (كفاءة)</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>8</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: شرطة إسرائيل تقرير سنوي 2024 · مصلحة السجون ميزانية 2024 ·
@@ -4547,7 +4547,7 @@
   </p>
 
   <h3>35.1 بنية الجيش الإسرائيلي · 5 أذرع + 4 قيادات جغرافية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الدفاع · المتحدث العسكري · 2024—2026 · توزّع القوة البشرية والنظامية</caption>
     <thead><tr><th>المكوّن</th><th class="n">نظامي</th><th class="n">احتياط</th><th class="n">ميزانية (مليار ₪)</th><th>القائد</th></tr></thead>
     <tbody>
@@ -4563,7 +4563,7 @@
       <tr><td>شعبة الاتصالات</td><td class="n">3,500</td><td class="n">5,000</td><td class="n">3</td><td>العميد ليئور هارتمان</td></tr>
       <tr class="notable"><td><strong>المجموع 2024</strong></td><td class="n"><strong>~170K</strong></td><td class="n"><strong>~465K</strong></td><td class="n"><strong>107</strong></td><td>رئيس الأركان: إيال زامير (بعد هليفي)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.2 ميزانية الدفاع · 1948—2026</h3>
   <figure>
@@ -4600,7 +4600,7 @@
   </figure>
 
   <h3>35.3 7 أكتوبر 2023 · الإخفاق والتكاليف</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الدفاع · وزارة المالية تقرير "تكلفة الحرب" · لجنة التحقيق · أرقام حتى أكتوبر 2026</caption>
     <thead><tr><th>البُعد</th><th class="n">الرقم</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4617,10 +4617,10 @@
       <tr class="warning"><td>زيادة دائمة في ميزانية الدفاع السنوية</td><td class="n">+40 مليار/سنة</td><td>67 مليار قبل 10/7 · 107 من 2024</td></tr>
       <tr class="warning"><td>خسارة ناتج تراكمية</td><td class="n">85 مليار</td><td>سياحة −80% · هايتك −15% · هجرة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.4 التجنيد حسب القطاع · "المساواة في العبء" المكسورة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مكتب التجنيد · وزارة الدفاع · "قانون التجنيد" (لم يُقَرّ 15 عاماً) · 2024</caption>
     <thead><tr><th>القطاع</th><th class="n">نسبة التجنيد للجيش</th><th class="n">% من الفئة العمرية</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4635,10 +4635,10 @@
       <tr class="warning"><td>العرب (رجال ونساء)</td><td class="n">0.5%</td><td class="n">17%</td><td>بدو: 15% متطوعون · الباقي: 0.1%</td></tr>
       <tr><td>إجمالي نسبة التجنيد لرجال الفئة</td><td class="n">66%</td><td class="n">—</td><td>هبوط من 81% في 2000</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.5 الصناعات الدفاعية · 85 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الدفاع · اتحاد الصناعات الدفاعية · 2024—2026 · إسرائيل #5 عالمياً في تصدير الدفاع</caption>
     <thead><tr><th>الشركة</th><th class="n">الإيرادات (مليار ₪/سنة)</th><th>النوع</th><th>الملكية</th></tr></thead>
     <tbody>
@@ -4650,10 +4650,10 @@
       <tr><td>NSO Group (سيبر · Pegasus)</td><td class="n">1.5</td><td>سيبر هجومي</td><td>خاصة · عقوبات أمريكية 2021</td></tr>
       <tr class="notable"><td><strong>إجمالي الصادرات الدفاعية</strong></td><td class="n">~85</td><td>50% أمريكا · 20% أوروبا · 15% آسيا · 10% ش. أ.</td><td>#5 عالمياً</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.6 القبة الحديدية ومنظومة الدفاع النشطة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Rafael · وزارة الدفاع · دفاع نشط متعدد الطبقات</caption>
     <thead><tr><th>المنظومة</th><th class="n">المدى</th><th class="n">% اعتراض</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4664,10 +4664,10 @@
       <tr><td>شعاع النور (ليزر)</td><td class="n">7 كم</td><td class="n">قيد البناء</td><td>ليزر · 2026—28 · 3.5 ₪/اعتراض</td></tr>
       <tr class="warning"><td>متوسط كلفة الاعتراض (10/7)</td><td class="n">—</td><td class="n">—</td><td><strong>10 مليار ₪</strong> في أول 30 يوماً</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.7 الفساد في الدفاع · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>لوائح اتهام علنية · مراقب الدولة 2022 (المشتريات الدفاعية) · النيابة العامة</caption>
     <thead><tr><th class="rank">#</th><th>القضية</th><th>السنة</th><th>الجهة</th><th>الحالة</th></tr></thead>
     <tbody>
@@ -4678,10 +4678,10 @@
       <tr class="warning"><td class="rank">05</td><td>قضية عقيدة "الدفاع السلبي" (10/7)</td><td>2023—26</td><td>أمان · حليفا · هليفي</td><td>لجنة · استقال 7 كبار ضباط</td></tr>
       <tr class="warning"><td class="rank">06</td><td>قضية مشتريات "حلم الليل" (حرب إلكترونية)</td><td>2019—22</td><td>وزارة الدفاع · Elbit</td><td>350 مليون ₪ · أُدين 3</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>35.8 فرصة التحسين · 20 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين الدفاع · وزارة المالية · لجنة التحقيق 10/7 · معهد INSS</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4693,7 +4693,7 @@
       <tr><td>رقابة تصدير دفاعي (NSO) · معيار حقوق</td><td class="n">+1 (ثقة دولية)</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>20</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الدفاع ميزانية 2024—2026 · المتحدث العسكري · SIPRI
@@ -4718,7 +4718,7 @@
   </p>
 
   <h3>36.1 بنية وزارة الخارجية · 103 بعثة خارجية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الخارجية · التقرير السنوي 2024 · ارتفاع التمثيل الدبلوماسي يحدد النفوذ</caption>
     <thead><tr><th>نوع البعثة</th><th class="n">العدد</th><th class="n">الميزانية (مليون ₪)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4731,7 +4731,7 @@
       <tr><td>تأمين السفارات (الشاباك)</td><td class="n">—</td><td class="n">90</td><td>تحت الشاباك · سري</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n"><strong>103 بعثة</strong></td><td class="n"><strong>~2,100</strong></td><td>0.3% من ميزانية الدولة · متوسط OECD 1.5%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>36.2 الاعتراف الدبلوماسي · 1948—2026</h3>
   <figure>
@@ -4765,7 +4765,7 @@
   </figure>
 
   <h3>36.3 اتفاقيات السلام والاعتراف · 11 اتفاقية تاريخية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>اتفاقيات سلام · اعتراف متبادل · تطبيع · المصدر: وزارة الخارجية</caption>
     <thead><tr><th>السنة</th><th>الاتفاقية</th><th>الدول</th><th>رئيس حكومة إسرائيل</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4781,10 +4781,10 @@
       <tr class="notable"><td><strong>2020</strong></td><td><strong>اتفاقيات أبراهام</strong></td><td>الإمارات، البحرين، المغرب، السودان</td><td>نتنياهو</td><td>4 دول عربية في عام · 50 مليار/سنة تجارة</td></tr>
       <tr><td>2022</td><td>اتفاقية لبنان لفياثان</td><td>لبنان (غير مباشر)</td><td>لبيد</td><td>ترسيم بحري · غاز · بدون سلام</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>36.4 20 وزير خارجية 1948—2026 · الأفضل والأحدث</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الخارجية · 20 وزيراً في 78 عاماً · متوسط 3.9 سنة · 6 كانوا رؤساء حكومة</caption>
     <thead><tr><th>الوزير</th><th>السنوات</th><th>الحزب</th><th>الإنجاز / الإخفاق</th><th class="n">الدرجة</th></tr></thead>
     <tbody>
@@ -4799,10 +4799,10 @@
       <tr><td>يائير لبيد</td><td>2021—22</td><td>يش عتيد</td><td>إصلاح EU · اتفاق لبنان · ميثاق النقب</td><td class="n">7.5</td></tr>
       <tr class="warning"><td>إسرائيل كاتس</td><td>2024—</td><td>الليكود</td><td>في المنصب أثناء الانهيار · خسر إسبانيا/النرويج/إيرلندا</td><td class="n">3.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>36.5 التصويت في الأمم المتحدة · إسرائيل 1948—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الجمعية العامة + مجلس الأمن · المصدر: UN Digital Library · إسرائيل #1 عالمياً في الإدانات</caption>
     <thead><tr><th>الفترة</th><th class="n">إدانات الجمعية</th><th class="n">فيتوات أمريكية (لإسرائيل)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4815,10 +4815,10 @@
       <tr><td>2011—2022</td><td class="n">140</td><td class="n">8</td><td>فلسطين "دولة مراقبة" 2012 · يونسكو 2017</td></tr>
       <tr class="warning"><td><strong>2023—2026</strong></td><td class="n"><strong>52 (حتى أكتوبر 2026)</strong></td><td class="n"><strong>6</strong></td><td>10/7 · قضية ICJ · أوامر ICC</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>36.6 أكبر 10 "كوارث دبلوماسية" في التاريخ</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>أحداث كلّفت إسرائيل علاقات دبلوماسية ثمينة</caption>
     <thead><tr><th class="rank">#</th><th>الحدث</th><th>السنة</th><th>النتيجة</th></tr></thead>
     <tbody>
@@ -4830,10 +4830,10 @@
       <tr class="warning"><td class="rank">06</td><td><strong>أوامر ICC 2024 (نتنياهو + غالانت)</strong></td><td>2024</td><td>124 دولة ملزمة باعتقالهم · نتنياهو مُقيّد</td></tr>
       <tr class="warning"><td class="rank">07</td><td>اعتراف بفلسطين: إسبانيا، إيرلندا، النرويج، سلوفينيا، أرمينيا</td><td>2024—26</td><td>+5 دول اعترفت · 150 إجمالاً · "تأثير الدومينو"</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>36.7 فرصة التحسين · 14.5 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية صادرات وسياحة إذا عادت إسرائيل لـ "وضع دبلوماسي 2022"</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4845,7 +4845,7 @@
       <tr><td>إزالة أوامر ICC (نهاية المحاكمة)</td><td class="n">+2</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>14.5</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الخارجية السنوي 2024 · UN Digital Library · ICJ قضية
@@ -4869,7 +4869,7 @@
   </p>
 
   <h3>37.1 التحالف الأمريكي · "العلاقة الخاصة"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>أعمق علاقة ثنائية في العالم</caption>
     <thead><tr><th>المعلمة</th><th class="n">القيمة</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4882,10 +4882,10 @@
       <tr class="warning"><td>أزمة بايدن—نتنياهو (2023—24)</td><td colspan="2">6 أشهر بدون لقاء قمة · "ستسقط إن لم تتوقف"</td></tr>
       <tr><td>ترامب 2.0 (2025—)</td><td colspan="2">دعم قوي · نقل سفارة القدس (2018) · اتفاقيات أبراهام</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.2 علاقات أوروبا · أزمة بعد 10/7</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الاتحاد الأوروبي + 27 دولة · اتفاقية الشراكة 2000 (ما زالت سارية) · تحولات بعد 10/7</caption>
     <thead><tr><th>الدولة / الجهة</th><th>قبل 10/7</th><th>2026</th><th class="n">التغيّر</th></tr></thead>
     <tbody>
@@ -4900,10 +4900,10 @@
       <tr><td>المجر (أوربان)</td><td>داعمة جداً</td><td>داعمة جداً · الوحيدة التي تصوّت لإسرائيل في EU</td><td class="n">→</td></tr>
       <tr class="warning"><td>سلوفينيا · أرمينيا</td><td>غير ذات صلة</td><td><strong>اعترفت بفلسطين 2024—25</strong></td><td class="n">↓</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.3 علاقات المنطقة · اتفاقيات أبراهام وما بعدها</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>5 دول عربية مع علاقات مع إسرائيل 2026 · + 2 في محادثات</caption>
     <thead><tr><th>الدولة</th><th>الحالة</th><th>تجارة (مليار ₪/سنة)</th><th>حدث 2024—26</th></tr></thead>
     <tbody>
@@ -4919,10 +4919,10 @@
       <tr class="warning"><td>لبنان · حزب الله</td><td>قتال 2024</td><td>0 (حظر)</td><td>اغتيال نصر الله · وقف إطلاق نار نوفمبر 2024</td></tr>
       <tr class="warning"><td>سوريا</td><td>جنائي تقنياً</td><td>0 (حظر)</td><td>سقوط الأسد ديسمبر 2024 · الشرع في المنصب</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.4 آسيا · صعود تحالف جديد</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>آسيا الفاعلة · صادرات إسرائيلية لآسيا ارتفعت ×3 في 15 سنة</caption>
     <thead><tr><th>الدولة</th><th>العلاقات</th><th>تجارة (مليار ₪/سنة)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4934,10 +4934,10 @@
       <tr><td>فيتنام</td><td>تكنولوجيا متنامية</td><td>6</td><td>انفجار تجاري 2015—26</td></tr>
       <tr class="warning"><td>إندونيسيا</td><td>بدون علاقات دبلوماسية</td><td>0.5</td><td>270M نسمة · إمكانية أبراهام · جُمّد بعد 10/7</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.5 ICJ, ICC · الانهيار القانوني الدولي بعد 10/7</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>ICJ قضية 183/2023 · ICC Pre-Trial Chamber I · أحداث مركزية 2023—26</caption>
     <thead><tr><th>التاريخ</th><th>الحدث</th><th>المعنى</th></tr></thead>
     <tbody>
@@ -4950,10 +4950,10 @@
       <tr class="warning"><td>فبراير 2025</td><td>+10 دول انضمت لـ ICJ (إسبانيا، إيرلندا، بلجيكا، المكسيك، البرازيل، كولومبيا، تشيلي، ليبيا، نيكاراغوا، المالديف)</td><td>+90 دولة داعمة</td></tr>
       <tr class="warning"><td>أكتوبر 2026</td><td>محاكمة ICJ مستمرة · الحكم النهائي متوقع 2027—28</td><td>إن أُدينت إسرائيل: عقوبات تلقائية</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.6 حركة BDS وأثر المقاطعة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مقاطعة، سحب استثمارات، عقوبات · فلسطينية القيادة · أثر اقتصادي وأكاديمي</caption>
     <thead><tr><th>القطاع</th><th class="n">% متأثر</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -4965,10 +4965,10 @@
       <tr><td>رياضة (إسرائيل لا تستطيع الاستضافة)</td><td class="n">—</td><td>UEFA · FIFA "مؤقتاً" · 2024—26</td></tr>
       <tr class="warning"><td><strong>إجمالي ضرر BDS تراكمي 2015—26</strong></td><td class="n"><strong>85 مليار ₪</strong></td><td>+ ضرر غير مباشر "فقدان ثقة"</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>37.7 فرصة التحسين · 25 مليار شيكل/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>إمكانية تحسين دبلوماسي · وزارة الخارجية · معهد ميتفيم · "استراتيجية 2030"</caption>
     <thead><tr><th>الفرصة</th><th class="n">فائدة سنوية (مليار ₪)</th></tr></thead>
     <tbody>
@@ -4980,7 +4980,7 @@
       <tr><td>إزالة أوامر ICC (نهاية المحاكمة)</td><td class="n">+1.5</td></tr>
       <tr class="notable"><td><strong>مجموع التحسين</strong></td><td class="n"><strong>25</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الخارجية السنوي 2024 · USAID · UN Security Council archives
@@ -5000,7 +5000,7 @@
   </p>
 
   <h3>38.1 إنفاق البحث والتطوير · مقارنة OECD</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>OECD MSTI 2024</caption>
     <thead><tr><th>الدولة</th><th class="n">R&D/الناتج</th><th class="n">الترتيب</th></tr></thead>
     <tbody>
@@ -5010,10 +5010,10 @@
       <tr><td>أمريكا</td><td class="n">3.5%</td><td class="n">#5</td></tr>
       <tr><td>متوسط OECD</td><td class="n">2.7%</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>38.2 القطاعات التكنولوجية الرئيسية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المجال</th><th class="n">شركات</th><th class="n">% من العالم</th></tr></thead>
     <tbody>
       <tr class="notable"><td>الأمن السيبراني</td><td class="n">450</td><td class="n">20%</td></tr>
@@ -5022,7 +5022,7 @@
       <tr><td>التكنولوجيا الصحية</td><td class="n">800</td><td class="n">10%</td></tr>
       <tr><td>القيادة الذاتية (السيارات)</td><td class="n">120</td><td class="n">25%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:14px; max-width:68ch;">
     <strong>الفجوة القطاعية</strong>: 3% حريديم · 4% عرب · 2% إثيوبيون في التكنولوجيا.
@@ -5044,7 +5044,7 @@
   </p>
 
   <h3>39.1 البنية · 6 فروع ثقافية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الثقافة · 2024</caption>
     <thead><tr><th>الفرع</th><th class="n">عدد المؤسسات</th><th class="n">ميزانية (مليون ₪/سنة)</th></tr></thead>
     <tbody>
@@ -5055,10 +5055,10 @@
       <tr><td>مهرجانات</td><td class="n">35</td><td class="n">120</td></tr>
       <tr class="notable"><td><strong>المجموع</strong></td><td class="n">—</td><td class="n"><strong>~1,200</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>39.2 أكبر 5 متاحف · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th class="rank">#</th><th>المتحف</th><th>المدينة</th><th class="n">زوار/سنة</th></tr></thead>
     <tbody>
       <tr class="notable"><td class="rank">01</td><td><strong>ياد فاشيم</strong></td><td>القدس</td><td class="n">1.1M</td></tr>
@@ -5067,7 +5067,7 @@
       <tr><td class="rank">04</td><td>ANU – متحف الشعب اليهودي</td><td>تل أبيب</td><td class="n">0.45M</td></tr>
       <tr><td class="rank">05</td><td>متحف العلوم بلومفيلد</td><td>القدس</td><td class="n">0.4M</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: وزارة الثقافة 2024 · مجلس المتاحف · صندوق السينما الإسرائيلية.
@@ -5084,7 +5084,7 @@
   </p>
 
   <h3>40.1 انبعاثات الدفيئة · 2000—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>السنة</th><th class="n">المجموع (مليون طن)</th><th class="n">للفرد</th><th class="n">% متجددة</th></tr></thead>
     <tbody>
       <tr><td>2000</td><td class="n">59</td><td class="n">9.4</td><td class="n">0%</td></tr>
@@ -5093,17 +5093,17 @@
       <tr class="notable"><td><strong>هدف 2030</strong></td><td class="n">47</td><td class="n">4.8</td><td class="n">40%</td></tr>
       <tr class="notable"><td><strong>هدف 2050</strong></td><td class="n">0</td><td class="n">0</td><td class="n">80%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>40.2 النفايات · إسرائيل الأسوأ في OECD</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المؤشر</th><th class="n">إسرائيل</th><th class="n">OECD</th><th class="n">الدنمارك</th></tr></thead>
     <tbody>
       <tr><td>نفايات للفرد (كغ/سنة)</td><td class="n">650</td><td class="n">530</td><td class="n">480</td></tr>
       <tr class="warning"><td>نسبة إعادة التدوير</td><td class="n">25%</td><td class="n">46%</td><td class="n">66%</td></tr>
       <tr class="warning"><td>مكبات نفايات</td><td class="n">75%</td><td class="n">35%</td><td class="n">15%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p>فرصة التحسين: 15 مليار شيكل/سنة.</p>
 
@@ -5122,7 +5122,7 @@
   </p>
 
   <h3>41.1 الخصوبة حسب القطاع · 2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>القطاع</th><th class="n">خصوبة 2024</th></tr></thead>
     <tbody>
       <tr class="warning"><td>الحريديم</td><td class="n">6.5</td></tr>
@@ -5134,10 +5134,10 @@
       <tr><td><strong>إسرائيل الإجمالي</strong></td><td class="n"><strong>2.9</strong></td></tr>
       <tr><td>متوسط OECD</td><td class="n">1.4</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>41.2 التركيبة اليهودية · توقع 2000—2065</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>القطاع</th><th class="n">2000</th><th class="n">2026</th><th class="n">2050</th><th class="n">2065</th></tr></thead>
     <tbody>
       <tr><td>علمانيون</td><td class="n">55%</td><td class="n">42%</td><td class="n">32%</td><td class="n">22%</td></tr>
@@ -5145,7 +5145,7 @@
       <tr><td>صهاينة دينيون</td><td class="n">8%</td><td class="n">12%</td><td class="n">16%</td><td class="n">20%</td></tr>
       <tr class="warning"><td><strong>الحريديم</strong></td><td class="n">7%</td><td class="n"><strong>13%</strong></td><td class="n"><strong>26%</strong></td><td class="n"><strong>50%</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: CBS توقع السكان 2024—65 · مركز طاوب.
@@ -5162,7 +5162,7 @@
   </p>
 
   <h3>42.1 10 أكبر جاليات يهودية (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th class="rank">#</th><th>الدولة</th><th class="n">عدد اليهود</th></tr></thead>
     <tbody>
       <tr class="notable"><td class="rank">01</td><td><strong>أمريكا</strong></td><td class="n">6,500,000</td></tr>
@@ -5176,10 +5176,10 @@
       <tr><td class="rank">09</td><td>البرازيل</td><td class="n">90,000</td></tr>
       <tr><td class="rank">10</td><td>جنوب أفريقيا</td><td class="n">55,000</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>42.2 موجات العلياء · 1948—2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الموجة</th><th class="n">عدد المهاجرين</th><th>الأصل</th></tr></thead>
     <tbody>
       <tr><td>1948—51 (الكبرى)</td><td class="n">700,000</td><td>أوروبا · البلدان العربية</td></tr>
@@ -5188,7 +5188,7 @@
       <tr><td>2022 (أوكرانيا · روسيا)</td><td class="n">75,000</td><td>FSU</td></tr>
       <tr class="warning"><td><strong>2024—26 (عكس)</strong></td><td class="n"><strong>−54K (خارجون)</strong></td><td>ميزان سلبي لأول مرة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: DellaPergola 2024 · Pew Research 2023 · الوكالة اليهودية.
@@ -5205,7 +5205,7 @@
   </p>
 
   <h3>43.1 الأطفال حسب القطاع · 2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>القطاع</th><th class="n">الأطفال (K)</th><th class="n">%</th><th class="n">فقر</th></tr></thead>
     <tbody>
       <tr><td>اليهود العلمانيون</td><td class="n">720</td><td class="n">25%</td><td class="n">8%</td></tr>
@@ -5216,10 +5216,10 @@
       <tr class="warning"><td>— البدو</td><td class="n">105</td><td class="n">3.6%</td><td class="n">75%</td></tr>
       <tr class="notable"><td><strong>الإجمالي</strong></td><td class="n"><strong>2,900</strong></td><td class="n"><strong>100%</strong></td><td class="n"><strong>28%</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>43.2 الأطفال المعرّضون للخطر</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الفئة</th><th class="n">العدد</th></tr></thead>
     <tbody>
       <tr class="warning"><td>معرّضون للخطر مسجّلون</td><td class="n">80,000</td></tr>
@@ -5228,7 +5228,7 @@
       <tr class="warning"><td>تقارير عنف أبوي/سنة</td><td class="n">120,000</td></tr>
       <tr class="warning"><td>أطفال قتلى/سنة</td><td class="n">8—15</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: CBS · وزارة الرفاه · المجلس القومي لسلامة الطفل 2024 ·
@@ -5247,7 +5247,7 @@
   </p>
 
   <h3>44.1 النساء في مواقع القوة · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المنصب</th><th class="n">نساء</th><th class="n">% من المنصب</th></tr></thead>
     <tbody>
       <tr class="notable"><td>عضوات كنيست</td><td class="n">38/120</td><td class="n">32%</td></tr>
@@ -5256,10 +5256,10 @@
       <tr><td>مديرات شركات ت.أ.-100</td><td class="n">7</td><td class="n">7%</td></tr>
       <tr class="warning"><td>رئيسة أركان · موساد · شاباك</td><td class="n">0</td><td class="n">0%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>44.2 العنف ضد المرأة · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>النوع</th><th class="n">حالات/سنة</th></tr></thead>
     <tbody>
       <tr class="warning"><td><strong>نساء قُتلن</strong></td><td class="n">23</td></tr>
@@ -5267,10 +5267,10 @@
       <tr class="warning"><td>بلاغات اغتصاب</td><td class="n">3,500</td></tr>
       <tr class="warning"><td>طلبات اللجوء إلى مأوى (26)</td><td class="n">1,200</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>44.3 تشغيل النساء حسب القطاع</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>القطاع</th><th class="n">تشغيل النساء</th><th class="n">OECD</th></tr></thead>
     <tbody>
       <tr class="notable"><td>يهوديات علمانيات</td><td class="n">82%</td><td class="n">72%</td></tr>
@@ -5278,7 +5278,7 @@
       <tr class="warning"><td>عربيات مسلمات</td><td class="n">36%</td><td class="n">72%</td></tr>
       <tr class="warning"><td>بدويات</td><td class="n">25%</td><td class="n">72%</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: CBS · WEF Global Gender Gap 2024 · شبكة النساء الإسرائيلية.
@@ -5295,7 +5295,7 @@
   </p>
 
   <h3>45.1 عدد الفلسطينيين · 2024</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الموقع</th><th class="n">السكان</th><th>السلطة</th></tr></thead>
     <tbody>
       <tr><td>الضفة الغربية (A+B)</td><td class="n">2,200,000</td><td>السلطة الفلسطينية</td></tr>
@@ -5306,10 +5306,10 @@
       <tr><td>الشتات (الأردن · لبنان · سوريا · العالم)</td><td class="n">6,000,000</td><td>الأونروا</td></tr>
       <tr class="notable"><td><strong>المجموع العالمي</strong></td><td class="n"><strong>14.5M</strong></td><td>—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>45.2 السلطة الفلسطينية · البنية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المعلمة</th><th>القيمة</th></tr></thead>
     <tbody>
       <tr><td>الرئيس</td><td>محمود عباس (أبو مازن) · 2005— · 89 عاماً · بلا انتخابات منذ 2006</td></tr>
@@ -5318,10 +5318,10 @@
       <tr><td>الموظفون</td><td>150,000</td></tr>
       <tr class="warning"><td>الديون</td><td>4.5 مليار دولار</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>45.3 غزة بعد الحرب · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المعلمة</th><th class="n">القيمة</th></tr></thead>
     <tbody>
       <tr class="warning"><td>قتلى (وزارة الصحة في غزة)</td><td class="n">+42,000 (شاملاً 15K طفل)</td></tr>
@@ -5330,7 +5330,7 @@
       <tr class="warning"><td>منازل مدمرة</td><td class="n">120,000 (70%)</td></tr>
       <tr class="warning"><td><strong>تكلفة إعادة الإعمار (الأمم المتحدة)</strong></td><td class="n"><strong>80 مليار دولار · 15 عاماً</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: PCBS · UNRWA · UN OCHA Gaza · وزارة الصحة في غزة · B'Tselem.
@@ -5345,7 +5345,7 @@
     أزمات · قفزات ديمغرافية · انهيارات وتجديدات.
   </p>
 
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>السنة</th><th>الحدث</th><th class="n">F سنوي</th></tr></thead>
     <tbody>
       <tr><td>1948</td><td>إعلان الدولة · حرب الاستقلال · 700K مهاجر</td><td class="n">100</td></tr>
@@ -5363,7 +5363,7 @@
       <tr class="warning"><td>2024</td><td>ICJ · ICC ضد نتنياهو</td><td class="n">0.6</td></tr>
       <tr class="warning"><td>2026</td><td>الوضع الحالي · مرشحو 2027</td><td class="n">0.6</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: توليف من 40 نتائج البحث · F سنوي = متوسط موزون.
@@ -5380,7 +5380,7 @@
   </p>
 
   <h3>47.1 جدول المقارنة · 10 مؤشرات</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المؤشر</th><th class="n">إسرائيل</th><th class="n">الدنمارك</th><th class="n">سنغافورة</th><th class="n">تايوان</th></tr></thead>
     <tbody>
       <tr><td>F (Data Fluidity)</td><td class="n">0.6</td><td class="n">18</td><td class="n">20</td><td class="n">16</td></tr>
@@ -5393,7 +5393,7 @@
       <tr><td>الخصوبة</td><td class="n">2.9</td><td class="n">1.7</td><td class="n">1.1</td><td class="n">0.9</td></tr>
       <tr><td>EPI (البيئة)</td><td class="n">#30</td><td class="n">#5</td><td class="n">#45</td><td class="n">#60</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: OECD · World Bank · V-Dem · Freedom House · TI 2024 · WEF Gender Gap 2024.
@@ -5409,7 +5409,7 @@
   </p>
 
   <h3>48.1 4 سيناريوهات · 2030</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>السيناريو</th><th class="n">احتمالية</th><th class="n">F 2030</th><th>الشروط</th></tr></thead>
     <tbody>
       <tr class="warning"><td><strong>أ. استمرار الانهيار</strong></td><td class="n">30%</td><td class="n">0.3</td><td>استمرار نتنياهو · هجرة 100K/سنة</td></tr>
@@ -5417,10 +5417,10 @@
       <tr><td>ج. إنهاء الحروب</td><td class="n">25%</td><td class="n">6</td><td>+ سلام مع السعودية · حل غزة</td></tr>
       <tr class="notable"><td>د. "دنمارك الشرق الأوسط"</td><td class="n">10%</td><td class="n">12</td><td>+ إصلاحات مساواة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>48.2 توقع 2050 · الديمغرافيا المهيمنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>المعلمة</th><th class="n">2026</th><th class="n">2050</th></tr></thead>
     <tbody>
       <tr><td>السكان</td><td class="n">10.2M</td><td class="n">15M</td></tr>
@@ -5429,7 +5429,7 @@
       <tr class="warning"><td>الناتج للفرد (في حال الانهيار)</td><td class="n">$55K</td><td class="n">$40K (!)</td></tr>
       <tr><td>الناتج للفرد (في حال النجاح)</td><td class="n">$55K</td><td class="n">$95K</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <p style="font-size:12.5px; color:var(--muted); max-width:68ch; margin-top:16px; border-top:1px solid var(--rule-light); padding-top:12px;">
     <strong>المصادر</strong>: CBS توقع 2024—65 · مركز طاوب · INSS Strategic Outlook 2024.
@@ -5483,7 +5483,7 @@
   </p>
 
   <h3>50.1 "رأس المال المفقود" للفرد · الخسارة المتراكمة لمدى الحياة مقابل OECD</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>مركز طاوب · CBS · OECD · حساب الخسارة المتراكمة لمقيم إسرائيلي هشّ مقابل متوسط OECD · بالشيكل لسنة 2026</caption>
     <thead><tr><th>الفئة الهشّة</th><th class="n">العدد</th><th class="n">خسارة/فرد (لمدى الحياة)</th><th class="n">تراكمي (مليار ₪)</th><th>ما هو المفقود</th></tr></thead>
     <tbody>
@@ -5493,10 +5493,10 @@
       <tr class="warning"><td><strong>ذو إعاقة (مُعترف به)</strong></td><td class="n">440,000</td><td class="n">3.0 مليون ₪</td><td class="n">1,320</td><td>مخصّصات الإعاقة ₪3,500 (خط الفقر ₪3,700!) · وصول · تشغيل 50%</td></tr>
       <tr class="notable"><td><strong>الإجمالي التراكمي (بعد التداخل)</strong></td><td class="n"><strong>~8M</strong></td><td class="n">—</td><td class="n"><strong>~10 تريليون ₪</strong></td><td><strong>×5 الناتج السنوي لإسرائيل</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>50.2 النساء · 78 عاماً من فجوة مركّبة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>مجال الفجوة</th><th class="n">فجوة سنوية/امرأة</th><th class="n">تراكمي 78 عاماً (مليار ₪)</th></tr></thead>
     <tbody>
       <tr class="warning"><td>فجوة الأجور (17% متوسط)</td><td class="n">18,000 ₪</td><td class="n">4,500</td></tr>
@@ -5506,10 +5506,10 @@
       <tr class="warning"><td>خسارة الناتج من العنف (23 قتيلة + 22,000 بلاغ/سنة)</td><td class="n">—</td><td class="n">80</td></tr>
       <tr class="notable"><td><strong>مجموع "رأس المال المفقود" للنساء</strong></td><td class="n">—</td><td class="n"><strong>14,430</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>50.3 المسنّون (65+) · 78 عاماً من وعد مكسور</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الفترة</th><th>الوعد</th><th>فعلياً (₪/شهر 2026)</th><th>OECD (₪/شهر 2026)</th><th class="n">الفجوة</th></tr></thead>
     <tbody>
       <tr><td>1954 (بن-غوريون)</td><td>معاش شامل · 50% من الأجر المتوسط</td><td class="n">2,000 ₪</td><td class="n">3,500 ₪</td><td class="n">−43%</td></tr>
@@ -5518,14 +5518,14 @@
       <tr class="warning"><td>2026 (اليوم)</td><td>3,200 ₪ أساسي + 1,800 ₪ تكميلي</td><td class="n">5,000 ₪ (شاملاً)</td><td class="n">10,500 ₪</td><td class="n">−52%</td></tr>
       <tr class="warning"><td><strong>الخسارة لمسنّ متوسط لـ 20 سنة معاش</strong></td><td colspan="3">5,500 ₪/شهر × 240 شهر = <strong>1.3 مليون ₪</strong></td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>إسرائيل #4 من الأسفل في OECD في فقر المسنّين (15%)</strong> بعد المكسيك وكوريا
     والولايات المتحدة.
   </p>
 
   <h3>50.4 الأطفال (0—17) · 78 عاماً من مخصّصات مُسيَّسة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الفترة</th><th>مخصّصات الطفل الأول (₪ 2026)</th><th>مخصّصات الطفل الخامس (₪ 2026)</th></tr></thead>
     <tbody>
       <tr><td>1959 (أول مخصّصات)</td><td class="n">40 ₪</td><td class="n">80 ₪</td></tr>
@@ -5533,14 +5533,14 @@
       <tr class="warning"><td><strong>2003 (نتنياهو كوزير مالية · "المذبحة")</strong></td><td class="n">152 ₪</td><td class="n">152 ₪</td></tr>
       <tr><td>2026 (اليوم)</td><td class="n">152 ₪</td><td class="n">440 ₪</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>خسارة صافية لطفل إسرائيلي متراكمة لـ 18 سنة:</strong> 800,000 ₪ مقارنة بطفل
     OECD. النتيجة المباشرة: <strong>28% من الأطفال في فقر</strong>.
   </p>
 
   <h3>50.5 ذوو الإعاقة (440 ألف) · 78 عاماً من سلب شفاف</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الفترة</th><th>مخصّصات الإعاقة (₪ 2026)</th><th>خط الفقر (₪)</th></tr></thead>
     <tbody>
       <tr><td>1973 (قانون التأمين الوطني)</td><td class="n">1,500 ₪</td><td class="n">2,200 ₪</td></tr>
@@ -5548,10 +5548,10 @@
       <tr class="warning"><td>2026 (اليوم)</td><td class="n">3,500 ₪ (مع تكملة 4,200 ₪)</td><td class="n">3,700 ₪</td></tr>
       <tr class="warning"><td>الهدف الأصلي للاحتجاج</td><td class="n">5,500 ₪</td><td colspan="2">لم يُحقَّق أبداً</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>50.6 "أين ذهب المال بدلاً من ذلك" · السلب بالأرقام</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>تتبُّع المال · 10 وجهات حصلت على "حصة الهشّين" بدلاً من ذلك · 2015—2026 تراكمي</caption>
     <thead><tr><th class="rank">#</th><th>وجهة المال</th><th class="n">تراكمي 10 سنوات (مليار ₪)</th></tr></thead>
     <tbody>
@@ -5566,10 +5566,10 @@
       <tr class="warning"><td class="rank">10</td><td>الحرب 2023—26</td><td class="n">320</td></tr>
       <tr class="notable"><td><strong>مجموع "السلب" التراكمي في 10 سنوات</strong></td><td colspan="2" class="n"><strong>726 مليار ₪ · 95 ألف ₪ لكل مواطن · 240 ألف ₪ للعائلة</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>50.7 نموذج "إسرائيل العادلة" · ما كان يجب أن يحدث</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الفئة</th><th>فعلياً (₪/شهر)</th><th>"لو OECD" (₪/شهر)</th><th class="n">خسارة/فرد/شهر</th></tr></thead>
     <tbody>
       <tr><td>مسنّ متوسط</td><td>5,000 ₪</td><td>10,500 ₪</td><td class="n">−5,500 ₪</td></tr>
@@ -5578,7 +5578,7 @@
       <tr><td>ذو إعاقة</td><td>3,500 ₪</td><td>5,500 ₪</td><td class="n">−2,000 ₪</td></tr>
       <tr class="notable"><td><strong>"إسرائيل المفقودة"</strong></td><td colspan="2">إجمالي تراكمي سنوياً</td><td class="n"><strong>−65 مليار ₪ · 3% من الناتج</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>50.8 الملخص البارد · ما يتبقّى بعد 78 عاماً</h3>
   <p style="max-width:68ch; font-size:15px;">
@@ -5612,7 +5612,7 @@
   </p>
 
   <h3>51.1 الوصايا العشر مقابل 10 انتهاكات منهجية لإسرائيل 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>الوصايا العشر (الخروج 20 · التثنية 5) مقابل تشغيل الدولة 2026</caption>
     <thead><tr><th>الوصية</th><th>الأمر</th><th>انتهاك الدولة</th></tr></thead>
     <tbody>
@@ -5626,10 +5626,10 @@
       <tr class="warning"><td>9. لا تشهد زوراً</td><td>"لا تشهد على قريبك شهادة زور"</td><td>"إسرائيل اليوم" · القناة 14 · "ملف 2000" · تحريض منهجي</td></tr>
       <tr class="warning"><td>10. لا تشتهِ</td><td>"لا تشتهِ"</td><td>جشع أغنى 20 (260 مليار ₪) مقابل 22% فقر</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>51.2 35 من 63 وصية اجتماعية-اقتصادية في التوراة — انتهاك منهجي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>قائمة الوصايا من 613 (موسى بن ميمون — ابن ميمون) · 63 في المجال الاجتماعي-الاقتصادي · 35 تُنتَهك منهجياً</caption>
     <thead><tr><th>الوصية</th><th>المصدر</th><th>الانتهاك الفعلي</th></tr></thead>
     <tbody>
@@ -5669,10 +5669,10 @@
       <tr class="warning"><td>"بل تضف ولا تنقص" (قدسية القانون)</td><td>التثنية 4:2</td><td>الكنيست تُشرّع 50+ قانوناً سنوياً · عدم استقرار دستوري · "قوانين الأساس" تتغيّر مثل السياسة</td></tr>
       <tr class="warning"><td>"ابتعد عن كلام الكذب"</td><td>الخروج 23:7</td><td>شهادة الزور في المحاكم نادراً ما تُلاحق · صفقات الإقرار تخفي الحقيقة · 3 لوائح اتهام ضد رئيس الحكومة معلّقة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>51.3 فرائض القرآن التي تنتهكها الدولة ضد مواطنيها المسلمين</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>18 من 25 مبدأ شريعة أساسي · كيف تمنع/تنتهك الدولة الإسرائيلية قدرة المواطن المسلم على التمسك</caption>
     <thead><tr><th>الوصية في القرآن</th><th>المصدر</th><th>كيف تمنع/تنتهك الدولة</th></tr></thead>
     <tbody>
@@ -5690,10 +5690,10 @@
       <tr class="warning"><td>الوفاء بالعهد</td><td>سورة 5:1 (المائدة)</td><td>تمويل "الخطة لعقد المجتمع العربي" (922/550) — تحقّق 50% فقط</td></tr>
       <tr><td>صلة الرحم</td><td>حديث شريف</td><td>لمّ شمل العائلات — قانون المواطنة (2003) يمنع فلسطيني إسرائيلي من الزواج من فلسطيني من الضفة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>51.4 أخطر 10 "هتك مقدسات" · 2026</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>10 أفعال منهجية تقوم بها الدولة — ستراها التوراة والقرآن كـ"هتك مقدسات"</caption>
     <thead><tr><th class="rank">#</th><th>هتك المقدسات</th><th>ما حدث</th></tr></thead>
     <tbody>
@@ -5708,7 +5708,7 @@
       <tr class="warning"><td class="rank">09</td><td><strong>الطبيعة والمنظومات الإيكولوجية</strong></td><td>بزان · شواطئ ملوّثة · 25% إعادة تدوير · "بل تشحيت" يُنتهك</td></tr>
       <tr class="warning"><td class="rank">10</td><td><strong>حرب غزة — 42 ألف قتيل</strong></td><td>شاملاً 15 ألف طفل · 10 آلاف امرأة · بلا تناسب · بلا خيار</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>51.5 "التكلفة الشرعية" — ماذا سيقول ابن ميمون، ابن سينا؟</h3>
   <p style="max-width:68ch;">
@@ -5754,7 +5754,7 @@
   </p>
 
   <h3>52.1 8 لاعبين أجانب · التكلفة السنوية لإسرائيل (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>توليف · INSS · وزارة الدفاع · وزارة المالية · حساب تكلفة التأثير لكل دولة</caption>
     <thead><tr><th>اللاعب</th><th>نوع التهديد</th><th class="n">التكلفة/سنة (مليار ₪)</th><th>آلية التأثير الرئيسية</th></tr></thead>
     <tbody>
@@ -5769,10 +5769,10 @@
       <tr class="warning"><td><strong>السودان · العراق · سوريا · جنوب أفريقيا</strong></td><td>قانوني + سياسي</td><td class="n">7</td><td>محكمة العدل (جنوب أفريقيا) · الأمم المتحدة · تحريض</td></tr>
       <tr class="notable"><td><strong>مجموع تكلفة التأثير الأجنبي</strong></td><td>—</td><td class="n"><strong>~227</strong></td><td>10.3% من الناتج · ×7 ميزانية الصحة</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>52.2 إيران · رأس المحور · 90 مليار ₪/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>وزارة الدفاع · INSS · "محور المقاومة" بأكمله · تكلفة الردع والقتال التراكمية</caption>
     <thead><tr><th>المكوّن</th><th class="n">التكلفة/سنة (مليار ₪)</th></tr></thead>
     <tbody>
@@ -5785,7 +5785,7 @@
       <tr><td>تمويل إيران لوكلاء</td><td colspan="2">1.5 مليار $/سنة · 700M لحزب الله · 200M لحماس · 100M للحوثيين · 500M لآخرين</td></tr>
       <tr class="notable"><td><strong>مجموع تكلفة إيران لإسرائيل</strong></td><td class="n"><strong>~90</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>إلى أين تقود إيران إسرائيل؟</strong> إلى محور لا تستطيع إسرائيل فيه <strong>تحمّل
     السلام</strong> في المنطقة بدون "تسوية إيران" (أو انهيار النظام). أي تهدئة تتطلب صفقة
@@ -5793,7 +5793,7 @@
   </p>
 
   <h3>52.3 قطر · المفارقة · "عدو ممول حليف"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>قطر · 2 مليون نسمة · 100 مليار دولار صادرات غاز · "الدولة الأكثر سخافة" (أوباما) · تحتضن وتموّل كل شيء</caption>
     <thead><tr><th>الفعل القطري</th><th class="n">التكلفة لإسرائيل (مليار ₪/سنة)</th><th>ملاحظات</th></tr></thead>
     <tbody>
@@ -5805,7 +5805,7 @@
       <tr><td><strong>العديد · قاعدة أمريكية في قطر</strong></td><td class="n">تحمي قطر من الضغط</td><td>لا تستطيع إسرائيل "معاقبة" قطر · أمريكا تدعم</td></tr>
       <tr class="notable"><td><strong>مجموع تكلفة + ضرر قطر</strong></td><td class="n"><strong>~20</strong></td><td><strong>المفارقة الأكثر تعقيداً في السياسة الإسرائيلية</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     <strong>إلى أين تقود قطر إسرائيل؟</strong> إلى مفارقة <strong>إسرائيل معتمدة على قطر</strong>
     (لوساطة الأسرى · أموال غزة · فتح دبلوماسي)، لكن قطر تواصل العمل ضدها (الجزيرة، كولومبيا،
@@ -5813,7 +5813,7 @@
   </p>
 
   <h3>52.4 تركيا · "محور التحريض السني"</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>تركيا 85 مليون · أردوغان 2003— · قطيعة عميقة 2010 (مرمرة) · تعميق بعد 10/7</caption>
     <thead><tr><th>الفعل التركي</th><th class="n">التكلفة لإسرائيل</th></tr></thead>
     <tbody>
@@ -5823,10 +5823,10 @@
       <tr class="warning"><td>إغلاق سماء تركيا لإل عال (2023—)</td><td class="n">0.5 مليار ₪/سنة</td></tr>
       <tr class="notable"><td><strong>مجموع تكلفة تركيا</strong></td><td class="n"><strong>15 مليار ₪/سنة</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>52.5 حزب الله · 150,000 صاروخ · 30 مليار ₪/سنة</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>حزب الله · أكبر وكيل إيراني · 150 ألف صاروخ (50 ألف دقيقة) · اغتيال نصر الله سبتمبر 2024</caption>
     <thead><tr><th>المكوّن</th><th class="n">التكلفة/سنة (مليار ₪)</th></tr></thead>
     <tbody>
@@ -5836,7 +5836,7 @@
       <tr><td>أضرار اقتصاد الشمال</td><td class="n">8</td></tr>
       <tr class="notable"><td><strong>مجموع تكلفة حزب الله</strong></td><td class="n"><strong>30+</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>52.6 "ميزانية التأثير الأجنبي" · 10% من الناتج الإسرائيلي</h3>
   <p style="max-width:68ch;">
@@ -5848,7 +5848,7 @@
   </p>
 
   <h3>52.7 "إلى أين يقود" · 4 سيناريوهات · 2028—2035</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>سيناريوهات استراتيجية · INSS · 4 مسارات</caption>
     <thead><tr><th>السيناريو</th><th class="n">احتمالية</th><th>النتيجة 2035</th></tr></thead>
     <tbody>
@@ -5857,7 +5857,7 @@
       <tr><td><strong>ج. "تسوية إقليمية"</strong></td><td class="n">25%</td><td>السعودية-إسرائيل-أمريكا تعترف بفلسطين · إيران مُضعفة · "أبراهام 2.0"</td></tr>
       <tr class="notable"><td><strong>د. "شرق أوسط ديمقراطي"</strong></td><td class="n">15%</td><td>إيران فيها ثورة · فلسطين دولة · "دنمارك الشرق الأوسط"</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h3>52.8 الملخص البارد · كم كلفنا الأعداء</h3>
   <p style="max-width:68ch; font-size:15px;">
@@ -5898,7 +5898,7 @@
   </ol>
 
   <h3>4 قضايا فساد منظومي</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 23 · Systemic corruption cases</caption>
     <thead><tr><th>القضية</th><th>الفاعلون</th><th class="n">الضرر المقدَّر</th></tr></thead>
     <tbody>
@@ -5907,7 +5907,7 @@
       <tr><td>إطار الغاز (لوياثان)</td><td>تشوفا ↔ نتنياهو (2015, 2023)</td><td class="n">₪15B تراكمي</td></tr>
       <tr class="warning"><td>العيون (شاس)</td><td>درعي → شبكة تعليم · ₪2.5B/سنة</td><td class="n">₪8B/سنة جيلي</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <!-- 17. FINDINGS -->
@@ -5926,7 +5926,7 @@
   </p>
 
   <h3>الملحق A · 15 رئيس شاباك (1952—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 35 · Shin Bet directors</caption>
     <thead><tr><th class="rank">#</th><th>رئيس الشاباك</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -5946,11 +5946,11 @@
       <tr><td class="rank">14</td><td>كارمي غيلون</td><td class="years">1995—1996</td><td class="n">7.5</td></tr>
       <tr><td class="rank">15</td><td>أفراهام شالوم</td><td class="years">1981—1986</td><td class="n">7.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 8.4 · لا إدانات · لا فساد.</p>
 
   <h3>الملحق B · 13 رئيس موساد (1951—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 36 · Mossad directors</caption>
     <thead><tr><th class="rank">#</th><th>رئيس الموساد</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -5968,11 +5968,11 @@
       <tr><td class="rank">12</td><td>دافيد بارنيع</td><td class="years">2021—</td><td class="n">8.0</td></tr>
       <tr><td class="rank">13</td><td>داني ياتوم</td><td class="years">1996—1998</td><td class="n">6.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 8.6 · 5 أساطير (9.0+) · قضية مشعل 1997 أضعفت ياتوم.</p>
 
   <h3>الملحق C · 24 رئيس أركان (1949—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 37 · IDF Chiefs of Staff</caption>
     <thead><tr><th class="rank">#</th><th>رئيس الأركان</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6001,11 +6001,11 @@
       <tr class="warning"><td class="rank">23</td><td>دافيد إلعزار</td><td class="years">1972—1974</td><td class="n">5.5</td></tr>
       <tr class="warning"><td class="rank">24</td><td>هرتسي هليفي</td><td class="years">2023—2024</td><td class="n">5.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 7.9 · 3 إخفاقات (إلعزار/حرب أكتوبر، حالوتس/لبنان 2، هليفي/7 أكتوبر).</p>
 
   <h3>الملحق D · 16 مفوضي شرطة (1948—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 38 · Police commissioners</caption>
     <thead><tr><th class="rank">#</th><th>المفوض</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6026,11 +6026,11 @@
       <tr><td class="rank">15</td><td>موتي كوهين</td><td class="years">2018—2019</td><td class="n">7.0</td></tr>
       <tr class="warning"><td class="rank">16</td><td>يعقوب "كوبي" ليف</td><td class="years">2023—2026</td><td class="n">3.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 7.3 · تعيين ليف (2023، بن غفير) كسر المتوسط.</p>
 
   <h3>الملحق E · 11 محافظ بنك إسرائيل (1954—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 39 · Bank of Israel governors</caption>
     <thead><tr><th class="rank">#</th><th>المحافظ</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6046,11 +6046,11 @@
       <tr><td class="rank">10</td><td>دافيد باركوفيتس</td><td class="years">2024—</td><td class="n">8.0</td></tr>
       <tr><td class="rank">11</td><td>موشيه مندلباوم</td><td class="years">1982—1986</td><td class="n">7.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 8.7 · <strong>المؤسسة الأكثر استقراراً</strong> — الكل 7.5+.</p>
 
   <h3>الملحق F · 11 رئيس دولة (1949—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 40 · Presidents of Israel</caption>
     <thead><tr><th class="rank">#</th><th>الرئيس</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6066,11 +6066,11 @@
       <tr class="warning"><td class="rank">10</td><td>عيزر وايزمان</td><td class="years">1993—2000</td><td class="n">7.5</td></tr>
       <tr class="warning"><td class="rank">11</td><td>موشيه كتساف</td><td class="years">2000—2007</td><td class="n">3.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 8.0 · كتساف أُدين بالاغتصاب · عيزر وايزمان استقال (رشوة).</p>
 
   <h3>الملحق G · 14 مستشاراً قضائياً للحكومة (1948—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 41 · Attorneys General</caption>
     <thead><tr><th class="rank">#</th><th>المستشار القضائي</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6089,11 +6089,11 @@
       <tr><td class="rank">13</td><td>أفيحاي مندلبليت</td><td class="years">2016—2022</td><td class="n">8.5</td></tr>
       <tr><td class="rank">14</td><td>غالي بهراف-ميارا</td><td class="years">2022—</td><td class="n">8.5</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: <strong>9.0 — المجموعة الأكثر استقراراً</strong>. صفر إدانات. 8 درجات 9.0+.</p>
 
   <h3>الملحق H · 16 حاخاماً أكبر (1948—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 42 · Chief rabbis</caption>
     <thead><tr><th class="rank">#</th><th>الحاخام الأكبر</th><th>التيار</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6114,11 +6114,11 @@
       <tr><td class="rank">15</td><td>دافيد يوسف</td><td>سفاردي</td><td class="years">2024—</td><td class="n">6.0</td></tr>
       <tr class="warning"><td class="rank">16</td><td>يونا متسغر</td><td>أشكنازي</td><td class="years">2003—2013</td><td class="n">4.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">16 من تيارين · المتوسط: 7.9 · متسغر أُدين بالفساد (2017، 3.5 سنوات سجن).</p>
 
   <h3>الملحق I · 13 رئيساً للمحكمة العليا (1948—2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 43 · Supreme Court presidents</caption>
     <thead><tr><th class="rank">#</th><th>الرئيس</th><th>السنوات</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6136,7 +6136,7 @@
       <tr><td class="rank">12</td><td>آشر غرونيس</td><td class="years">2012—2015</td><td class="n">8.0</td></tr>
       <tr><td class="rank">13</td><td>ميريام ناعور</td><td class="years">2015—2017</td><td class="n">8.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">المتوسط: 8.7 · صفر إدانات · 3 درجات 9.5.</p>
 
   <h3>الملحق J · 25 الأعظم في كل التاريخ (درجة 9.5)</h3>
@@ -6150,7 +6150,7 @@
   </p>
 
   <h3>الملحق K · 20 أكبر المدن · F السلطة المحلية</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 45 · Top 20 cities by population</caption>
     <thead><tr><th class="rank">#</th><th>المدينة</th><th>السكان</th><th>العمدة</th><th class="n">F</th></tr></thead>
     <tbody>
@@ -6175,14 +6175,14 @@
       <tr><td class="rank">19</td><td>الخضيرة</td><td>100K</td><td>نير بن-حاييم</td><td class="n">11</td></tr>
       <tr class="warning"><td class="rank">20</td><td>بات يام</td><td>130K</td><td>تسفيكا بروت</td><td class="n">10</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">
     المتوسط: 13.9. الدعم الحكومي للفرد — حريدي ₪12,500 · مركز ₪11,500 · شمال ₪6,500 ·
     عربي ₪4,500 · بدوي ₪3,000. نسبة ×4.17 بين الحريدي والبدوي.
   </p>
 
   <h3>الملحق L · 20 أثرياء مركزيين (2026)</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 46 · 20 top capital tycoons</caption>
     <thead><tr><th class="rank">#</th><th>الثري</th><th>المجال</th><th class="n">ثروة (₪B)</th></tr></thead>
     <tbody>
@@ -6207,11 +6207,11 @@
       <tr><td class="rank">19</td><td>أفراهام نير</td><td>صناعة</td><td class="n">5</td></tr>
       <tr><td class="rank">20</td><td>ألكسندر ميخنيك</td><td>هايتك</td><td class="n">5</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">إجمالي Top 20: ~₪260B · رأس المال الخاص في انتخابات 2015—25: ₪600M+ (معلن).</p>
 
   <h3>الملحق M · مرشحو 2027 · تصنيف SR</h3>
-  <table>
+  <div class="table-scroll"><table>
     <caption>Tab. 47 · 2027 election candidate ranking</caption>
     <thead><tr><th class="rank">#</th><th>المرشح/ة</th><th>الخلفية</th><th class="n">SR</th></tr></thead>
     <tbody>
@@ -6233,7 +6233,7 @@
       <tr class="warning"><td class="rank">—</td><td>إيتمار بن غفير</td><td>الأمن القومي</td><td class="n">2.0</td></tr>
       <tr class="warning"><td class="rank">—</td><td>بتسلئيل سموتريتش</td><td>المالية</td><td class="n">2.0</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="font-size:13px; color:var(--muted);">
     فوق 8.0 = SR عالٍ (مناسب للحكومة) · 7.5—8.0 = مناسب · أقل من 3.0 = غير مناسب (وفق مقيّمي البحث).
   </p>
@@ -6264,7 +6264,7 @@
 <!-- 18. REPORTS -->
 <section id="reports">
   <h2><span class="sec-no">56</span>تحميلات ومراجع</h2>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>الصيغة</th><th>الوصف</th><th class="n">الحجم</th></tr></thead>
     <tbody>
       <tr><td><a href="../reports/israel-fractal-ar.pdf">PDF العربية</a></td><td>التقرير الملخّص بالعربية</td><td class="n">2.5M</td></tr>
@@ -6276,7 +6276,7 @@
       <tr><td><a href="../reports/v2/israel-fractal-full.md">Markdown</a></td><td>مصدر التقرير</td><td class="n">18K</td></tr>
       <tr><td><a href="https://github.com/udihem78-maker/animated-eureka">GitHub</a></td><td>جميع وثائق البحث الـ 40</td><td class="n">—</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 </main>
