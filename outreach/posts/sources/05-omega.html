@@ -14,11 +14,13 @@
   .hook .red { color:#9a1818; }
   .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:34px; color:#a89e94; line-height:1.1; margin-top:28px; direction:rtl; }
   .middle { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 70px; position:relative; z-index:1; direction:rtl; text-align:center; }
-  .timeline { display:flex; justify-content:space-between; align-items:flex-end; max-width:980px; width:100%; margin:0 auto 32px; direction:ltr; }
-  .tick { display:flex; flex-direction:column; align-items:center; gap:8px; }
-  .tick .yr { font-family:'IBM Plex Mono',monospace; font-size:17px; color:#a89e94; letter-spacing:0.1em; }
-  .tick .val { font-family:'Playfair Display',serif; font-weight:900; font-size:64px; letter-spacing:-0.02em; }
-  .tick .lb { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.22em; text-transform:uppercase; }
+  .lead { font-family:'Playfair Display',serif; font-weight:900; font-size:320px; color:#9a1818; line-height:0.85; letter-spacing:-0.03em; text-shadow: 0 2px 90px rgba(154,24,24,0.55); margin-bottom:14px; direction:ltr; }
+  .lead-sub { font-family:'IBM Plex Mono',monospace; font-size:17px; letter-spacing:0.28em; color:#a89e94; text-transform:uppercase; margin-bottom:28px; direction:ltr; }
+  .timeline { display:flex; justify-content:space-between; align-items:flex-end; max-width:780px; width:100%; margin:0 auto 22px; direction:ltr; opacity:0.72; }
+  .tick { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .tick .yr { font-family:'IBM Plex Mono',monospace; font-size:13px; color:#a89e94; letter-spacing:0.1em; }
+  .tick .val { font-family:'Playfair Display',serif; font-weight:900; font-size:34px; letter-spacing:-0.02em; }
+  .tick .lb { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; }
   .tick.above .val { color:#3f6013; }
   .tick.above .lb { color:#3f6013; }
   .tick.cross .val { color:#c8ad6b; }
@@ -31,7 +33,7 @@
   .act { background:#9a1818; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
   .act .label { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.4em; color:rgba(255,255,255,0.75); text-transform:uppercase; margin-bottom:10px; direction:ltr; }
   .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#70645c; letter-spacing:0.2em; text-transform:uppercase; background:#06050a; direction:ltr; }
+  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#70645c; letter-spacing:0.2em; text-transform:uppercase; background:#06050a; direction:ltr; }
 </style></head>
 <body>
 <div class="top">
@@ -39,7 +41,8 @@
   <div class="sub-hook">הנה היום שבו המדינה חצתה את הקו שאין ממנו חזרה.</div>
 </div>
 <div class="middle">
-  <div class="omega-mark">Collapse threshold: <strong>Ω = 0.73106</strong></div>
+  <div class="lead">2016</div>
+  <div class="lead-sub">The year the state crossed Ω = 0.73106</div>
   <div class="timeline">
     <div class="tick above"><div class="yr">2015</div><div class="val">0.84</div><div class="lb">Above</div></div>
     <div class="tick cross"><div class="yr">2016</div><div class="val">0.67</div><div class="lb">Crossed ↓</div></div>
@@ -50,8 +53,7 @@
   <div class="explain">הקסקאדה של 10 שנים לא "קרתה". היא נוסחה.<br>אתה חי בתוך השקיעה — לא על קצה שלה.</div>
 </div>
 <div class="act">
-  <div class="label">5 / 7  ·  Remember this</div>
-  <div class="cta">זכור את התאריך. בטא "2016" ולכולם ישאלו מה.</div>
+  <div class="cta">ציין "2016" בכל ויכוח הבא. שאלו — תסביר.</div>
 </div>
 <div class="meta">E.N.H.  ·  The Hemli Point  ·  israel-fractal.hemligroups.com</div>
 </body></html>

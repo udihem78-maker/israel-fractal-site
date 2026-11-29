@@ -13,20 +13,22 @@
   .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:76px; color:#f8f4ea; line-height:1.05; letter-spacing:-0.02em; direction:rtl; }
   .hook .green { color:#3f6013; }
   .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:32px; color:#a89e94; line-height:1.1; margin-top:20px; direction:rtl; }
-  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 70px; position:relative; z-index:1; direction:rtl; }
-  .parties { display:flex; flex-direction:column; gap:10px; max-width:980px; margin:0 auto; direction:ltr; }
-  .party { display:flex; align-items:center; gap:20px; padding:11px 20px; border:1px solid rgba(63,96,19,0.3); background:rgba(63,96,19,0.05); }
-  .party .mnd { width:70px; font-family:'Playfair Display',serif; font-weight:900; font-size:34px; color:#3f6013; text-align:center; line-height:1; }
-  .party .nm { flex:1; font-family:'Playfair Display',serif; font-weight:700; font-size:21px; color:#f8f4ea; }
-  .party .role { font-family:'IBM Plex Mono',monospace; font-size:12px; color:#a89e94; letter-spacing:0.1em; text-transform:uppercase; text-align:right; min-width:190px; }
-  .party.ext { border-color:rgba(154,24,24,0.3); background:rgba(154,24,24,0.03); }
+  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:0 70px; position:relative; z-index:1; direction:rtl; }
+  .lead { font-family:'Playfair Display',serif; font-weight:900; font-size:340px; color:#3f6013; line-height:0.85; letter-spacing:-0.03em; text-shadow: 0 2px 90px rgba(63,96,19,0.5); margin-bottom:10px; direction:ltr; }
+  .lead-sub { font-family:'IBM Plex Mono',monospace; font-size:17px; letter-spacing:0.28em; color:#a89e94; text-transform:uppercase; margin-bottom:28px; direction:ltr; }
+  .parties { display:flex; flex-direction:column; gap:5px; max-width:820px; margin:0 auto; direction:ltr; opacity:0.72; }
+  .party { display:flex; align-items:center; gap:14px; padding:5px 14px; border:1px solid rgba(63,96,19,0.25); background:rgba(63,96,19,0.03); }
+  .party .mnd { width:50px; font-family:'Playfair Display',serif; font-weight:900; font-size:22px; color:#3f6013; text-align:center; line-height:1; }
+  .party .nm { flex:1; font-family:'Playfair Display',serif; font-weight:700; font-size:15px; color:#f8f4ea; }
+  .party .role { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#a89e94; letter-spacing:0.08em; text-transform:uppercase; text-align:right; min-width:140px; }
+  .party.ext { border-color:rgba(154,24,24,0.25); background:rgba(154,24,24,0.02); }
   .party.ext .mnd { color:#c54848; }
-  .total { text-align:center; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#f8f4ea; letter-spacing:0.14em; margin-top:18px; text-transform:uppercase; direction:ltr; }
-  .total strong { font-family:'Playfair Display',serif; font-size:26px; color:#3f6013; font-weight:900; vertical-align:middle; margin:0 8px; }
+  .total { text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#a89e94; letter-spacing:0.14em; margin-top:14px; text-transform:uppercase; direction:ltr; }
+  .total strong { font-family:'Playfair Display',serif; font-size:20px; color:#3f6013; font-weight:900; vertical-align:middle; margin:0 6px; }
   .act { background:#3f6013; padding:34px 40px; text-align:center; direction:rtl; position:relative; z-index:2; }
   .act .label { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.4em; color:rgba(255,255,255,0.75); text-transform:uppercase; margin-bottom:10px; direction:ltr; }
   .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:46px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#70645c; letter-spacing:0.2em; text-transform:uppercase; background:#06050a; direction:ltr; }
+  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:22px; color:#70645c; letter-spacing:0.2em; text-transform:uppercase; background:#06050a; direction:ltr; }
 </style></head>
 <body>
 <div class="top">
@@ -34,6 +36,8 @@
   <div class="sub-hook">הנה הממשלה היחידה שהמתמטיקה מאפשרת.</div>
 </div>
 <div class="middle">
+  <div class="lead">81</div>
+  <div class="lead-sub">Mandates · the only functional majority</div>
   <div class="parties">
     <div class="party"><div class="mnd">22</div><div class="nm">אייזנקוט · ישראל אחת</div><div class="role">PM</div></div>
     <div class="party"><div class="mnd">20</div><div class="nm">לפיד · יש עתיד</div><div class="role">Finance</div></div>
@@ -46,7 +50,6 @@
   <div class="total">Coalition <strong>76</strong> + support <strong>5</strong> = Total <strong>81</strong></div>
 </div>
 <div class="act">
-  <div class="label">6 / 7  ·  Demand this</div>
   <div class="cta">שלח לנבחר שלך. דרוש את זה בלבד.</div>
 </div>
 <div class="meta">E.N.H.  ·  The F-maximizing coalition  ·  israel-fractal.hemligroups.com</div>
