@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1200px; height:1200px; background:#0a0908; color:#f8f4ea; font-family:'Inter',sans-serif;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 20%, rgba(63,96,19,0.14) 0%, transparent 55%); }
+
+  .top { padding:64px 70px 10px; text-align:center; direction:rtl; position:relative; z-index:1; }
+  .brand { display:flex; justify-content:center; align-items:baseline; gap:12px; margin-bottom:18px; direction:ltr; }
+  .brand .name { font-family:'Playfair Display',serif; font-weight:900; font-size:46px; color:#f8f4ea; letter-spacing:-0.01em; }
+  .brand .dot { color:#3f6013; font-family:'Playfair Display',serif; font-weight:900; font-size:46px; }
+  .brand .tag { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.28em; color:#a89e94; text-transform:uppercase; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:72px; color:#f8f4ea; line-height:1.1; letter-spacing:-0.02em; direction:rtl; }
+  .hook .green { color:#3f6013; }
+  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:28px; color:#a89e94; line-height:1.3; margin-top:14px; direction:rtl; }
+
+  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 70px; position:relative; z-index:1; direction:rtl; }
+
+  .services { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin:0 auto 24px; max-width:1060px; direction:rtl; }
+  .svc { border:1px solid rgba(248,244,234,0.18); background:rgba(248,244,234,0.03); padding:20px 18px; text-align:right; }
+  .svc .num { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.28em; color:#3f6013; text-transform:uppercase; margin-bottom:8px; direction:ltr; text-align:right; }
+  .svc .name { font-family:'Playfair Display',serif; font-weight:900; font-size:30px; color:#f8f4ea; margin-bottom:10px; letter-spacing:-0.01em; }
+  .svc .desc { font-family:'Frank Ruhl Libre',serif; font-weight:500; font-size:17px; color:#e8d8c0; line-height:1.35; }
+  .svc .meta { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.2em; color:#70645c; text-transform:uppercase; margin-top:12px; direction:ltr; text-align:right; }
+
+  .proof { background:rgba(63,96,19,0.10); border:1px solid #3f6013; padding:20px 28px; max-width:1060px; margin:0 auto; direction:rtl; }
+  .proof .label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.28em; color:#3f6013; text-transform:uppercase; margin-bottom:10px; text-align:center; direction:ltr; }
+  .proof .headline { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:26px; color:#f8f4ea; line-height:1.3; text-align:center; direction:rtl; }
+  .proof .headline strong { color:#3f6013; font-weight:900; }
+  .proof .bits { display:flex; justify-content:center; gap:28px; margin-top:12px; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.2em; color:#a89e94; text-transform:uppercase; direction:ltr; }
+  .proof .bits strong { font-family:'Playfair Display',serif; color:#3f6013; font-weight:900; font-style:italic; font-size:22px; vertical-align:middle; margin:0 4px; }
+
+  .act { background:#3f6013; padding:26px 40px 22px; text-align:center; direction:rtl; position:relative; z-index:2; }
+  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:36px; color:#ffffff; line-height:1.15; direction:rtl; }
+  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:rgba(255,255,255,0.95); margin-top:8px; direction:ltr; }
+  .meta { padding:14px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:20px; color:#70645c; letter-spacing:0.18em; text-transform:uppercase; background:#06050a; direction:ltr; }
+</style></head>
+<body>
+<div class="top">
+  <div class="brand">
+    <span class="name">Hemli Groups</span>
+    <span class="dot">·</span>
+    <span class="tag">Systems · Measured</span>
+  </div>
+  <div class="hook">ניתוח שחוזה <span class="green">לפני שזה קורה.</span></div>
+  <div class="sub-hook">מתודולוגיה פתוחה. פלסיפיקטיבית. עובדת.</div>
+</div>
+
+<div class="middle">
+  <div class="services">
+    <div class="svc">
+      <div class="num">01 · Diagnostic</div>
+      <div class="name">שאלה אחת</div>
+      <div class="desc">שאלה ממוקדת → תשובה מבוססת־ראיות. מסמך מסקנה ממוקד.</div>
+      <div class="meta">48—72 h · קבוע</div>
+    </div>
+    <div class="svc">
+      <div class="num">02 · System Audit</div>
+      <div class="name">מערכת שלמה</div>
+      <div class="desc">ארגון, מגזר, מדינה. F מלא, 17 תת־מדדים, ממצאים ופעולות.</div>
+      <div class="meta">14—30 d · הצעה</div>
+    </div>
+    <div class="svc">
+      <div class="num">03 · Ongoing</div>
+      <div class="name">בריפינג רבעוני</div>
+      <div class="desc">מעקב F לענף שלך. תחזיות מראש. התראות לפני השוק.</div>
+      <div class="meta">12 m · מנוי</div>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="label">Latest case study</div>
+    <div class="headline"><strong>Israel Fractal</strong> · 6 תחזיות מספריות · 42 יום · <strong>6/6 התאמה</strong></div>
+    <div class="bits">
+      <div>Oct 27 · <strong>67</strong> mandates</div>
+      <div>Nov 7 · <strong>67</strong> MKs</div>
+      <div>Dec 7 · Government 38 · <strong>S05</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="act">
+  <div class="cta">יש שאלה שחשוב לך לדעת לפני כולם?</div>
+  <div class="email">enh@hemligroups.com</div>
+</div>
+<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+</body></html>
