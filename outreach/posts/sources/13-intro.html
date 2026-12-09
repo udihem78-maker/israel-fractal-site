@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; background:#f4efe3; color:#15130f; font-family:'Inter',sans-serif;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(63,96,19,0.14) 0%, transparent 55%); }
+  .top { padding:90px 70px 20px; text-align:center; direction:rtl; position:relative; z-index:1; }
+  .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.32em; color:#3f6013; text-transform:uppercase; margin-bottom:28px; direction:ltr; }
+  .name { font-family:'Playfair Display',serif; font-weight:900; font-size:80px; color:#15130f; line-height:1; letter-spacing:-0.02em; direction:rtl; }
+  .role { font-family:'IBM Plex Mono',monospace; font-size:17px; letter-spacing:0.24em; color:#5a524b; text-transform:uppercase; margin-top:18px; direction:ltr; }
+  .middle { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative; z-index:1; direction:rtl; text-align:center; }
+  .mission-label { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.3em; color:#3f6013; text-transform:uppercase; margin-bottom:20px; direction:ltr; }
+  .mission { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:72px; color:#15130f; line-height:1.1; letter-spacing:-0.02em; direction:rtl; margin-bottom:50px; }
+  .mission .green { color:#3f6013; }
+  .rule { width:92px; height:1px; background:#3f6013; margin:0 auto 42px; }
+  .why { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-style:italic; font-size:34px; color:#15130f; line-height:1.4; max-width:860px; margin:0 auto; direction:rtl; }
+  .why strong { font-style:normal; font-weight:900; color:#3f6013; }
+  .act { background:#3f6013; padding:34px 40px 28px; text-align:center; direction:rtl; position:relative; z-index:2; }
+  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:42px; color:#ffffff; line-height:1.15; direction:rtl; }
+  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:rgba(255,255,255,0.95); margin-top:10px; direction:ltr; }
+  .meta { padding:16px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:18px; color:#8e8680; letter-spacing:0.2em; text-transform:uppercase; background:#e9e1cf; direction:ltr; }
+</style></head>
+<body>
+<div class="top">
+  <div class="eyebrow">Founder · Hemli Groups</div>
+  <div class="name">אהוד נפתלי המלי</div>
+  <div class="role">E.N.H. · Systems · Measured</div>
+</div>
+<div class="middle">
+  <div class="mission-label">Why I do this</div>
+  <div class="mission">אני מודד אם<br><span class="green">מערכות עובדות.</span></div>
+  <div class="rule"></div>
+  <div class="why">לפני 3 שנים ראיתי את <strong>F של ישראל צונח</strong>. התחלתי למדוד. היום אני מוכר את המתודה <strong>פתוחה, פלסיפיקטיבית, עובדת</strong>. מי שרוצה לדעת לפני כולם — מוזמן.</div>
+</div>
+<div class="act">
+  <div class="cta">מי אתם? איך הגעתם לכאן?</div>
+  <div class="email">enh@hemligroups.com</div>
+</div>
+<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+</body></html>
