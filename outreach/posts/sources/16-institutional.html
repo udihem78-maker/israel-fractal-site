@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1200px; height:1200px; background:#141210; color:#f4efe3; font-family:'Inter',sans-serif;
+         display:flex; flex-direction:column; position:relative; overflow:hidden; }
+
+  .top-half { height:672px; padding:46px 70px 24px; direction:rtl; position:relative; }
+  .kicker { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.36em; color:#8e8680; text-transform:uppercase; margin-bottom:28px; direction:ltr; text-align:center; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:70px; color:#f4efe3; line-height:1.05; letter-spacing:-0.02em; text-align:center; direction:rtl; margin-bottom:12px; }
+  .hook .gold { color:#c9a24e; }
+  .proof-stamp { text-align:center; direction:ltr; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.28em; color:#8e8680; text-transform:uppercase; margin-bottom:36px; }
+  .proof-stamp .mark { color:#c9a24e; font-weight:500; }
+
+  .dates-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; direction:rtl; margin-top:10px; }
+  .date-card { border-top:2px solid rgba(201,162,78,0.5); padding:14px 16px 0; }
+  .date-card .label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.3em; color:#c9a24e; text-transform:uppercase; margin-bottom:8px; direction:ltr; }
+  .date-card .date { font-family:'Playfair Display',serif; font-weight:900; font-size:54px; color:#f4efe3; direction:ltr; line-height:1; margin-bottom:8px; letter-spacing:-0.02em; }
+  .date-card .desc { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:17px; color:#f4efe3; direction:rtl; line-height:1.3; margin-bottom:4px; }
+  .date-card .expl { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:14px; color:#8e8680; direction:rtl; line-height:1.35; }
+
+  .rule { height:1px; background:linear-gradient(to left, transparent, rgba(244,239,227,0.20), transparent); margin:0 70px; }
+
+  .bottom-half { flex:1; padding:40px 70px 28px; direction:rtl; display:flex; flex-direction:column; }
+  .sell-label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.36em; color:#c9a24e; text-transform:uppercase; margin-bottom:10px; direction:ltr; text-align:center; }
+  .sell-hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:78px; color:#f4efe3; text-align:center; direction:rtl; letter-spacing:-0.02em; line-height:1.0; margin-bottom:14px; }
+  .sell-hook .arrow { color:#c9a24e; }
+  .sell-vp { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:23px; color:#c9c2b8; text-align:center; direction:rtl; line-height:1.35; margin-bottom:26px; max-width:1020px; margin-left:auto; margin-right:auto; }
+  .sell-vp strong { color:#f4efe3; }
+
+  .skus { display:grid; grid-template-columns:1fr 2fr; gap:18px; margin-bottom:24px; direction:rtl; }
+  .sku { border:1px solid rgba(201,162,78,0.35); background:rgba(201,162,78,0.04); padding:16px 22px; }
+  .sku.featured { border:2px solid #c9a24e; background:rgba(201,162,78,0.10); }
+  .sku .k { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.28em; color:#c9a24e; text-transform:uppercase; margin-bottom:6px; direction:ltr; text-align:right; }
+  .sku .n { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:22px; color:#f4efe3; direction:rtl; line-height:1.25; margin-bottom:4px; }
+  .sku .d { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:15px; color:#8e8680; direction:rtl; line-height:1.3; margin-bottom:6px; }
+  .sku .p { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px; color:#c9a24e; direction:ltr; text-align:left; }
+
+  .contact { text-align:center; direction:ltr; margin-top:auto; padding-top:8px; }
+  .contact .email { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#f4efe3; letter-spacing:0.04em; }
+  .contact .site { font-family:'IBM Plex Mono',monospace; font-size:16px; color:#8e8680; letter-spacing:0.14em; text-transform:uppercase; margin-top:6px; }
+
+  .footer { padding:12px 70px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#5a524b; letter-spacing:0.28em; text-transform:uppercase; background:#0e0c0a; border-top:1px solid rgba(244,239,227,0.06); direction:ltr; }
+</style></head>
+<body>
+
+<div class="top-half">
+  <div class="kicker">For risk desks  ·  Israel exposure  ·  Hemli Groups</div>
+  <div class="hook">חשוף לישראל ב־Q1?<br>יש לך את <span class="gold">תאריכי הטריגר</span>?</div>
+  <div class="proof-stamp">Gov 38  ·  47 core / 61 needed  ·  <span class="mark">base rate: 12 months (Bennett–Lapid)</span></div>
+
+  <div class="dates-grid">
+    <div class="date-card">
+      <div class="label">Trigger #1 · Any day</div>
+      <div class="date">61</div>
+      <div class="desc">אי־אמון ראשון מתחת לסף</div>
+      <div class="expl">בחינה כמעט שבועית בכנסת. ברגע שהקואליציה לא מגיעה — נפילה.</div>
+    </div>
+    <div class="date-card">
+      <div class="label">Trigger #2 · Rolling</div>
+      <div class="date">≥2</div>
+      <div class="desc">מורדי קואליציה ביו״ש</div>
+      <div class="expl">בנט־לפיד נפלה בדיוק על זה. הצבעות יו״ש הן אות אזהרה.</div>
+    </div>
+    <div class="date-card">
+      <div class="label">Trigger #3 · Hard date</div>
+      <div class="date">10.5</div>
+      <div class="desc">תקציב 2027 · deadline</div>
+      <div class="expl">150 יום מהשבעה. ללא תקציב — פיזור הכנסת בחוק.</div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="bottom-half">
+  <div class="sell-label">לקרנות · לניהול סיכונים</div>
+  <div class="sell-hook"><span class="arrow">←</span> לא פוליטיקה. מתמטיקה.</div>
+  <div class="sell-vp">גיליון סיכונים עם <strong>3 תאריכי טריגר אמיתיים</strong> — לא קלישאות גיאו־פוליטיות.<br>שיחה 30 דק׳ · הסתברויות עדכניות · חזרה בכל שבירת אירוע.</div>
+
+  <div class="skus">
+    <div class="sku">
+      <div class="k">A · Snap-report</div>
+      <div class="n">דו״ח בן־עמוד</div>
+      <div class="d">לעיתונאים · זווית</div>
+      <div class="p">₪1,500</div>
+    </div>
+    <div class="sku featured">
+      <div class="k">B · F-briefing · for your Q1 review</div>
+      <div class="n">בריפינג 30 דק׳ · גיליון סיכונים לקרנות</div>
+      <div class="d">תאריכי טריגר · סיכויי כשל · שיחה אישית · עדכון אוטומטי בשבירה</div>
+      <div class="p">$2,500</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="email">enh@hemligroups.com</div>
+    <div class="site"><span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+  </div>
+</div>
+
+<div class="footer">E.N.H.  ·  Hemli Groups  ·  F = D · U / R</div>
+
+</body></html>
