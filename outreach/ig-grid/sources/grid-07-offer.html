@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; background:#141210; color:#f4efe3;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 42%, rgba(201,162,78,0.10) 0%, transparent 60%); }
+  .top { padding:70px 80px 0; text-align:center; direction:ltr; position:relative; z-index:1; }
+  .top .k { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.38em; color:#c9a24e; text-transform:uppercase; }
+  .mid { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 80px; direction:rtl; position:relative; z-index:1; }
+  .sell-hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:110px; color:#f4efe3; line-height:1.0; letter-spacing:-0.02em; direction:rtl; margin-bottom:22px; }
+  .sell-hook .gold { color:#c9a24e; }
+  .vp { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:26px; color:#c9c2b8; line-height:1.35; direction:rtl; max-width:860px; margin-bottom:46px; }
+  .vp strong { color:#f4efe3; }
+
+  .skus { display:grid; grid-template-columns:1fr 1fr; gap:22px; width:100%; max-width:900px; direction:rtl; }
+  .sku { border:1px solid rgba(201,162,78,0.45); background:rgba(201,162,78,0.06); padding:20px 24px; }
+  .sku .k { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.28em; color:#c9a24e; text-transform:uppercase; margin-bottom:8px; direction:ltr; text-align:right; }
+  .sku .n { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:24px; color:#f4efe3; direction:rtl; line-height:1.25; margin-bottom:6px; }
+  .sku .d { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:16px; color:#8e8680; direction:rtl; line-height:1.3; margin-bottom:10px; }
+  .sku .p { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:28px; color:#c9a24e; direction:ltr; text-align:left; }
+
+  .bot { padding:0 80px 60px; text-align:center; direction:ltr; position:relative; z-index:1; }
+  .email { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:30px; color:#f4efe3; letter-spacing:0.04em; margin-bottom:10px; }
+  .brand { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:18px; letter-spacing:0.14em; color:#c9a24e; margin-bottom:6px; }
+  .site { font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.20em; color:#8e8680; text-transform:uppercase; }
+  .footer-rule { width:60px; height:1px; background:#c9a24e; margin:0 auto 18px; }
+</style></head>
+<body>
+<div class="top">
+  <div class="k">07 · Services  ·  what I actually do</div>
+</div>
+<div class="mid">
+  <div class="sell-hook">לא יועצים.<br><span class="gold">מודדים.</span></div>
+  <div class="vp">מדידה פומבית של מערכות ציבוריות — <strong>עם טריגר נפילה שכתוב מראש</strong>.</div>
+
+  <div class="skus">
+    <div class="sku">
+      <div class="k">A · Snap-report</div>
+      <div class="n">דו״ח בן־עמוד</div>
+      <div class="d">3 טריגרים מדידים<br>SLA 4 שעות</div>
+      <div class="p">₪1,500</div>
+    </div>
+    <div class="sku">
+      <div class="k">B · F-briefing</div>
+      <div class="n">בריפינג F · לקרנות</div>
+      <div class="d">30 דק׳ · גיליון סיכונים<br>עדכון בשבירה</div>
+      <div class="p">$2,500</div>
+    </div>
+  </div>
+</div>
+<div class="bot">
+  <div class="footer-rule"></div>
+  <div class="email">enh@hemligroups.com</div>
+  <div class="brand"><span style="color:#c9a24e;">@</span>hemligroups</div>
+  <div class="site">israel-fractal.hemligroups.com</div>
+</div>
+</body></html>

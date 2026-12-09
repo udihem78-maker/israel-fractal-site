@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; background:#141210; color:#f4efe3;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,162,78,0.08) 0%, transparent 60%); }
+  .top { padding:70px 80px 0; text-align:center; direction:ltr; position:relative; z-index:1; }
+  .top .k { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.38em; color:#c9a24e; text-transform:uppercase; }
+  .mid { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 80px; direction:rtl; position:relative; z-index:1; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:94px; color:#f4efe3; line-height:1.1; letter-spacing:-0.02em; direction:rtl; margin-bottom:38px; }
+  .hook .gold { color:#c9a24e; }
+  .sub { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:30px; color:#c9c2b8; line-height:1.35; direction:rtl; max-width:850px; }
+  .sub strong { color:#f4efe3; }
+  .bot { padding:0 80px 60px; text-align:center; direction:ltr; position:relative; z-index:1; }
+  .brand { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:22px; letter-spacing:0.14em; color:#f4efe3; margin-bottom:6px; }
+  .brand .at { color:#c9a24e; }
+  .site { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.20em; color:#8e8680; text-transform:uppercase; }
+  .footer-rule { width:60px; height:1px; background:#c9a24e; margin:0 auto 18px; }
+</style></head>
+<body>
+<div class="top">
+  <div class="k">01 · Intro</div>
+</div>
+<div class="mid">
+  <div class="hook">אני מודד<br>אם <span class="gold">מערכות עובדות</span>.</div>
+  <div class="sub">לא יועץ. לא כתב. <strong>מודד.</strong><br>פיזיקה של כוח, זמן, וחיכוך.</div>
+</div>
+<div class="bot">
+  <div class="footer-rule"></div>
+  <div class="brand"><span class="at">@</span>hemligroups</div>
+  <div class="site">israel-fractal.hemligroups.com</div>
+</div>
+</body></html>
