@@ -5,95 +5,123 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { width:1200px; height:1200px; background:#0a0908; color:#f4efe3; font-family:'Inter',sans-serif;
-         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
-  body::before { content:""; position:absolute; inset:0;
-    background: radial-gradient(ellipse at 50% 25%, rgba(154,24,24,0.20) 0%, transparent 55%); }
-  .top { padding:60px 70px 12px; text-align:center; direction:rtl; position:relative; z-index:1; }
-  .kicker { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.32em; color:#9a1818; text-transform:uppercase; margin-bottom:14px; direction:ltr; }
-  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:66px; color:#f4efe3; line-height:1.08; letter-spacing:-0.02em; direction:rtl; }
-  .hook .red { color:#d44a4a; }
-  .sub-hook { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:24px; color:#c9c2b8; line-height:1.35; margin-top:16px; direction:rtl; max-width:1020px; margin-left:auto; margin-right:auto; }
+  body { width:1200px; height:1200px; background:#141210; color:#f4efe3; font-family:'Inter',sans-serif;
+         display:flex; flex-direction:column; position:relative; overflow:hidden; }
 
-  .bands { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:0; position:relative; z-index:1; }
-  .band { padding:26px 40px 10px; direction:rtl; }
-  .band + .band { border-right:1px solid rgba(244,239,227,0.10); }
-  .band-title { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.3em; color:#8e8680; text-transform:uppercase; margin-bottom:12px; direction:ltr; text-align:center; }
-  .score { display:flex; justify-content:center; align-items:baseline; gap:10px; margin-bottom:6px; direction:ltr; }
-  .score .big { font-family:'Playfair Display',serif; font-weight:900; font-size:116px; line-height:0.92; letter-spacing:-0.03em; }
-  .score .slash { font-family:'Playfair Display',serif; font-weight:700; font-size:72px; color:#5a524b; }
-  .score .small { font-family:'Playfair Display',serif; font-weight:700; font-size:56px; color:#8e8680; }
-  .score-sub { text-align:center; font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:19px; color:#c9c2b8; direction:rtl; margin-bottom:14px; line-height:1.3; }
-  .score-sub strong { color:#f4efe3; }
+  /* ============ TOP · HOOK + ANALYSIS (56%) ============ */
+  .top-half { height:672px; padding:46px 70px 24px; direction:rtl; position:relative; }
 
-  .list { display:flex; flex-direction:column; gap:7px; }
-  .item { display:grid; grid-template-columns:38px 1fr; gap:10px; align-items:start; padding:7px 10px; border-top:1px solid rgba(244,239,227,0.08); }
-  .item .badge { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:11px; letter-spacing:0.08em; text-align:center; padding:4px 2px; border-radius:2px; direction:ltr; text-transform:uppercase; }
-  .badge.risk { background:rgba(154,24,24,0.20); color:#d44a4a; border:1px solid rgba(154,24,24,0.4); }
-  .badge.fail { background:rgba(154,24,24,0.20); color:#d44a4a; border:1px solid rgba(154,24,24,0.4); }
-  .badge.measure { background:rgba(63,96,19,0.14); color:#8aa655; border:1px solid rgba(63,96,19,0.4); }
-  .item .text { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:15.5px; color:#f4efe3; direction:rtl; text-align:right; line-height:1.3; }
-  .item .text .trig { color:#8e8680; font-weight:400; font-size:13.5px; display:block; margin-top:2px; }
+  .kicker { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.36em; color:#8e8680; text-transform:uppercase; margin-bottom:28px; direction:ltr; text-align:center; }
 
-  .pitch-strip { margin:0 70px 0; padding:14px 24px; background:rgba(154,24,24,0.08); border-top:1px solid rgba(154,24,24,0.35); border-bottom:1px solid rgba(154,24,24,0.35); text-align:center; direction:rtl; z-index:2; position:relative; }
-  .pitch-strip .l { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.28em; color:#d44a4a; text-transform:uppercase; margin-bottom:5px; direction:ltr; }
-  .pitch-strip .t { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:20px; color:#f4efe3; direction:rtl; line-height:1.3; }
-  .pitch-strip .t strong { color:#d44a4a; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:66px; color:#f4efe3; line-height:1.05; letter-spacing:-0.02em; text-align:center; direction:rtl; margin-bottom:12px; }
+  .hook .gold { color:#c9a24e; }
 
-  .act { background:#9a1818; padding:24px 40px 20px; text-align:center; direction:rtl; position:relative; z-index:2; }
-  .act .cta { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:34px; color:#ffffff; line-height:1.15; direction:rtl; }
-  .act .email { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.08em; color:rgba(255,255,255,0.95); margin-top:6px; direction:ltr; }
-  .meta { padding:14px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:20px; color:#8e8680; letter-spacing:0.18em; text-transform:uppercase; background:#15130f; direction:ltr; }
+  .proof-stamp { text-align:center; direction:ltr; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.28em; color:#8e8680; text-transform:uppercase; margin-bottom:34px; }
+  .proof-stamp .mark { color:#c9a24e; font-weight:500; }
+
+  .analysis { display:grid; grid-template-columns: 300px 1fr; gap:48px; align-items:start; direction:rtl; }
+
+  .score-col { text-align:center; direction:ltr; }
+  .score-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.3em; color:#8e8680; text-transform:uppercase; margin-bottom:12px; }
+  .score-big { font-family:'Playfair Display',serif; font-weight:900; font-size:136px; color:#c9a24e; line-height:0.9; letter-spacing:-0.03em; }
+  .score-slash { font-family:'Playfair Display',serif; font-weight:700; font-size:72px; color:#5a524b; margin:0 4px; }
+  .score-small { font-family:'Playfair Display',serif; font-weight:700; font-size:60px; color:#8e8680; }
+  .score-sub { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:18px; color:#c9c2b8; direction:rtl; margin-top:14px; line-height:1.35; }
+
+  .triggers { direction:rtl; }
+  .trig-label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.3em; color:#8e8680; text-transform:uppercase; margin-bottom:14px; direction:ltr; }
+  .trig { padding:12px 0; border-top:1px solid rgba(244,239,227,0.10); display:grid; grid-template-columns: 1fr; gap:3px; }
+  .trig:first-of-type { border-top:none; padding-top:0; }
+  .trig .t-head { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:19px; color:#f4efe3; direction:rtl; line-height:1.3; }
+  .trig .t-head .num { color:#c9a24e; margin-left:6px; }
+  .trig .t-sub { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:15px; color:#8e8680; direction:rtl; line-height:1.35; }
+
+  /* ============ DIVIDER ============ */
+  .rule { height:1px; background:linear-gradient(to left, transparent, rgba(244,239,227,0.20), transparent); margin:0 70px; }
+
+  /* ============ BOTTOM · SALES (44%) ============ */
+  .bottom-half { flex:1; padding:40px 70px 28px; direction:rtl; display:flex; flex-direction:column; }
+
+  .sell-label { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.36em; color:#c9a24e; text-transform:uppercase; margin-bottom:10px; direction:ltr; text-align:center; }
+  .sell-hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:78px; color:#f4efe3; text-align:center; direction:rtl; letter-spacing:-0.02em; line-height:1.0; margin-bottom:14px; }
+  .sell-hook .arrow { color:#c9a24e; }
+  .sell-vp { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:23px; color:#c9c2b8; text-align:center; direction:rtl; line-height:1.35; margin-bottom:26px; max-width:1020px; margin-left:auto; margin-right:auto; }
+  .sell-vp strong { color:#f4efe3; }
+
+  .skus { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:24px; direction:rtl; }
+  .sku { border:1px solid rgba(201,162,78,0.35); background:rgba(201,162,78,0.04); padding:16px 22px; }
+  .sku .k { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.28em; color:#c9a24e; text-transform:uppercase; margin-bottom:6px; direction:ltr; text-align:right; }
+  .sku .n { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:22px; color:#f4efe3; direction:rtl; line-height:1.25; margin-bottom:4px; }
+  .sku .d { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:15px; color:#8e8680; direction:rtl; line-height:1.3; margin-bottom:6px; }
+  .sku .p { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:22px; color:#c9a24e; direction:ltr; text-align:left; }
+
+  .contact { text-align:center; direction:ltr; margin-top:auto; padding-top:8px; }
+  .contact .email { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:34px; color:#f4efe3; letter-spacing:0.04em; }
+  .contact .site { font-family:'IBM Plex Mono',monospace; font-size:16px; color:#8e8680; letter-spacing:0.14em; text-transform:uppercase; margin-top:6px; }
+
+  .footer { padding:12px 70px; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#5a524b; letter-spacing:0.28em; text-transform:uppercase; background:#0e0c0a; border-top:1px solid rgba(244,239,227,0.06); direction:ltr; }
 </style></head>
 <body>
-<div class="top">
+
+<!-- TOP · HOOK + ANALYSIS -->
+<div class="top-half">
   <div class="kicker">Dec 10 · Gov 38 · swearing-in</div>
-  <div class="hook">ממשלה <span class="red">47 ח״כ</span> נשבעת מחר.<br>הבסיס ההיסטורי נותן לה <span class="red">פחות משנה</span>.</div>
-  <div class="sub-hook">זו לא תחזית פוליטית. זו מדידה. שתיים, בעצם: יציבות הממשלה · ומוחשיות ביקורת האופוזיציה.</div>
-</div>
+  <div class="hook">47 ח״כ. 12 חודשים.<br>אתה <span class="gold">מתמחר</span>, או מקווה?</div>
+  <div class="proof-stamp">6 / 6 Predictions  ·  42 days  ·  <span class="mark">track record</span></div>
 
-<div class="bands">
-  <div class="band">
-    <div class="band-title">A · Government 38 · Stability floor</div>
-    <div class="score">
-      <span class="big" style="color:#d44a4a;">47</span>
-      <span class="slash">/</span>
-      <span class="small">61</span>
+  <div class="analysis">
+    <div class="score-col">
+      <div class="score-label">A · Stability floor</div>
+      <div><span class="score-big">47</span><span class="score-slash">/</span><span class="score-small">61</span></div>
+      <div class="score-sub">ליבה קואליציונית<br>14 ח״כ מתחת לרוב</div>
     </div>
-    <div class="score-sub">ליבה קואליציונית · <strong>14 ח״כ מתחת לרוב</strong><br>Ra'am+רשימה משותפת (19) · תמיכה חיצונית בלבד</div>
-    <div class="list">
-      <div class="item"><span class="badge risk">#1</span><div class="text">אי־אמון ראשון · <61 — כישלון מידי<span class="trig">בנט־לפיד נפלה מ־61 ליבה ב־12 חודשים.</span></div></div>
-      <div class="item"><span class="badge risk">#2</span><div class="text">הצבעת יו״ש · ≥2 מורדים — פיצוץ<span class="trig">בנט־לפיד התפוצצה בדיוק על חוק יו״ש.</span></div></div>
-      <div class="item"><span class="badge risk">#3</span><div class="text">תקציב 2027 · עד 10.5.27 — פיזור בחוק<span class="trig">מיעוט שלא עובר תקציב במועד — מתפזר אוטומטית.</span></div></div>
-    </div>
-  </div>
-
-  <div class="band">
-    <div class="band-title">B · Opposition claims · Measurable?</div>
-    <div class="score">
-      <span class="big" style="color:#8aa655;">2</span>
-      <span class="slash">·</span>
-      <span class="big" style="color:#d44a4a;">3</span>
-    </div>
-    <div class="score-sub"><strong>2/5 נפלו</strong> ב־2 שבועות · <strong>3/5 במעקב מדיד</strong><br>כל טענה נבחנת לפי טריגר — לא לפי הרגשה</div>
-    <div class="list">
-      <div class="item"><span class="badge fail">נפל</span><div class="text">"לא יצליח להרכיב 61" — נפל 7.11 (67 המלצות)<span class="trig">Netanyahu · Likud · pre-mandate line.</span></div></div>
-      <div class="item"><span class="badge fail">נפל</span><div class="text">"אייזנקוט מעולם לא רצה אחדות" — נפל (הצעת רוטציה בלי נתניהו)<span class="trig">ציטוטים ציבוריים ספט׳–אוק׳.</span></div></div>
-      <div class="item"><span class="badge measure">במדידה</span><div class="text">"טיבי שולט" — יבחן ב־6 חודשים<span class="trig">טריגר: אפס מהדרישות שלו עוברות → רטוריקה.</span></div></div>
-      <div class="item"><span class="badge measure">במדידה</span><div class="text">"יבטלו רפורמה משפטית" — יבחן ב־12 חודשים<span class="trig">טריגר: ביטול פקודת שופטים / חוק יסוד.</span></div></div>
-      <div class="item"><span class="badge measure">במדידה</span><div class="text">"יחלישו את צה״ל" — יבחן ב־12 חודשים<span class="trig">טריגר: תקציב ביטחון + חוק גיוס.</span></div></div>
+    <div class="triggers">
+      <div class="trig-label">3 fall triggers · known in advance</div>
+      <div class="trig">
+        <div class="t-head"><span class="num">#1</span>אי־אמון ראשון מתחת ל־61</div>
+        <div class="t-sub">בנט־לפיד החזיקה 12 חודשים עם 61 ליבה. ממשלה 38 יוצאת עם 47.</div>
+      </div>
+      <div class="trig">
+        <div class="t-head"><span class="num">#2</span>הצבעת יו״ש · ≥2 מורדים</div>
+        <div class="t-sub">בנט־לפיד התפוצצה בדיוק על חוק יו״ש.</div>
+      </div>
+      <div class="trig">
+        <div class="t-head"><span class="num">#3</span>תקציב 2027 לא עובר עד 10.5.27</div>
+        <div class="t-sub">מיעוט שלא עובר תקציב במועד — מתפזר בחוק.</div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="pitch-strip">
-  <div class="l">What I actually do</div>
-  <div class="t">אני מודד <strong>אם מערכות עובדות</strong>. על ממשלה 38 — הטריגרים ידועים מראש.<br>בכל שבירה, המדידה תעודכן בפומבי.</div>
+<div class="rule"></div>
+
+<!-- BOTTOM · SALES -->
+<div class="bottom-half">
+  <div class="sell-label">מה אני עושה</div>
+  <div class="sell-hook"><span class="arrow">←</span> לא יועצים. מודדים.</div>
+  <div class="sell-vp">מדידה פומבית של מערכות ציבוריות — <strong>עם טריגר נפילה שכתוב מראש</strong>.<br>ממשלה 38 היא מקרה מבחן חי. הטריגרים למעלה — פומביים. בשבירה, זה מתעדכן.</div>
+
+  <div class="skus">
+    <div class="sku">
+      <div class="k">A · Snap-report</div>
+      <div class="n">דו״ח בן־עמוד · זווית מספרית לעיתונאים</div>
+      <div class="d">3 טריגרים מדידים · בסיס השוואה · SLA 4 שעות</div>
+      <div class="p">₪1,500</div>
+    </div>
+    <div class="sku">
+      <div class="k">B · F-briefing</div>
+      <div class="n">בריפינג 30 דק׳ · גיליון סיכונים לקרנות</div>
+      <div class="d">תאריכי טריגר · סיכויי כשל · שיחה אישית</div>
+      <div class="p">$2,500</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="email">enh@hemligroups.com</div>
+    <div class="site"><span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+  </div>
 </div>
 
-<div class="act">
-  <div class="cta">צריך מדידה בלתי־תלויה לפני החלטה?</div>
-  <div class="email">enh@hemligroups.com</div>
-</div>
-<div class="meta">E.N.H.  ·  Hemli Groups  ·  <span style="white-space:nowrap">israel-fractal.hemligroups.com</span></div>
+<div class="footer">E.N.H.  ·  Hemli Groups  ·  F = D · U / R</div>
+
 </body></html>
