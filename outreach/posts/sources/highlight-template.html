@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; background:#0a0908; color:#f8f4ea; font-family:'Inter',sans-serif;
+         display:flex; justify-content:center; align-items:center; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 50%, rgba(63,96,19,0.22) 0%, transparent 42%); }
+  /* The visible circle for IG Highlight covers is ~608px diameter centered. */
+  .safe { width:608px; height:608px; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; z-index:1; }
+  .word { font-family:'Frank Ruhl Libre',serif; font-weight:900; color:#3f6013; line-height:1; letter-spacing:-0.02em; direction:rtl; text-align:center; text-shadow: 0 2px 40px rgba(63,96,19,0.4); }
+  .label { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.32em; color:#a89e94; text-transform:uppercase; margin-top:28px; direction:ltr; text-align:center; }
+  /* Variant sizes so each word fits the circle properly */
+  .word.short { font-size:280px; }
+  .word.medium { font-size:200px; }
+  .word.narrow { font-size:160px; }
+</style></head>
+<body>
+<div class="safe">
+  <div class="word {{SIZE}}">{{WORD}}</div>
+  <div class="label">{{LABEL}}</div>
+</div>
+</body></html>
