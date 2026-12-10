@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; background:#141210; color:#f4efe3;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 46%, rgba(201,162,78,0.14) 0%, transparent 62%); }
+  .top { padding:68px 80px 0; display:flex; justify-content:space-between; align-items:center; direction:ltr; position:relative; z-index:1; }
+  .top .k { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.36em; color:#c9a24e; text-transform:uppercase; }
+  .top .idx { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.22em; color:#8e8680; }
+  .mid { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 70px; direction:rtl; position:relative; z-index:1; }
+  .hook { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:102px; color:#f4efe3; line-height:1.0; letter-spacing:-0.025em; direction:rtl; margin-bottom:38px; }
+  .hook .gold { color:#c9a24e; }
+  .sub { font-family:'Frank Ruhl Libre',serif; font-weight:700; font-size:34px; color:#c9c2b8; line-height:1.3; direction:rtl; max-width:880px; margin-bottom:60px; }
+  .cta { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:24px; letter-spacing:0.38em; color:#c9a24e; text-transform:uppercase; direction:ltr; display:flex; align-items:center; gap:14px; }
+  .cta .arrow { font-family:'Playfair Display',serif; font-weight:700; font-size:40px; line-height:1; }
+  .bot { padding:0 80px 60px; display:flex; justify-content:space-between; align-items:flex-end; direction:ltr; position:relative; z-index:1; }
+  .brand { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:20px; letter-spacing:0.14em; color:#f4efe3; }
+  .brand .at { color:#c9a24e; }
+  .site { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.18em; color:#8e8680; text-transform:uppercase; text-align:right; }
+</style></head>
+<body>
+<div class="top">
+  <div class="k">The method · teach</div>
+  <div class="idx">1 / 5</div>
+</div>
+<div class="mid">
+  <div class="hook">איך מודדים<br>אם <span class="gold">מדינה עובדת</span>?</div>
+  <div class="sub">שלושה משתנים. משוואה אחת.<br>הנה — החלק/י.</div>
+  <div class="cta"><span class="arrow">←</span> Swipe</div>
+</div>
+<div class="bot">
+  <div class="brand"><span class="at">@</span>hemligroups</div>
+  <div class="site">israel-fractal<br>.hemligroups.com</div>
+</div>
+</body></html>

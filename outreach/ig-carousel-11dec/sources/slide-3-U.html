@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; background:#141210; color:#f4efe3;
+         display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  body::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(201,162,78,0.10) 0%, transparent 60%); }
+  .top { padding:68px 80px 0; display:flex; justify-content:space-between; align-items:center; direction:ltr; position:relative; z-index:1; }
+  .top .k { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.36em; color:#c9a24e; text-transform:uppercase; }
+  .top .idx { font-family:'IBM Plex Mono',monospace; font-size:16px; letter-spacing:0.22em; color:#8e8680; }
+  .mid { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 80px; direction:rtl; position:relative; z-index:1; }
+  .glyph { font-family:'Playfair Display',serif; font-weight:900; font-size:460px; color:#c9a24e; line-height:0.9; letter-spacing:-0.04em; direction:ltr; margin-bottom:16px; }
+  .glyph-label { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:22px; letter-spacing:0.32em; color:#8e8680; text-transform:uppercase; direction:ltr; margin-bottom:38px; }
+  .headline { font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:62px; color:#f4efe3; line-height:1.1; direction:rtl; margin-bottom:22px; }
+  .headline .gold { color:#c9a24e; }
+  .def { font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:26px; color:#c9c2b8; line-height:1.4; direction:rtl; max-width:820px; }
+  .def strong { color:#f4efe3; }
+  .bot { padding:0 80px 60px; display:flex; justify-content:space-between; align-items:flex-end; direction:ltr; position:relative; z-index:1; }
+  .brand { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:20px; letter-spacing:0.14em; color:#f4efe3; }
+  .brand .at { color:#c9a24e; }
+  .swipe { font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.28em; color:#c9a24e; text-transform:uppercase; direction:ltr; }
+</style></head>
+<body>
+<div class="top">
+  <div class="k">U · Unity</div>
+  <div class="idx">3 / 5</div>
+</div>
+<div class="mid">
+  <div class="glyph">U</div>
+  <div class="glyph-label">Unity · Coherence</div>
+  <div class="headline">אחידות <span class="gold">הכוח</span>.</div>
+  <div class="def">האם ליבת הכוח מסוגלת להצביע כגוש.<br><strong>ממשלה 38: 47 ליבה · 61 נדרש · U נמוך.</strong></div>
+</div>
+<div class="bot">
+  <div class="brand"><span class="at">@</span>hemligroups</div>
+  <div class="swipe">← swipe</div>
+</div>
+</body></html>
