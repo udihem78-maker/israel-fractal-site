@@ -102,6 +102,12 @@ Recommended: `israel-fractal.com`
 
 ---
 
+## 🎬 Videos
+
+Public monitor videos (drafts, review required): [outreach/video/public-monitor-videos](outreach/video/public-monitor-videos/README.md)
+
+---
+
 ## 🔗 Related
 
 - **Research source** (markdown, 32 docs): https://github.com/udihem78-maker/animated-eureka

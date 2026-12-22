@@ -1,0 +1,70 @@
+{
+  "series": "ישראל פרקטלית — חמישה סרטוני פרסום משלימים",
+  "aspectRatio": "9:16",
+  "resolution": "1080x1920",
+  "frameRate": 24,
+  "defaultPreview": "original-promo",
+  "clips": [
+    {
+      "id": "search",
+      "title": "חיפוש וסינון",
+      "durationSeconds": 26.9,
+      "preview": "/?film=search",
+      "video": "israel-fractal-search-9x16-1080x1920.mp4",
+      "cover": "cover-search.png",
+      "coverSource": "cover-search.svg",
+      "captions": "search.srt",
+      "audio": "mix-search.m4a",
+      "voiceover": "ElevenLabs textToSpeech, voice jwgqnt8kF85C7W3hEsVe, model eleven_v3, sentence clips in vo-src/; mixed with existing instrumental bed at low level"
+    },
+    {
+      "id": "sources",
+      "title": "בדיקת מקורות",
+      "durationSeconds": 28,
+      "preview": "/?film=sources",
+      "video": "israel-fractal-sources-9x16-1080x1920.mp4",
+      "cover": "cover-sources.png",
+      "coverSource": "cover-sources.svg",
+      "captions": "sources.srt",
+      "audio": "mix-sources.m4a",
+      "voiceover": "ElevenLabs textToSpeech, voice jwgqnt8kF85C7W3hEsVe, model eleven_v3, sentence clips in vo-src/; mixed with existing instrumental bed at low level"
+    },
+    {
+      "id": "tenure",
+      "title": "תפקידים, כהונות ותאריכים",
+      "durationSeconds": 26.8,
+      "preview": "/?film=tenure",
+      "video": "israel-fractal-tenure-9x16-1080x1920.mp4",
+      "cover": "cover-tenure.png",
+      "coverSource": "cover-tenure.svg",
+      "captions": "tenure.srt",
+      "audio": "mix-tenure.m4a",
+      "voiceover": "ElevenLabs textToSpeech, voice jwgqnt8kF85C7W3hEsVe, model eleven_v3, sentence clips in vo-src/; mixed with existing instrumental bed at low level"
+    },
+    {
+      "id": "history",
+      "title": "תיעוד היסטורי ומידע חסר",
+      "durationSeconds": 28.6,
+      "preview": "/?film=history",
+      "video": "israel-fractal-history-9x16-1080x1920.mp4",
+      "cover": "cover-history.png",
+      "coverSource": "cover-history.svg",
+      "captions": "history.srt",
+      "audio": "mix-history.m4a",
+      "voiceover": "ElevenLabs textToSpeech, voice jwgqnt8kF85C7W3hEsVe, model eleven_v3, sentence clips in vo-src/; mixed with existing instrumental bed at low level"
+    },
+    {
+      "id": "scope",
+      "title": "מה האתר עדיין לא מודד",
+      "durationSeconds": 26.8,
+      "preview": "/?film=scope",
+      "video": "israel-fractal-scope-9x16-1080x1920.mp4",
+      "cover": "cover-scope.png",
+      "coverSource": "cover-scope.svg",
+      "captions": "scope.srt",
+      "audio": "mix-scope.m4a",
+      "voiceover": "ElevenLabs textToSpeech, voice jwgqnt8kF85C7W3hEsVe, model eleven_v3, sentence clips in vo-src/; mixed with existing instrumental bed at low level"
+    }
+  ],
+  "editableSource": "israel-fractal-series-editable-source.zip"
+}
