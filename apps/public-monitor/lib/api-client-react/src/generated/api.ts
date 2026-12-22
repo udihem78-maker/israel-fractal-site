@@ -21,6 +21,7 @@ import type {
 import type {
   BodyDirectory,
   GovernmentDomains,
+  GovernmentHistory,
   HealthStatus,
   MonitorSyncStatus,
   PublicSnapshot,
@@ -199,6 +200,161 @@ export function useGetGovernmentDomains<
   queryKey: DataTag<QueryKey, TData, TError>;
 } {
   const queryOptions = getGetGovernmentDomainsQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getGetGovernmentHistoryUrl = () => {
+  return `/api/public-monitor/governments`;
+};
+
+/**
+ * @summary Read all governments, ministries and the comparison index; never collects upstream
+ */
+export const getGovernmentHistory = async (
+  options?: Parameters<typeof customFetch>[1],
+): Promise<GovernmentHistory> => {
+  return customFetch<GovernmentHistory>(getGetGovernmentHistoryUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetGovernmentHistoryQueryKey = () => {
+  return [`/api/public-monitor/governments`] as const;
+};
+
+export const getGetGovernmentHistoryQueryOptions = <
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof getGovernmentHistory>>,
+      TError,
+      TData
+    >
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetGovernmentHistoryQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getGovernmentHistory>>
+  > = ({ signal }) => getGovernmentHistory({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getGovernmentHistory>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetGovernmentHistoryQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getGovernmentHistory>>
+>;
+export type GetGovernmentHistoryQueryError = ErrorType<void>;
+
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentHistory>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentHistory>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary Read all governments, ministries and the comparison index; never collects upstream
+ */
+
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetGovernmentHistoryQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,

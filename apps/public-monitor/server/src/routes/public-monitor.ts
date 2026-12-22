@@ -2,8 +2,19 @@ import { Router, type IRouter } from "express";
 import { loadPublicSnapshot, getSyncStatus } from "../lib/monitor-sync";
 import { bodySync } from "../lib/body-sync";
 import { governmentSync } from "../lib/government-sync";
+import { loadGovernmentHistory } from "../lib/government-history";
 
 const router: IRouter = Router();
+
+router.get("/public-monitor/governments", async (req, res): Promise<void> => {
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    res.json(await loadGovernmentHistory());
+  } catch (err) {
+    req.log.error({ err }, "Government history unavailable");
+    res.status(503).json({ error: "נתוני הממשלות אינם זמינים או לא עברו אימות. לא מוצגים נתונים חלופיים." });
+  }
+});
 
 router.get("/public-monitor/domains", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "no-store");

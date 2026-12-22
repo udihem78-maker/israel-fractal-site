@@ -32,6 +32,7 @@ export function IsraelFlag({ className = "" }: { className?: string }) {
 
 const NAV = [
   { href: "/", label: "סקירה" },
+  { href: "/governments", label: "השוואת ממשלות" },
   { href: "/directory", label: "מדריך אנשים ומשרדים" },
   { href: "/bodies", label: "מדריך גופים" },
   { href: "/domains", label: "תחומי ממשלה" },
@@ -121,7 +122,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       }`}
                     >
                       {n.label}
-                      {active && <span className="absolute inset-x-3 -bottom-[13px] hidden h-[3px] rounded-full bg-primary md:block" />}
+                      {active && <span className="absolute inset-x-3 bottom-0 hidden h-[3px] rounded-full bg-primary md:block" />}
                     </Link>
                   </li>
                 );
@@ -141,7 +142,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 text-sm text-muted-foreground md:grid-cols-[1fr_auto]">
           <div className="space-y-1">
             <p>
-              ישראל פרקטלית היא כלי עיון בלתי מפלגתי. אין כאן דירוגים, המלצות או טענות בזמן אמת — רק מה שהמקור המתועד מראה, עם גבולותיו.
+              ישראל פרקטלית היא כלי עיון בלתי מפלגתי. אין כאן המלצות או ציונים לאנשים ולסיעות. מדד השוואת הממשלות מתאר יציבות ורציפות בלבד, לפי שיטה גלויה, ולא את איכות המדיניות.
             </p>
             <p>{authEnabled
               ? "התחברות היא לבחירתכם — הנתונים פתוחים לכולם. אין אנליטיקה; ההתחברות משתמשת בעוגיות חיוניות."

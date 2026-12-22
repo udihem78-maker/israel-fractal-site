@@ -13,6 +13,7 @@ import Analysis from '@/pages/analysis';
 import Sources from '@/pages/sources';
 import BodiesPage from '@/pages/bodies';
 import DomainsPage from '@/pages/domains';
+import GovernmentsPage from '@/pages/governments';
 import { Shell } from '@/components/shell';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
@@ -33,6 +34,7 @@ function Router() {
           <Route path="/sources" component={Sources} />
           <Route path="/bodies" component={BodiesPage} />
           <Route path="/domains" component={DomainsPage} />
+          <Route path="/governments" component={GovernmentsPage} />
           <Route component={NotFound} />
         </Switch>
       </RoutedErrorBoundary>

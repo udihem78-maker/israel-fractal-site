@@ -4,8 +4,9 @@ The Hebrew RTL prototype now lives in this product repository, isolated from the
 existing static research site. Overview, people/ministry directory, detail dialogs,
 coverage analysis and source methodology use React/Vite, Express and PostgreSQL.
 A body directory (`/bodies`) and government domains (`/domains`) have their own
-sources and collectors. There are no analytics, public write endpoints or
-performance ratings. Accounts are off by default; see "Optional sign-in".
+sources and collectors. `/governments` compares every government and ministry since
+1948; its data, index method and daily monitor are in [`governments/`](governments/README.md).
+There are no analytics, public write endpoints or ratings of people and factions. Accounts are off by default; see "Optional sign-in".
 
 ## Local development
 
@@ -56,9 +57,9 @@ checks its three tables before accepting traffic; it does not mutate schemas on 
 Back up the database before production migrations. There is no destructive
 automatic rollback; rolling back application code should keep stored snapshots.
 
-`/api/healthz` is liveness; `/api/readyz` checks database/table access. The four
+`/api/healthz` is liveness; `/api/readyz` checks database/table access. The five
 public read endpoints under `/api/public-monitor/` are `snapshot`, `sync-status`,
-`bodies` and `domains`. Production Express serves only the known client routes and the compiled `web/dist` assets, not repository files.
+`bodies`, `domains` and `governments`. Production Express serves only the known client routes and the compiled `web/dist` assets, not repository files.
 The same-origin design does not enable broad CORS access.
 
 ## One authoritative collector

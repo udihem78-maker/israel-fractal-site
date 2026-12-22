@@ -109,6 +109,9 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
     assert.equal(domains.scheduler_enabled, false);
     assert.equal(domains.observations.length, 0);
     assert.ok(domains.ministries.length > 0);
+    const history = await fetch(`${url}/public-monitor/governments`);
+    assert.equal(history.status, 200);
+    assert.ok((await history.json()).governments.length >= 39);
   });
 
   await t.test("due time and a competing PostgreSQL lock prevent duplicate collection", async (ctx) => {

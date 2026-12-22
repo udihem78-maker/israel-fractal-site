@@ -101,6 +101,165 @@ export const GetGovernmentDomainsResponse = zod.object({
 });
 
 /**
+ * @summary Read all governments, ministries and the comparison index; never collects upstream
+ */
+export const GetGovernmentHistoryResponse = zod.object({
+  schema_version: zod.literal(1),
+  method: zod.object({
+    version: zod.int(),
+    full_term_days: zod.int(),
+    min_active_days: zod.int(),
+    answer_window_days: zod.int(),
+  }),
+  country: zod.string(),
+  country_name: zod.string(),
+  currency: zod.string(),
+  sources: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      url: zod.string(),
+      official: zod.boolean(),
+      covers: zod.string(),
+    }),
+  ),
+  as_of: zod.string(),
+  collected_at: zod.string(),
+  source_digest: zod.string(),
+  source_changed_on: zod.string(),
+  governments: zod.array(
+    zod.object({
+      number: zod.int(),
+      start: zod.string(),
+      end: zod.string().nullable(),
+      active: zod.boolean(),
+      provisional: zod.boolean(),
+      days: zod.int(),
+      leaders: zod.array(
+        zod.object({
+          person_id: zod.int(),
+          name: zod.string(),
+          start: zod.string(),
+          end: zod.string().nullable(),
+        }),
+      ),
+      index: zod.object({
+        score: zod.number().nullable(),
+        withheld: zod
+          .union([
+            zod.literal("provisional"),
+            zod.literal("too_early"),
+            zod.literal("missing_data"),
+            zod.literal(null),
+          ])
+          .nullable(),
+        components: zod.object({
+          tenure: zod.number(),
+          continuity: zod.number().nullable(),
+          budget: zod.number().nullable(),
+        }),
+      }),
+      indicators: zod.object({
+        ministers: zod.int(),
+        women_ministers: zod.int(),
+        deputy_ministers: zod.int(),
+        ministries: zod.int(),
+        handovers: zod.int(),
+        handovers_per_ministry_year: zod.number().nullable(),
+        budget_covered_days: zod.int(),
+        budget_known_days: zod.int(),
+        budget_execution_pct: zod.number().nullable(),
+        budget_execution_years: zod.array(zod.int()),
+        questions: zod.object({
+          questions: zod.int(),
+          answered: zod.int(),
+          answered_in_window_pct: zod.number().nullable(),
+          median_days: zod.number().nullable(),
+        }),
+        government_laws: zod.int(),
+      }),
+      ministries: zod.array(
+        zod.object({
+          id: zod.int(),
+          category_id: zod.int(),
+          name: zod.string(),
+          heads: zod.array(
+            zod.object({
+              person_id: zod.int(),
+              name: zod.string(),
+              title: zod.string(),
+              start: zod.string(),
+              end: zod.string().nullable(),
+            }),
+          ),
+          handovers: zod.int(),
+          questions: zod.object({
+            questions: zod.int(),
+            answered: zod.int(),
+            answered_in_window_pct: zod.number().nullable(),
+            median_days: zod.number().nullable(),
+          }),
+          execution_pct: zod.number().nullable(),
+        }),
+      ),
+    }),
+  ),
+  ministries: zod.array(
+    zod.object({
+      category_id: zod.int(),
+      name: zod.string(),
+      first: zod.string(),
+      active: zod.boolean(),
+      governments: zod.array(zod.int()),
+      years: zod.number(),
+      heads: zod.int(),
+      handovers: zod.int(),
+      continuity: zod.number().nullable(),
+      median_head_days: zod.number().nullable(),
+      questions: zod.object({
+        questions: zod.int(),
+        answered: zod.int(),
+        answered_in_window_pct: zod.number().nullable(),
+        median_days: zod.number().nullable(),
+      }),
+      budget: zod.array(
+        zod.object({
+          year: zod.int(),
+          code: zod.string(),
+          title: zod.string(),
+          allocated: zod.number().nullable(),
+          revised: zod.number().nullable(),
+          executed: zod.number().nullable(),
+          share_of_state_pct: zod.number().nullable(),
+        }),
+      ),
+    }),
+  ),
+  budget_laws: zod.array(
+    zod.object({
+      fiscal_start: zod.string(),
+      fiscal_end: zod.string(),
+      published: zod.string().nullable(),
+      source: zod.string().nullable(),
+      status: zod.enum(["published", "never_passed", "unknown"]),
+    }),
+  ),
+  data_notes: zod.array(zod.string()),
+  changes: zod.array(
+    zod.object({
+      detected_on: zod.string(),
+      type: zod.string(),
+      government: zod.int().optional(),
+      ministry: zod.string().optional(),
+      person: zod.string().optional(),
+      fiscal_start: zod.string().optional(),
+      before: zod.string().nullish(),
+      date: zod.string().nullish(),
+    }),
+  ),
+});
+
+/**
  * @summary Read validated public bodies and per-source collection status
  */
 export const GetPublicBodiesResponse = zod.object({
