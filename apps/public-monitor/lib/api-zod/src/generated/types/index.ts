@@ -6,10 +6,21 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./bodyDirectory";
+export * from "./bodySource";
+export * from "./catalogMinistry";
+export * from "./catalogMinistryKind";
 export * from "./collection";
 export * from "./contentFreshness";
 export * from "./freshnessSignal";
 export * from "./freshnessSignalStatus";
+export * from "./governmentActivitySource";
+export * from "./governmentActivitySourceCompleteness";
+export * from "./governmentActivitySourceCoverage";
+export * from "./governmentDomain";
+export * from "./governmentDomainCoverage";
+export * from "./governmentDomains";
+export * from "./governmentObservation";
 export * from "./healthStatus";
 export * from "./ministry";
 export * from "./ministryMetrics";
@@ -17,6 +28,8 @@ export * from "./monitorSyncStatus";
 export * from "./observation";
 export * from "./person";
 export * from "./personMetrics";
+export * from "./publicBody";
+export * from "./publicBodyKind";
 export * from "./publicSnapshot";
 export * from "./publicSnapshotActivity";
 export * from "./publicSnapshotCoverage";
@@ -25,3 +38,6 @@ export * from "./publicSnapshotSources";
 export * from "./role";
 export * from "./source";
 export * from "./sourceFreshness";
+export * from "./voteRecord";
+export * from "./votingCoverage";
+export * from "./votingCoverageStatus";

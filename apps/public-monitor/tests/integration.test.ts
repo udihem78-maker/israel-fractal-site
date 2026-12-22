@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { spawnSync } from "node:child_process";
 import app from "../server/src/app";
 import { pool } from "../lib/db/src/index";
-import { loadPinnedSnapshot } from "../server/src/lib/public-snapshot";
+import { loadPinnedSnapshot, sealSnapshot } from "../server/src/lib/public-snapshot";
 import { runCollectionIfDue, startMonitorSync, stopMonitorSync } from "../server/src/lib/monitor-sync";
 
 test("PostgreSQL persistence, read-only API, collection locking and failure recovery", async (t) => {
@@ -19,6 +19,18 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
   assert.ok(address && typeof address !== "string");
   const url = `http://127.0.0.1:${address.port}/api`;
   const pinned = await loadPinnedSnapshot();
+  // A snapshot from the current collector carries voting coverage; one without it
+  // is deliberately recollected before its due time.
+  const collected = sealSnapshot({
+    ...pinned,
+    voting: {
+      status: "historical_partial", collected_at: pinned.fetched_at,
+      start: "2003-10-20", end: "2021-07-13", header_rows: 1, detail_rows: 1,
+      omitted_rows: 0, per_person_limit: 50, primary_status: "Test fixture",
+      primary_url: "https://knesset.gov.il/Odata/ParliamentInfo.svc/$metadata",
+      secondary_url: "https://production.oknesset.org/pipelines/data/votes/",
+    },
+  });
   t.after(async () => {
     stopMonitorSync();
     server.close();
@@ -31,11 +43,11 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
       assert.equal(result.status, 0, "migration should succeed on an already migrated database");
     }
     const { rows } = await pool.query("SELECT name FROM monitor_migrations");
-    assert.equal(rows.length, 1);
+    assert.equal(rows.length, 2);
   });
 
   await t.test("migration CLI fails with the original checksum diagnostic and rolls back", async () => {
-    const { rows: [migration] } = await pool.query("SELECT name, sha256 FROM monitor_migrations LIMIT 1");
+    const { rows: [migration] } = await pool.query("SELECT name, sha256 FROM monitor_migrations ORDER BY name LIMIT 1");
     try {
       await pool.query("UPDATE monitor_migrations SET sha256=$1 WHERE name=$2", ["0".repeat(64), migration.name]);
       const result = spawnSync("pnpm", ["db:migrate"], { env: process.env, encoding: "utf8" });
@@ -43,7 +55,7 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
       assert.match(result.stderr, /Database migration failed/);
       assert.match(result.stderr, /Applied migration was changed/);
       const { rows } = await pool.query("SELECT name FROM monitor_migrations");
-      assert.equal(rows.length, 1);
+      assert.equal(rows.length, 2);
     } finally {
       await pool.query("UPDATE monitor_migrations SET sha256=$1 WHERE name=$2", [migration.sha256, migration.name]);
     }
@@ -72,7 +84,7 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
   });
 
   await t.test("stored data survives a new reader; reloads never trigger collection", async () => {
-    await pool.query("UPDATE monitor_sync SET snapshot=$1::jsonb, last_success=now(), next_attempt=now()+interval '1 day' WHERE id=1", [JSON.stringify(pinned)]);
+    await pool.query("UPDATE monitor_sync SET snapshot=$1::jsonb, last_success=now(), next_attempt=now()+interval '1 day' WHERE id=1", [JSON.stringify(collected)]);
     for (let i = 0; i < 2; i++) {
       const response = await fetch(`${url}/public-monitor/snapshot`);
       assert.equal(response.status, 200);
@@ -84,6 +96,19 @@ test("PostgreSQL persistence, read-only API, collection locking and failure reco
     assert.equal((await fetch(`${url}/readyz`)).status, 200);
     assert.equal((await fetch(`${url}/public-monitor/snapshot`, { method: "POST" })).status, 404);
     assert.equal((await fetch(`${url}/not-a-route`)).status, 404);
+  });
+
+  await t.test("body and government catalogs answer from storage before any collection", async () => {
+    const { rows } = await pool.query("SELECT key FROM body_sources UNION ALL SELECT key FROM government_sources");
+    assert.equal(rows.length, 0);
+    const bodies = await (await fetch(`${url}/public-monitor/bodies`)).json();
+    assert.equal(bodies.scheduler_enabled, false);
+    // Only ministries, which come from the main snapshot, are known at this point.
+    assert.equal(bodies.bodies.length, pinned.ministries.length);
+    const domains = await (await fetch(`${url}/public-monitor/domains`)).json();
+    assert.equal(domains.scheduler_enabled, false);
+    assert.equal(domains.observations.length, 0);
+    assert.ok(domains.ministries.length > 0);
   });
 
   await t.test("due time and a competing PostgreSQL lock prevent duplicate collection", async (ctx) => {

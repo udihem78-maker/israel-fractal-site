@@ -8,13 +8,149 @@
 import * as zod from "zod";
 
 /**
+ * @summary Read government domain coverage and dated activity; never collects upstream
+ */
+export const GetGovernmentDomainsResponse = zod.object({
+  catalog_url: zod.string(),
+  catalog_observed_on: zod.string(),
+  catalog_note: zod.string(),
+  domains: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      ministry_ids: zod.array(zod.string()),
+      source_keys: zod.array(zod.string()),
+      coverage: zod.enum([
+        "activity_connected",
+        "directory_only",
+        "historical",
+        "blocked",
+        "not_connected",
+      ]),
+      note: zod.string(),
+    }),
+  ),
+  ministries: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      evidence_url: zod.string(),
+      observed_on: zod.string(),
+      valid_from: zod.string().nullable(),
+      valid_to: zod.string().nullable(),
+      kind: zod.enum(["ministry", "body"]),
+      domain_ids: zod.array(zod.string()),
+    }),
+  ),
+  observations: zod.array(
+    zod.object({
+      id: zod.string(),
+      source_key: zod.string(),
+      source_row_id: zod.int(),
+      task_id: zod.string(),
+      decision_id: zod.string(),
+      title: zod.string(),
+      description: zod.string(),
+      responsible_unit: zod.string(),
+      ministry_ids: zod.array(zod.string()),
+      domain_ids: zod.array(zod.string()),
+      deadline: zod.string().nullable(),
+      published_at: zod.string().nullable(),
+      source_updated_at: zod.string().nullable(),
+      period_start: zod.string(),
+      period_end: zod.string(),
+      reported_status: zod.string().nullable(),
+      evidence_url: zod.string(),
+    }),
+  ),
+  sources: zod.array(
+    zod.object({
+      key: zod.string(),
+      report_years: zod
+        .array(zod.int())
+        .optional()
+        .describe(
+          "Catalog report years or advertised combined resource range, not verified observation periods or evidence of connected data.",
+        ),
+      title: zod.string(),
+      url: zod.string(),
+      note: zod.string(),
+      coverage: zod.enum([
+        "activity_connected",
+        "historical",
+        "blocked",
+        "not_connected",
+      ]),
+      last_attempt: zod.string().nullable(),
+      last_success: zod.string().nullable(),
+      next_attempt: zod.string().nullable(),
+      error: zod.string().nullable(),
+      running: zod.boolean(),
+      modified_at: zod.string().nullable(),
+      period_start: zod.string().nullable(),
+      period_end: zod.string().nullable(),
+      count: zod.int().nullable(),
+      sha256: zod.string().nullable(),
+      connector_version: zod.string(),
+      completeness: zod.enum(["complete_resource", "unavailable"]),
+      interval_hours: zod.int(),
+    }),
+  ),
+  scheduler_enabled: zod.boolean(),
+  unmapped_body_ids: zod.array(zod.string()),
+});
+
+/**
+ * @summary Read validated public bodies and per-source collection status
+ */
+export const GetPublicBodiesResponse = zod.object({
+  bodies: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      kind: zod.enum([
+        "local_authority",
+        "government_company",
+        "municipal_corporation",
+        "ministry",
+      ]),
+      source_key: zod.string(),
+      authority: zod.string().nullable(),
+      website: zod.string().nullable(),
+      description: zod.string().nullable(),
+      status: zod.string().nullable(),
+      data_year: zod.int().nullable(),
+    }),
+  ),
+  sources: zod.array(
+    zod.object({
+      key: zod.string(),
+      title: zod.string(),
+      url: zod.string(),
+      note: zod.string(),
+      fetched_at: zod.string().nullable(),
+      modified_at: zod.string().nullable(),
+      last_attempt: zod.string().nullable(),
+      next_attempt: zod.string().nullable(),
+      error: zod.string().nullable(),
+      running: zod.boolean(),
+      count: zod.int(),
+      source_rows: zod.int().nullable(),
+      sha256: zod.string().nullable(),
+    }),
+  ),
+  interval_hours: zod.int(),
+  scheduler_enabled: zod.boolean(),
+});
+
+/**
  * @summary Read background source collection status; never triggers a collection
  */
 export const GetMonitorSyncStatusResponse = zod.object({
   enabled: zod.boolean(),
   running: zod.boolean(),
-  interval_hours: zod.number().int(),
-  retry_hours: zod.number().int(),
+  interval_hours: zod.int(),
+  retry_hours: zod.int(),
   last_attempt: zod.string().nullable(),
   last_success: zod.string().nullable(),
   next_attempt: zod.string().nullable(),
@@ -29,8 +165,8 @@ export const GetMonitorSyncStatusResponse = zod.object({
           activity: zod
             .object({
               date: zod.string().nullable(),
-              age_days: zod.number().int().nullable(),
-              threshold_days: zod.number().int(),
+              age_days: zod.int().nullable(),
+              threshold_days: zod.int(),
               status: zod.enum(["within_threshold", "stale", "unknown"]),
             })
             .describe(
@@ -39,8 +175,8 @@ export const GetMonitorSyncStatusResponse = zod.object({
           http_modified: zod
             .object({
               date: zod.string().nullable(),
-              age_days: zod.number().int().nullable(),
-              threshold_days: zod.number().int(),
+              age_days: zod.int().nullable(),
+              threshold_days: zod.int(),
               status: zod.enum(["within_threshold", "stale", "unknown"]),
             })
             .describe(
@@ -58,9 +194,28 @@ export const GetMonitorSyncStatusResponse = zod.object({
  * @summary Read the last validated snapshot, without triggering upstream requests
  */
 export const GetPublicSnapshotResponse = zod.object({
+  voting: zod
+    .object({
+      status: zod.enum(["historical_partial"]),
+      collected_at: zod.string(),
+      start: zod.string(),
+      end: zod.string(),
+      header_rows: zod.int(),
+      detail_rows: zod.int(),
+      omitted_rows: zod
+        .int()
+        .describe(
+          "Rows without a dated header, matching term, or unambiguous person mapping; excludes display cap and people outside this directory.",
+        ),
+      per_person_limit: zod.int(),
+      primary_status: zod.string(),
+      primary_url: zod.string(),
+      secondary_url: zod.string(),
+    })
+    .optional(),
   fetched_at: zod.string(),
-  knesset: zod.number().int(),
-  government: zod.number().int(),
+  knesset: zod.int(),
+  government: zod.int(),
   roster_status: zod.string(),
   activity: zod.object({
     status: zod.string(),
@@ -70,6 +225,28 @@ export const GetPublicSnapshotResponse = zod.object({
   }),
   people: zod.array(
     zod.object({
+      votes: zod
+        .array(
+          zod.object({
+            id: zod.string(),
+            date: zod.string(),
+            knesset: zod.int(),
+            title: zod.string().nullable(),
+            result: zod.string().nullable(),
+            result_code: zod.string().nullable(),
+            secondary_url: zod.string(),
+            primary_url: zod
+              .string()
+              .nullable()
+              .describe(
+                "Null when an individual official record link cannot be verified.",
+              ),
+          }),
+        )
+        .optional()
+        .describe(
+          "At most 50 latest safely linked historical records, not complete participation.",
+        ),
       id: zod.string(),
       name: zod.string(),
       is_mk: zod.boolean(),
@@ -106,7 +283,7 @@ export const GetPublicSnapshotResponse = zod.object({
       source_row_updated_at: zod.string().nullish(),
       metrics: zod.object({
         documented_committee_meetings: zod.object({
-          value: zod.number().int().nullable(),
+          value: zod.int().nullable(),
           start: zod.string(),
           end: zod.string(),
           status: zod.string(),
@@ -123,7 +300,7 @@ export const GetPublicSnapshotResponse = zod.object({
     zod.object({
       id: zod.string(),
       name: zod.string(),
-      government: zod.number().int(),
+      government: zod.int(),
       source_row_updated_at: zod.string().nullish(),
       official_ids: zod.array(zod.string()),
       director_general: zod.null(),
@@ -140,7 +317,7 @@ export const GetPublicSnapshotResponse = zod.object({
       url: zod.string(),
       last_modified: zod.string().nullable(),
       sha256: zod.string(),
-      bytes: zod.number().int(),
+      bytes: zod.int(),
     }),
   ),
   coverage: zod.record(zod.string(), zod.string()),
@@ -149,8 +326,8 @@ export const GetPublicSnapshotResponse = zod.object({
       date: zod.string(),
       fetched_at: zod.string(),
       source_activity_end: zod.string().nullable(),
-      mk_count: zod.number().int(),
-      ministry_count: zod.number().int(),
+      mk_count: zod.int(),
+      ministry_count: zod.int(),
     }),
   ),
   repository: zod.string(),

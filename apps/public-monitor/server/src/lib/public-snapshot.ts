@@ -74,7 +74,30 @@ export function validateSnapshot(raw: any) {
     throw new Error("Invalid source roster or collection metadata");
   }
   const peopleIds = new Set(snapshot.people.map((person) => person.id));
+  if (snapshot.voting) {
+    const v = snapshot.voting;
+    if (v.status !== "historical_partial" || v.start > v.end ||
+        !Number.isFinite(Date.parse(v.collected_at)) ||
+        !Number.isFinite(Date.parse(v.start)) || !Number.isFinite(Date.parse(v.end)) ||
+        v.per_person_limit !== 50 || v.header_rows < 1 || v.detail_rows < 1 ||
+        v.omitted_rows < 0 || v.omitted_rows > v.detail_rows) {
+      throw new Error("Invalid voting coverage");
+    }
+  }
   for (const person of snapshot.people) {
+    if (person.votes) {
+      const v = snapshot.voting;
+      if (!v || person.votes.length > v.per_person_limit ||
+          new Set(person.votes.map((r) => r.id)).size !== person.votes.length) {
+        throw new Error("Missing or inconsistent voting coverage");
+      }
+      for (const record of person.votes) {
+        if (!/^\d+$/.test(record.id) || !Number.isFinite(Date.parse(record.date)) ||
+            record.date < v.start || record.date > v.end || record.knesset < 1 ||
+            record.secondary_url !== "https://production.oknesset.org/pipelines/data/votes/vote_rslts_kmmbr_shadow/vote_rslts_kmmbr_shadow.csv" ||
+            record.primary_url !== null) throw new Error("Invalid historical voting record");
+      }
+    }
     const metric = person.metrics.documented_committee_meetings;
     if (
       (metric.value !== null && metric.value < 0) ||

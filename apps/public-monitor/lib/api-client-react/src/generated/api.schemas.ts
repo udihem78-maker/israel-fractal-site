@@ -5,6 +5,190 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type GovernmentDomainCoverage =
+  (typeof GovernmentDomainCoverage)[keyof typeof GovernmentDomainCoverage];
+
+export const GovernmentDomainCoverage = {
+  activity_connected: "activity_connected",
+  directory_only: "directory_only",
+  historical: "historical",
+  blocked: "blocked",
+  not_connected: "not_connected",
+} as const;
+
+export interface GovernmentDomain {
+  id: string;
+  name: string;
+  ministry_ids: string[];
+  source_keys: string[];
+  coverage: GovernmentDomainCoverage;
+  note: string;
+}
+
+export type CatalogMinistryKind =
+  (typeof CatalogMinistryKind)[keyof typeof CatalogMinistryKind];
+
+export const CatalogMinistryKind = {
+  ministry: "ministry",
+  body: "body",
+} as const;
+
+export interface CatalogMinistry {
+  id: string;
+  name: string;
+  evidence_url: string;
+  observed_on: string;
+  /** @nullable */
+  valid_from: string | null;
+  /** @nullable */
+  valid_to: string | null;
+  kind: CatalogMinistryKind;
+  domain_ids: string[];
+}
+
+export interface GovernmentObservation {
+  id: string;
+  source_key: string;
+  source_row_id: number;
+  task_id: string;
+  decision_id: string;
+  title: string;
+  description: string;
+  responsible_unit: string;
+  ministry_ids: string[];
+  domain_ids: string[];
+  /** @nullable */
+  deadline: string | null;
+  /** @nullable */
+  published_at: string | null;
+  /** @nullable */
+  source_updated_at: string | null;
+  period_start: string;
+  period_end: string;
+  /** @nullable */
+  reported_status: string | null;
+  evidence_url: string;
+}
+
+export type GovernmentActivitySourceCoverage =
+  (typeof GovernmentActivitySourceCoverage)[keyof typeof GovernmentActivitySourceCoverage];
+
+export const GovernmentActivitySourceCoverage = {
+  activity_connected: "activity_connected",
+  historical: "historical",
+  blocked: "blocked",
+  not_connected: "not_connected",
+} as const;
+
+export type GovernmentActivitySourceCompleteness =
+  (typeof GovernmentActivitySourceCompleteness)[keyof typeof GovernmentActivitySourceCompleteness];
+
+export const GovernmentActivitySourceCompleteness = {
+  complete_resource: "complete_resource",
+  unavailable: "unavailable",
+} as const;
+
+export interface GovernmentActivitySource {
+  key: string;
+  /** Catalog report years or advertised combined resource range, not verified observation periods or evidence of connected data. */
+  report_years?: number[];
+  title: string;
+  url: string;
+  note: string;
+  coverage: GovernmentActivitySourceCoverage;
+  /** @nullable */
+  last_attempt: string | null;
+  /** @nullable */
+  last_success: string | null;
+  /** @nullable */
+  next_attempt: string | null;
+  /** @nullable */
+  error: string | null;
+  running: boolean;
+  /** @nullable */
+  modified_at: string | null;
+  /** @nullable */
+  period_start: string | null;
+  /** @nullable */
+  period_end: string | null;
+  /** @nullable */
+  count: number | null;
+  /** @nullable */
+  sha256: string | null;
+  connector_version: string;
+  completeness: GovernmentActivitySourceCompleteness;
+  interval_hours: number;
+}
+
+export interface GovernmentDomains {
+  catalog_url: string;
+  catalog_observed_on: string;
+  catalog_note: string;
+  domains: GovernmentDomain[];
+  ministries: CatalogMinistry[];
+  observations: GovernmentObservation[];
+  sources: GovernmentActivitySource[];
+  scheduler_enabled: boolean;
+  unmapped_body_ids: string[];
+}
+
+export type PublicBodyKind =
+  (typeof PublicBodyKind)[keyof typeof PublicBodyKind];
+
+export const PublicBodyKind = {
+  local_authority: "local_authority",
+  government_company: "government_company",
+  municipal_corporation: "municipal_corporation",
+  ministry: "ministry",
+} as const;
+
+export interface PublicBody {
+  id: string;
+  name: string;
+  kind: PublicBodyKind;
+  source_key: string;
+  /** @nullable */
+  authority: string | null;
+  /** @nullable */
+  website: string | null;
+  /** @nullable */
+  description: string | null;
+  /** @nullable */
+  status: string | null;
+  /** @nullable */
+  data_year: number | null;
+}
+
+export interface BodySource {
+  key: string;
+  title: string;
+  url: string;
+  note: string;
+  /** @nullable */
+  fetched_at: string | null;
+  /** @nullable */
+  modified_at: string | null;
+  /** @nullable */
+  last_attempt: string | null;
+  /** @nullable */
+  next_attempt: string | null;
+  /** @nullable */
+  error: string | null;
+  running: boolean;
+  count: number;
+  /** @nullable */
+  source_rows: number | null;
+  /** @nullable */
+  sha256: string | null;
+}
+
+export interface BodyDirectory {
+  bodies: PublicBody[];
+  sources: BodySource[];
+  interval_hours: number;
+  scheduler_enabled: boolean;
+}
+
 export type FreshnessSignalStatus =
   (typeof FreshnessSignalStatus)[keyof typeof FreshnessSignalStatus];
 
@@ -90,7 +274,27 @@ export type PersonMetrics = {
   composite_score: null;
 };
 
+export interface VoteRecord {
+  id: string;
+  date: string;
+  knesset: number;
+  /** @nullable */
+  title: string | null;
+  /** @nullable */
+  result: string | null;
+  /** @nullable */
+  result_code: string | null;
+  secondary_url: string;
+  /**
+   * Null when an individual official record link cannot be verified.
+   * @nullable
+   */
+  primary_url: string | null;
+}
+
 export interface Person {
+  /** At most 50 latest safely linked historical records, not complete participation. */
+  votes?: VoteRecord[];
   id: string;
   name: string;
   is_mk: boolean;
@@ -166,7 +370,30 @@ export const PublicSnapshotDatasetOrigin = {
   direct_collection: "direct_collection",
 } as const;
 
+export type VotingCoverageStatus =
+  (typeof VotingCoverageStatus)[keyof typeof VotingCoverageStatus];
+
+export const VotingCoverageStatus = {
+  historical_partial: "historical_partial",
+} as const;
+
+export interface VotingCoverage {
+  status: VotingCoverageStatus;
+  collected_at: string;
+  start: string;
+  end: string;
+  header_rows: number;
+  detail_rows: number;
+  /** Rows without a dated header, matching term, or unambiguous person mapping; excludes display cap and people outside this directory. */
+  omitted_rows: number;
+  per_person_limit: number;
+  primary_status: string;
+  primary_url: string;
+  secondary_url: string;
+}
+
 export interface PublicSnapshot {
+  voting?: VotingCoverage;
   fetched_at: string;
   knesset: number;
   government: number;

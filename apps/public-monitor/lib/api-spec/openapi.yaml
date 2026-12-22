@@ -11,6 +11,34 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /public-monitor/domains:
+    get:
+      operationId: getGovernmentDomains
+      tags: [monitor]
+      summary: Read government domain coverage and dated activity; never collects upstream
+      responses:
+        "200":
+          description: Documented catalog and independently collected activity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernmentDomains"
+        "503":
+          description: Stored activity unavailable
+  /public-monitor/bodies:
+    get:
+      operationId: getPublicBodies
+      tags: [monitor]
+      summary: Read validated public bodies and per-source collection status
+      responses:
+        "200":
+          description: Partial coverage is explicit; empty sources contain no synthetic records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BodyDirectory"
+        "503":
+          description: Stored directory unavailable
   /public-monitor/sync-status:
     get:
       operationId: getMonitorSyncStatus
@@ -54,6 +82,130 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    GovernmentDomain:
+      type: object
+      required: [id, name, ministry_ids, source_keys, coverage, note]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        ministry_ids: {type: array, items: {type: string}}
+        source_keys: {type: array, items: {type: string}}
+        coverage: {type: string, enum: [activity_connected, directory_only, historical, blocked, not_connected]}
+        note: {type: string}
+    CatalogMinistry:
+      type: object
+      required: [id, name, evidence_url, observed_on, valid_from, valid_to, kind, domain_ids]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        evidence_url: {type: string}
+        observed_on: {type: string}
+        valid_from: {type: [string, "null"]}
+        valid_to: {type: [string, "null"]}
+        kind: {type: string, enum: [ministry, body]}
+        domain_ids: {type: array, items: {type: string}}
+    GovernmentObservation:
+      type: object
+      required: [id, source_key, source_row_id, task_id, decision_id, title, description, responsible_unit, ministry_ids, domain_ids, deadline, published_at, source_updated_at, period_start, period_end, reported_status, evidence_url]
+      properties:
+        id: {type: string}
+        source_key: {type: string}
+        source_row_id: {type: integer}
+        task_id: {type: string}
+        decision_id: {type: string}
+        title: {type: string}
+        description: {type: string}
+        responsible_unit: {type: string}
+        ministry_ids: {type: array, items: {type: string}}
+        domain_ids: {type: array, items: {type: string}}
+        deadline: {type: [string, "null"]}
+        published_at: {type: [string, "null"]}
+        source_updated_at: {type: [string, "null"]}
+        period_start: {type: string}
+        period_end: {type: string}
+        reported_status: {type: [string, "null"]}
+        evidence_url: {type: string}
+    GovernmentActivitySource:
+      type: object
+      required: [key, title, url, note, coverage, last_attempt, last_success, next_attempt, error, running, modified_at, period_start, period_end, count, sha256, connector_version, completeness, interval_hours]
+      properties:
+        key: {type: string}
+        report_years:
+          type: array
+          description: Catalog report years or advertised combined resource range, not verified observation periods or evidence of connected data.
+          items: {type: integer}
+        title: {type: string}
+        url: {type: string}
+        note: {type: string}
+        coverage: {type: string, enum: [activity_connected, historical, blocked, not_connected]}
+        last_attempt: {type: [string, "null"]}
+        last_success: {type: [string, "null"]}
+        next_attempt: {type: [string, "null"]}
+        error: {type: [string, "null"]}
+        running: {type: boolean}
+        modified_at: {type: [string, "null"]}
+        period_start: {type: [string, "null"]}
+        period_end: {type: [string, "null"]}
+        count: {type: [integer, "null"]}
+        sha256: {type: [string, "null"]}
+        connector_version: {type: string}
+        completeness: {type: string, enum: [complete_resource, unavailable]}
+        interval_hours: {type: integer}
+    GovernmentDomains:
+      type: object
+      required: [catalog_url, catalog_observed_on, catalog_note, domains, ministries, observations, sources, scheduler_enabled, unmapped_body_ids]
+      properties:
+        catalog_url: {type: string}
+        catalog_observed_on: {type: string}
+        catalog_note: {type: string}
+        domains: {type: array, items: {$ref: "#/components/schemas/GovernmentDomain"}}
+        ministries: {type: array, items: {$ref: "#/components/schemas/CatalogMinistry"}}
+        observations: {type: array, items: {$ref: "#/components/schemas/GovernmentObservation"}}
+        sources: {type: array, items: {$ref: "#/components/schemas/GovernmentActivitySource"}}
+        scheduler_enabled: {type: boolean}
+        unmapped_body_ids: {type: array, items: {type: string}}
+    PublicBody:
+      type: object
+      required: [id, name, kind, source_key, authority, website, description, status, data_year]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        kind: {type: string, enum: [local_authority, government_company, municipal_corporation, ministry]}
+        source_key: {type: string}
+        authority: {type: [string, "null"]}
+        website: {type: [string, "null"]}
+        description: {type: [string, "null"]}
+        status: {type: [string, "null"]}
+        data_year: {type: [integer, "null"]}
+    BodySource:
+      type: object
+      required: [key, title, url, note, fetched_at, modified_at, last_attempt, next_attempt, error, running, count, source_rows, sha256]
+      properties:
+        key: {type: string}
+        title: {type: string}
+        url: {type: string}
+        note: {type: string}
+        fetched_at: {type: [string, "null"]}
+        modified_at: {type: [string, "null"]}
+        last_attempt: {type: [string, "null"]}
+        next_attempt: {type: [string, "null"]}
+        error: {type: [string, "null"]}
+        running: {type: boolean}
+        count: {type: integer}
+        source_rows: {type: [integer, "null"]}
+        sha256: {type: [string, "null"]}
+    BodyDirectory:
+      type: object
+      required: [bodies, sources, interval_hours, scheduler_enabled]
+      properties:
+        bodies:
+          type: array
+          items: {$ref: "#/components/schemas/PublicBody"}
+        sources:
+          type: array
+          items: {$ref: "#/components/schemas/BodySource"}
+        interval_hours: {type: integer}
+        scheduler_enabled: {type: boolean}
     MonitorSyncStatus:
       type: object
       required: [enabled, running, interval_hours, retry_hours, last_attempt, last_success, next_attempt, last_error, freshness]
@@ -122,6 +274,10 @@ components:
       type: object
       required: [id, name, is_mk, is_minister, is_government, faction, roles, role_history, committees, source_url, metrics]
       properties:
+        votes:
+          type: array
+          description: At most 50 latest safely linked historical records, not complete participation.
+          items: {$ref: "#/components/schemas/VoteRecord"}
         id: {type: string}
         name: {type: string}
         is_mk: {type: boolean}
@@ -189,6 +345,7 @@ components:
       type: object
       required: [fetched_at, knesset, government, roster_status, activity, people, ministries, sources, history, repository, revision, snapshot_sha256, history_sha256, imported_at, sync_active, coverage]
       properties:
+        voting: {$ref: "#/components/schemas/VotingCoverage"}
         fetched_at: {type: string}
         knesset: {type: integer}
         government: {type: integer}
@@ -230,3 +387,34 @@ components:
           type: string
       required:
         - status
+    VoteRecord:
+      type: object
+      required: [id, date, knesset, title, result, result_code, secondary_url, primary_url]
+      properties:
+        id: {type: string}
+        date: {type: string}
+        knesset: {type: integer}
+        title: {type: [string, "null"]}
+        result: {type: [string, "null"]}
+        result_code: {type: [string, "null"]}
+        secondary_url: {type: string}
+        primary_url:
+          type: [string, "null"]
+          description: Null when an individual official record link cannot be verified.
+    VotingCoverage:
+      type: object
+      required: [status, collected_at, start, end, header_rows, detail_rows, omitted_rows, per_person_limit, primary_status, primary_url, secondary_url]
+      properties:
+        status: {type: string, enum: [historical_partial]}
+        collected_at: {type: string}
+        start: {type: string}
+        end: {type: string}
+        header_rows: {type: integer}
+        detail_rows: {type: integer}
+        omitted_rows:
+          type: integer
+          description: Rows without a dated header, matching term, or unambiguous person mapping; excludes display cap and people outside this directory.
+        per_person_limit: {type: integer}
+        primary_status: {type: string}
+        primary_url: {type: string}
+        secondary_url: {type: string}

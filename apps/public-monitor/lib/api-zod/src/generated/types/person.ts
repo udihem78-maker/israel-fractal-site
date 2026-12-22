@@ -7,8 +7,11 @@
  */
 import type { PersonMetrics } from "./personMetrics";
 import type { Role } from "./role";
+import type { VoteRecord } from "./voteRecord";
 
 export interface Person {
+  /** At most 50 latest safely linked historical records, not complete participation. */
+  votes?: VoteRecord[];
   id: string;
   name: string;
   is_mk: boolean;

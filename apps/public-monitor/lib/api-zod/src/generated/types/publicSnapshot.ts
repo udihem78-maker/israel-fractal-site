@@ -12,8 +12,10 @@ import type { PublicSnapshotActivity } from "./publicSnapshotActivity";
 import type { PublicSnapshotCoverage } from "./publicSnapshotCoverage";
 import type { PublicSnapshotDatasetOrigin } from "./publicSnapshotDatasetOrigin";
 import type { PublicSnapshotSources } from "./publicSnapshotSources";
+import type { VotingCoverage } from "./votingCoverage";
 
 export interface PublicSnapshot {
+  voting?: VotingCoverage;
   fetched_at: string;
   knesset: number;
   government: number;

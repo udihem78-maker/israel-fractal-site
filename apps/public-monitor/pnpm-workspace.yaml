@@ -4,10 +4,10 @@ packages:
   - lib/*
 
 minimumReleaseAge: 1440
-autoInstallPeers: false
-
 onlyBuiltDependencies:
   - esbuild
+
+autoInstallPeers: false
 
 catalog:
   '@tailwindcss/vite': ^4.1.14
@@ -20,14 +20,21 @@ catalog:
   clsx: ^2.1.1
   drizzle-orm: ^0.45.2
   lucide-react: ^0.545.0
-  react: 19.1.0
-  react-dom: 19.1.0
+  react: ~19.1.10
+  react-dom: ~19.1.10
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
   vite: ^7.3.2
-  zod: ^3.25.76
+  zod: ^4.6.7
 
 overrides:
   esbuild: 0.28.2
   js-yaml: 4.3.2
+  # Compatible patch releases; minimum versions carried over from the Replit project.
+  body-parser@^2: ^2.4.0
+  qs@^6: ^6.17.1
+  brace-expansion@^5: ^5.0.12
+  fast-uri@^3: ^3.1.9
+  proxy-addr@^2: ^2.0.8
+  source-map-js@^1: ^1.2.2
