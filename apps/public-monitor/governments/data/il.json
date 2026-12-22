@@ -23,11 +23,18 @@
    "url": "https://next.obudget.org/api/query",
    "official": false,
    "covers": "תקציב המדינה וביצועו מ-1997"
+  },
+  {
+   "id": "worldbank",
+   "name": "הבנק העולמי, World Development Indicators",
+   "url": "https://data.worldbank.org",
+   "official": false,
+   "covers": "צמיחה לנפש, אבטלה ואינפלציה לפי שנה"
   }
  ],
  "as_of": "2026-12-22",
- "collected_at": "2026-12-22T21:31:19.914Z",
- "source_digest": "51ecc3eb1652da92d2286f9fc363eb3023d7aa151d338429a2829e4bdcc674db",
+ "collected_at": "2026-12-22T22:02:50.350Z",
+ "source_digest": "ad61fa82f54496c8f13b97a5a647ebfc48d03672e0df04542cc267eaf260dc3b",
  "source_changed_on": "2026-12-22",
  "governments": [
   {
@@ -71,7 +78,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 1
+    "government_laws": 1,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -491,7 +503,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 148
+    "government_laws": 148,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -933,7 +950,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 62
+    "government_laws": 62,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -1353,7 +1375,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 71
+    "government_laws": 71,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -1801,7 +1828,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 89
+    "government_laws": 89,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -2235,7 +2267,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 91
+    "government_laws": 91,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -2662,7 +2699,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 20
+    "government_laws": 20,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -3082,7 +3124,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 142
+    "government_laws": 142,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -3530,7 +3577,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 119
+    "government_laws": 119,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -3999,7 +4051,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 112
+    "government_laws": 112,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": 4.3
+    }
    },
    "ministries": [
     {
@@ -4454,7 +4511,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 85
+    "government_laws": 85,
+    "outcomes": {
+     "gdp_per_capita_growth": 5.7,
+     "unemployment": null,
+     "inflation": 8.3
+    }
    },
    "ministries": [
     {
@@ -4917,7 +4979,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 91
+    "government_laws": 91,
+    "outcomes": {
+     "gdp_per_capita_growth": 4.8,
+     "unemployment": null,
+     "inflation": 5.7
+    }
    },
    "ministries": [
     {
@@ -5366,7 +5433,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 61
+    "government_laws": 61,
+    "outcomes": {
+     "gdp_per_capita_growth": 5,
+     "unemployment": null,
+     "inflation": 7.6
+    }
    },
    "ministries": [
     {
@@ -5864,7 +5936,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 174
+    "government_laws": 174,
+    "outcomes": {
+     "gdp_per_capita_growth": 3.6,
+     "unemployment": null,
+     "inflation": 3.7
+    }
    },
    "ministries": [
     {
@@ -6421,7 +6498,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 55
+    "government_laws": 55,
+    "outcomes": {
+     "gdp_per_capita_growth": 10.6,
+     "unemployment": 4.5,
+     "inflation": 2.5
+    }
    },
    "ministries": [
     {
@@ -6907,7 +6989,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 299
+    "government_laws": 299,
+    "outcomes": {
+     "gdp_per_capita_growth": 5.4,
+     "unemployment": 3.2,
+     "inflation": 13.6
+    }
    },
    "ministries": [
     {
@@ -7512,7 +7599,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 21
+    "government_laws": 21,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -8020,7 +8112,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 255
+    "government_laws": 255,
+    "outcomes": {
+     "gdp_per_capita_growth": 0.1,
+     "unemployment": 3.4,
+     "inflation": 36
+    }
    },
    "ministries": [
     {
@@ -8611,7 +8708,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 303
+    "government_laws": 303,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.8,
+     "unemployment": 4,
+     "inflation": 80.7
+    }
    },
    "ministries": [
     {
@@ -9200,7 +9302,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 94
+    "government_laws": 94,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.2,
+     "unemployment": 4.8,
+     "inflation": 128.4
+    }
    },
    "ministries": [
     {
@@ -9749,7 +9856,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 60
+    "government_laws": 60,
+    "outcomes": {
+     "gdp_per_capita_growth": 0.1,
+     "unemployment": 5.6,
+     "inflation": 303.2
+    }
    },
    "ministries": [
     {
@@ -10249,7 +10361,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 123
+    "government_laws": 123,
+    "outcomes": {
+     "gdp_per_capita_growth": 2,
+     "unemployment": 6.7,
+     "inflation": 182.8
+    }
    },
    "ministries": [
     {
@@ -10799,7 +10916,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 91
+    "government_laws": 91,
+    "outcomes": {
+     "gdp_per_capita_growth": 3.3,
+     "unemployment": 6.2,
+     "inflation": 20.2
+    }
    },
    "ministries": [
     {
@@ -11328,7 +11450,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 79
+    "government_laws": 79,
+    "outcomes": {
+     "gdp_per_capita_growth": 0.4,
+     "unemployment": 9,
+     "inflation": 19.3
+    }
    },
    "ministries": [
     {
@@ -11963,7 +12090,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 117
+    "government_laws": 117,
+    "outcomes": {
+     "gdp_per_capita_growth": 2.8,
+     "unemployment": 10.5,
+     "inflation": 16.8
+    }
    },
    "ministries": [
     {
@@ -12542,7 +12674,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 170
+    "government_laws": 170,
+    "outcomes": {
+     "gdp_per_capita_growth": 3.4,
+     "unemployment": 9.2,
+     "inflation": 11.2
+    }
    },
    "ministries": [
     {
@@ -13263,7 +13400,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 46
+    "government_laws": 46,
+    "outcomes": {
+     "gdp_per_capita_growth": 3.2,
+     "unemployment": 8.5,
+     "inflation": 11.2
+    }
    },
    "ministries": [
     {
@@ -13782,7 +13924,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 132
+    "government_laws": 132,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.6,
+     "unemployment": 10.1,
+     "inflation": 7.6
+    }
    },
    "ministries": [
     {
@@ -14448,7 +14595,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 82
+    "government_laws": 82,
+    "outcomes": {
+     "gdp_per_capita_growth": 3.4,
+     "unemployment": 11.2,
+     "inflation": 2.2
+    }
    },
    "ministries": [
     {
@@ -15122,7 +15274,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 128
+    "government_laws": 128,
+    "outcomes": {
+     "gdp_per_capita_growth": -2,
+     "unemployment": 12.5,
+     "inflation": 3.4
+    }
    },
    "ministries": [
     {
@@ -15768,7 +15925,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 209
+    "government_laws": 209,
+    "outcomes": {
+     "gdp_per_capita_growth": 2,
+     "unemployment": 12.4,
+     "inflation": 0.7
+    }
    },
    "ministries": [
     {
@@ -16520,7 +16682,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 210
+    "government_laws": 210,
+    "outcomes": {
+     "gdp_per_capita_growth": 2.7,
+     "unemployment": 9.1,
+     "inflation": 2.5
+    }
    },
    "ministries": [
     {
@@ -17234,7 +17401,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 316
+    "government_laws": 316,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.8,
+     "unemployment": 7.8,
+     "inflation": 2.7
+    }
    },
    "ministries": [
     {
@@ -17957,7 +18129,12 @@
      "answered_in_window_pct": 26.3,
      "median_days": 59.5
     },
-    "government_laws": 150
+    "government_laws": 150,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.6,
+     "unemployment": 5.8,
+     "inflation": 0.7
+    }
    },
    "ministries": [
     {
@@ -18718,7 +18895,12 @@
      "answered_in_window_pct": 37.1,
      "median_days": 76.5
     },
-    "government_laws": 366
+    "government_laws": 366,
+    "outcomes": {
+     "gdp_per_capita_growth": 1.5,
+     "unemployment": 4.3,
+     "inflation": 0.1
+    }
    },
    "ministries": [
     {
@@ -19680,7 +19862,12 @@
      "answered_in_window_pct": 37.1,
      "median_days": 53
     },
-    "government_laws": 89
+    "government_laws": 89,
+    "outcomes": {
+     "gdp_per_capita_growth": 0.9,
+     "unemployment": 4.4,
+     "inflation": 0.3
+    }
    },
    "ministries": [
     {
@@ -20566,7 +20753,12 @@
      "answered_in_window_pct": 33.8,
      "median_days": 62
     },
-    "government_laws": 77
+    "government_laws": 77,
+    "outcomes": {
+     "gdp_per_capita_growth": 5.4,
+     "unemployment": 4.1,
+     "inflation": 3.4
+    }
    },
    "ministries": [
     {
@@ -21350,7 +21542,12 @@
      "answered_in_window_pct": 24.7,
      "median_days": 91
     },
-    "government_laws": 363
+    "government_laws": 363,
+    "outcomes": {
+     "gdp_per_capita_growth": 0.2,
+     "unemployment": 3.1,
+     "inflation": 3.4
+    }
    },
    "ministries": [
     {
@@ -22313,7 +22510,12 @@
      "answered_in_window_pct": null,
      "median_days": null
     },
-    "government_laws": 0
+    "government_laws": 0,
+    "outcomes": {
+     "gdp_per_capita_growth": null,
+     "unemployment": null,
+     "inflation": null
+    }
    },
    "ministries": [
     {
@@ -30725,6 +30927,781 @@
    "published": "2026-06-16",
    "source": "KNS_Bill",
    "status": "published"
+  }
+ ],
+ "outcomes": [
+  {
+   "id": "gdp_per_capita_growth",
+   "code": "NY.GDP.PCAP.KD.ZG",
+   "kind": "rate",
+   "values": [
+    {
+     "year": 1961,
+     "value": 7.59
+    },
+    {
+     "year": 1962,
+     "value": 4.97
+    },
+    {
+     "year": 1963,
+     "value": 6.69
+    },
+    {
+     "year": 1964,
+     "value": 3.75
+    },
+    {
+     "year": 1965,
+     "value": 5.26
+    },
+    {
+     "year": 1966,
+     "value": -2.59
+    },
+    {
+     "year": 1967,
+     "value": -1.36
+    },
+    {
+     "year": 1968,
+     "value": 13.84
+    },
+    {
+     "year": 1969,
+     "value": 10.64
+    },
+    {
+     "year": 1970,
+     "value": 3.81
+    },
+    {
+     "year": 1971,
+     "value": 7.52
+    },
+    {
+     "year": 1972,
+     "value": 9.33
+    },
+    {
+     "year": 1973,
+     "value": 1.4
+    },
+    {
+     "year": 1974,
+     "value": 3.35
+    },
+    {
+     "year": 1975,
+     "value": 0.91
+    },
+    {
+     "year": 1976,
+     "value": -1.89
+    },
+    {
+     "year": 1977,
+     "value": -1.2
+    },
+    {
+     "year": 1978,
+     "value": 3.35
+    },
+    {
+     "year": 1979,
+     "value": 3.51
+    },
+    {
+     "year": 1980,
+     "value": -0.74
+    },
+    {
+     "year": 1981,
+     "value": 3.26
+    },
+    {
+     "year": 1982,
+     "value": 0.18
+    },
+    {
+     "year": 1983,
+     "value": 1.5
+    },
+    {
+     "year": 1984,
+     "value": -0.38
+    },
+    {
+     "year": 1985,
+     "value": 2.22
+    },
+    {
+     "year": 1986,
+     "value": 2.59
+    },
+    {
+     "year": 1987,
+     "value": 5.42
+    },
+    {
+     "year": 1988,
+     "value": 1.22
+    },
+    {
+     "year": 1989,
+     "value": -1.12
+    },
+    {
+     "year": 1990,
+     "value": 4.05
+    },
+    {
+     "year": 1991,
+     "value": 1.44
+    },
+    {
+     "year": 1992,
+     "value": 4.1
+    },
+    {
+     "year": 1993,
+     "value": 1.39
+    },
+    {
+     "year": 1994,
+     "value": 4.68
+    },
+    {
+     "year": 1995,
+     "value": 3.8
+    },
+    {
+     "year": 1996,
+     "value": 3.11
+    },
+    {
+     "year": 1997,
+     "value": 1.05
+    },
+    {
+     "year": 1998,
+     "value": 1.75
+    },
+    {
+     "year": 1999,
+     "value": 0.69
+    },
+    {
+     "year": 2000,
+     "value": 5.76
+    },
+    {
+     "year": 2001,
+     "value": -2.07
+    },
+    {
+     "year": 2002,
+     "value": -2.14
+    },
+    {
+     "year": 2003,
+     "value": -0.38
+    },
+    {
+     "year": 2004,
+     "value": 2.82
+    },
+    {
+     "year": 2005,
+     "value": 2.53
+    },
+    {
+     "year": 2006,
+     "value": 3.74
+    },
+    {
+     "year": 2007,
+     "value": 4.44
+    },
+    {
+     "year": 2008,
+     "value": 1.4
+    },
+    {
+     "year": 2009,
+     "value": -1.17
+    },
+    {
+     "year": 2010,
+     "value": 3.63
+    },
+    {
+     "year": 2011,
+     "value": 3.58
+    },
+    {
+     "year": 2012,
+     "value": 0.54
+    },
+    {
+     "year": 2013,
+     "value": 2.17
+    },
+    {
+     "year": 2014,
+     "value": 1.75
+    },
+    {
+     "year": 2015,
+     "value": 0.23
+    },
+    {
+     "year": 2016,
+     "value": 2.51
+    },
+    {
+     "year": 2017,
+     "value": 2.34
+    },
+    {
+     "year": 2018,
+     "value": 2.07
+    },
+    {
+     "year": 2019,
+     "value": 1.62
+    },
+    {
+     "year": 2020,
+     "value": -3.52
+    },
+    {
+     "year": 2021,
+     "value": 7.51
+    },
+    {
+     "year": 2022,
+     "value": 4.29
+    },
+    {
+     "year": 2023,
+     "value": -0.96
+    },
+    {
+     "year": 2024,
+     "value": -0.59
+    },
+    {
+     "year": 2025,
+     "value": 2.25
+    }
+   ]
+  },
+  {
+   "id": "unemployment",
+   "code": "SL.UEM.TOTL.NE.ZS",
+   "kind": "level",
+   "values": [
+    {
+     "year": 1969,
+     "value": 4.47
+    },
+    {
+     "year": 1970,
+     "value": 3.82
+    },
+    {
+     "year": 1971,
+     "value": 3.46
+    },
+    {
+     "year": 1972,
+     "value": 2.7
+    },
+    {
+     "year": 1973,
+     "value": 2.64
+    },
+    {
+     "year": 1974,
+     "value": 3.06
+    },
+    {
+     "year": 1975,
+     "value": 3.06
+    },
+    {
+     "year": 1976,
+     "value": 3.63
+    },
+    {
+     "year": 1977,
+     "value": 3.94
+    },
+    {
+     "year": 1978,
+     "value": 3.55
+    },
+    {
+     "year": 1979,
+     "value": 2.89
+    },
+    {
+     "year": 1980,
+     "value": 4.83
+    },
+    {
+     "year": 1981,
+     "value": 5.07
+    },
+    {
+     "year": 1982,
+     "value": 5
+    },
+    {
+     "year": 1983,
+     "value": 4.51
+    },
+    {
+     "year": 1984,
+     "value": 5.89
+    },
+    {
+     "year": 1985,
+     "value": 6.61
+    },
+    {
+     "year": 1986,
+     "value": 7.08
+    },
+    {
+     "year": 1987,
+     "value": 5.96
+    },
+    {
+     "year": 1988,
+     "value": 6.36
+    },
+    {
+     "year": 1989,
+     "value": 8.76
+    },
+    {
+     "year": 1990,
+     "value": 9.56
+    },
+    {
+     "year": 1991,
+     "value": 10.57
+    },
+    {
+     "year": 1992,
+     "value": 11.17
+    },
+    {
+     "year": 1993,
+     "value": 10.02
+    },
+    {
+     "year": 1994,
+     "value": 7.81
+    },
+    {
+     "year": 1995,
+     "value": 8.78
+    },
+    {
+     "year": 1996,
+     "value": 8.46
+    },
+    {
+     "year": 1997,
+     "value": 9.75
+    },
+    {
+     "year": 1998,
+     "value": 10.75
+    },
+    {
+     "year": 1999,
+     "value": 11.18
+    },
+    {
+     "year": 2000,
+     "value": 11.1
+    },
+    {
+     "year": 2001,
+     "value": 11.81
+    },
+    {
+     "year": 2002,
+     "value": 12.89
+    },
+    {
+     "year": 2003,
+     "value": 13.51
+    },
+    {
+     "year": 2004,
+     "value": 13.03
+    },
+    {
+     "year": 2005,
+     "value": 11.34
+    },
+    {
+     "year": 2006,
+     "value": 10.71
+    },
+    {
+     "year": 2007,
+     "value": 9.38
+    },
+    {
+     "year": 2008,
+     "value": 7.7
+    },
+    {
+     "year": 2009,
+     "value": 9.53
+    },
+    {
+     "year": 2010,
+     "value": 8.48
+    },
+    {
+     "year": 2011,
+     "value": 7.14
+    },
+    {
+     "year": 2012,
+     "value": 6.76
+    },
+    {
+     "year": 2013,
+     "value": 6.14
+    },
+    {
+     "year": 2014,
+     "value": 5.79
+    },
+    {
+     "year": 2015,
+     "value": 5.18
+    },
+    {
+     "year": 2016,
+     "value": 4.72
+    },
+    {
+     "year": 2017,
+     "value": 4.14
+    },
+    {
+     "year": 2018,
+     "value": 3.92
+    },
+    {
+     "year": 2019,
+     "value": 3.73
+    },
+    {
+     "year": 2020,
+     "value": 4.17
+    },
+    {
+     "year": 2021,
+     "value": 4.81
+    },
+    {
+     "year": 2022,
+     "value": 3.69
+    },
+    {
+     "year": 2023,
+     "value": 3.37
+    },
+    {
+     "year": 2024,
+     "value": 2.9
+    },
+    {
+     "year": 2025,
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "inflation",
+   "code": "FP.CPI.TOTL.ZG",
+   "kind": "rate",
+   "values": [
+    {
+     "year": 1960,
+     "value": 2.23
+    },
+    {
+     "year": 1961,
+     "value": 6.79
+    },
+    {
+     "year": 1962,
+     "value": 9.41
+    },
+    {
+     "year": 1963,
+     "value": 6.58
+    },
+    {
+     "year": 1964,
+     "value": 5.17
+    },
+    {
+     "year": 1965,
+     "value": 7.71
+    },
+    {
+     "year": 1966,
+     "value": 7.93
+    },
+    {
+     "year": 1967,
+     "value": 1.71
+    },
+    {
+     "year": 1968,
+     "value": 2.08
+    },
+    {
+     "year": 1969,
+     "value": 2.46
+    },
+    {
+     "year": 1970,
+     "value": 6.11
+    },
+    {
+     "year": 1971,
+     "value": 11.97
+    },
+    {
+     "year": 1972,
+     "value": 12.88
+    },
+    {
+     "year": 1973,
+     "value": 20.03
+    },
+    {
+     "year": 1974,
+     "value": 39.68
+    },
+    {
+     "year": 1975,
+     "value": 39.31
+    },
+    {
+     "year": 1976,
+     "value": 31.31
+    },
+    {
+     "year": 1977,
+     "value": 34.62
+    },
+    {
+     "year": 1978,
+     "value": 50.55
+    },
+    {
+     "year": 1979,
+     "value": 78.31
+    },
+    {
+     "year": 1980,
+     "value": 131.03
+    },
+    {
+     "year": 1981,
+     "value": 116.8
+    },
+    {
+     "year": 1982,
+     "value": 120.36
+    },
+    {
+     "year": 1983,
+     "value": 145.95
+    },
+    {
+     "year": 1984,
+     "value": 373.22
+    },
+    {
+     "year": 1985,
+     "value": 307.16
+    },
+    {
+     "year": 1986,
+     "value": 47.64
+    },
+    {
+     "year": 1987,
+     "value": 19.08
+    },
+    {
+     "year": 1988,
+     "value": 16.38
+    },
+    {
+     "year": 1989,
+     "value": 20.32
+    },
+    {
+     "year": 1990,
+     "value": 17.26
+    },
+    {
+     "year": 1991,
+     "value": 19.11
+    },
+    {
+     "year": 1992,
+     "value": 12.07
+    },
+    {
+     "year": 1993,
+     "value": 10.88
+    },
+    {
+     "year": 1994,
+     "value": 12.25
+    },
+    {
+     "year": 1995,
+     "value": 9.93
+    },
+    {
+     "year": 1996,
+     "value": 11.46
+    },
+    {
+     "year": 1997,
+     "value": 8.95
+    },
+    {
+     "year": 1998,
+     "value": 5.49
+    },
+    {
+     "year": 1999,
+     "value": 5.19
+    },
+    {
+     "year": 2000,
+     "value": 1.03
+    },
+    {
+     "year": 2001,
+     "value": 1.12
+    },
+    {
+     "year": 2002,
+     "value": 5.8
+    },
+    {
+     "year": 2003,
+     "value": 0.71
+    },
+    {
+     "year": 2004,
+     "value": -0.42
+    },
+    {
+     "year": 2005,
+     "value": 1.34
+    },
+    {
+     "year": 2006,
+     "value": 2.05
+    },
+    {
+     "year": 2007,
+     "value": 0.47
+    },
+    {
+     "year": 2008,
+     "value": 4.53
+    },
+    {
+     "year": 2009,
+     "value": 3.37
+    },
+    {
+     "year": 2010,
+     "value": 2.7
+    },
+    {
+     "year": 2011,
+     "value": 3.49
+    },
+    {
+     "year": 2012,
+     "value": 1.68
+    },
+    {
+     "year": 2013,
+     "value": 1.59
+    },
+    {
+     "year": 2014,
+     "value": 0.47
+    },
+    {
+     "year": 2015,
+     "value": -0.62
+    },
+    {
+     "year": 2016,
+     "value": -0.54
+    },
+    {
+     "year": 2017,
+     "value": 0.25
+    },
+    {
+     "year": 2018,
+     "value": 0.81
+    },
+    {
+     "year": 2019,
+     "value": 0.82
+    },
+    {
+     "year": 2020,
+     "value": -0.58
+    },
+    {
+     "year": 2021,
+     "value": 1.48
+    },
+    {
+     "year": 2022,
+     "value": 4.41
+    },
+    {
+     "year": 2023,
+     "value": 4.23
+    },
+    {
+     "year": 2024,
+     "value": 3.07
+    },
+    {
+     "year": 2025,
+     "value": 3.04
+    }
+   ]
   }
  ],
  "data_notes": [

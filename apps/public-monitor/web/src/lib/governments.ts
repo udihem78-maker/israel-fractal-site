@@ -31,6 +31,12 @@ export function parseSelection(raw: string | null, known: number[]): number[] {
   return [...new Set(picked)].slice(0, MAX_COMPARED);
 }
 
+export const OUTCOME_NAMES: Record<string, string> = {
+  gdp_per_capita_growth: "צמיחת התוצר לנפש",
+  unemployment: "אבטלה",
+  inflation: "אינפלציה",
+};
+
 const pct = (v: number | null) => (v === null ? null : `${nf.format(v)}%`);
 export const COMPARISON_ROWS: { label: string; note?: string; value: (g: HistoricalGovernment) => string | null }[] = [
   { label: "ראש הממשלה", value: leaderNames },
@@ -45,6 +51,9 @@ export const COMPARISON_ROWS: { label: string; note?: string; value: (g: Histori
   { label: "ביצוע התקציב", note: "ביצוע מתוך התקציב המעודכן, משנת 1997", value: (g) => pct(g.indicators.budget_execution_pct) },
   { label: "שאילתות שנענו בתוך 60 יום", note: "שאילתות רגילות, משנת 2013", value: (g) => pct(g.indicators.questions.answered_in_window_pct) },
   { label: "חוקים ממשלתיים שפורסמו", note: "כמות, לא איכות", value: (g) => nf.format(g.indicators.government_laws) },
+  { label: "צמיחת התוצר לנפש בתקופה", note: "ממוצע שנתי, משנת 1961", value: (g) => pct(g.indicators.outcomes.gdp_per_capita_growth) },
+  { label: "אבטלה בתקופה", note: "ממוצע שנתי, משנת 1969", value: (g) => pct(g.indicators.outcomes.unemployment) },
+  { label: "אינפלציה בתקופה", note: "ממוצע שנתי, משנת 1960", value: (g) => pct(g.indicators.outcomes.inflation) },
 ];
 
 export function describeChange(c: HistoryChange): string {
@@ -59,16 +68,19 @@ export function describeChange(c: HistoryChange): string {
     case "head_end_changed": return `עודכן מועד הסיום של ${c.person} ב-${where}: ${date}`;
     case "head_removed": return `הוסר מהמקור הרישום של ${c.person} ב-${where}`;
     case "budget_law_changed": return `עודכן חוק התקציב לשנה שמתחילה ב-${fmtDate(c.fiscal_start)}: ${c.date ? `פורסם ב-${date}` : "אין תאריך פרסום"}`;
+    case "outcome_added": return `נוסף נתון ${OUTCOME_NAMES[c.outcome ?? ""] ?? ""} לשנים: ${c.years?.join(", ")}`;
+    case "outcome_revised": return `הבנק העולמי עדכן בדיעבד את נתוני ${OUTCOME_NAMES[c.outcome ?? ""] ?? ""} לשנים: ${c.years?.join(", ")}`;
     default: return "שינוי במקור";
   }
 }
 
 export function governmentsCsv(d: GovernmentHistory): string {
   const header = ["ממשלה", "ראש הממשלה", "תחילה", "סיום", "ימים", "מדד", "סיבה שאין מדד", "משך כהונה (0-100)", "רציפות שרים (0-100)", "תקציב מאושר (0-100)",
-    "חילופי שרים", "שרים", "שרות", "סגני שרים", "משרדים", "ביצוע תקציב %", "שאילתות", "נענו בתוך 60 יום %", "חוקים ממשלתיים", "נכון לתאריך"];
+    "חילופי שרים", "שרים", "שרות", "סגני שרים", "משרדים", "ביצוע תקציב %", "שאילתות", "נענו בתוך 60 יום %", "חוקים ממשלתיים", "צמיחת תוצר לנפש %", "אבטלה %", "אינפלציה %", "נכון לתאריך"];
   const rows = d.governments.map((g) => [g.number, leaderNames(g), g.start, g.end, g.days, g.index.score, g.index.withheld && WITHHELD[g.index.withheld],
     g.index.components.tenure, g.index.components.continuity, g.index.components.budget, g.indicators.handovers, g.indicators.ministers, g.indicators.women_ministers,
-    g.indicators.deputy_ministers, g.indicators.ministries, g.indicators.budget_execution_pct, g.indicators.questions.questions, g.indicators.questions.answered_in_window_pct, g.indicators.government_laws, d.as_of]);
+    g.indicators.deputy_ministers, g.indicators.ministries, g.indicators.budget_execution_pct, g.indicators.questions.questions, g.indicators.questions.answered_in_window_pct, g.indicators.government_laws,
+    g.indicators.outcomes.gdp_per_capita_growth, g.indicators.outcomes.unemployment, g.indicators.outcomes.inflation, d.as_of]);
   // Missing values stay empty; they are not zero.
   return `\uFEFF${[header, ...rows].map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n")}\r\n`;
 }

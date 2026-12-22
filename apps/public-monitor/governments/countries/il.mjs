@@ -1,4 +1,5 @@
 // Israel adapter: Knesset ParliamentInfo OData + the BudgetKey (obudget) copy of the state budget.
+import { SOURCE as WORLD_BANK, collectOutcomes } from "../lib/outcomes.mjs";
 import { getAll, query } from "../lib/sources.mjs";
 
 const KNESSET = "https://knesset.gov.il/OdataV4/ParliamentInfo";
@@ -138,7 +139,7 @@ export function normalize(raw, asOf) {
 }
 
 export async function collect(asOf) {
-  const [ministries, roles, questions, bills, israelLaws, budget] = await Promise.all([
+  const [ministries, roles, questions, bills, israelLaws, budget, outcomes] = await Promise.all([
     getAll(KNESSET, "KNS_GovMinistry"),
     getAll(KNESSET, "KNS_PersonToPosition", { $filter: "GovernmentNum ne null",
       $select: "Id,PersonID,PositionID,StartDate,FinishDate,GovMinistryID,DutyDesc,GovernmentNum", $expand: "KNS_Person($select=Id,FirstName,LastName,GenderID)" }),
@@ -147,8 +148,9 @@ export async function collect(asOf) {
     getAll(KNESSET, "KNS_Bill", { $filter: "SubTypeID eq 53 and StatusID eq 118", $select: "Id,Name,PublicationDate" }),
     getAll(KNESSET, "KNS_IsraelLaw", { $filter: "IsBudgetLaw eq true", $select: "Id,Name,PublicationDate" }),
     query(BUDGET, "select code,title,year,net_allocated,net_revised,net_executed from raw_budget where code='00' or code ~ '^00[0-4][0-9]$' order by year,code"),
+    collectOutcomes("ISR"),
   ]);
-  return normalize({ ministries, roles, questions, bills, israelLaws, budget }, asOf);
+  return { ...normalize({ ministries, roles, questions, bills, israelLaws, budget }, asOf), outcomes };
 }
 
 export const meta = {
@@ -156,5 +158,6 @@ export const meta = {
   sources: [
     { id: "knesset", name: "הכנסת, ParliamentInfo OData", url: KNESSET, official: true, covers: "ממשלות, שרים, משרדים, שאילתות וחוקים" },
     { id: "obudget", name: "מפתח התקציב (הסדנא לידע ציבורי), עותק של נתוני משרד האוצר", url: BUDGET, official: false, covers: "תקציב המדינה וביצועו מ-1997" },
+    WORLD_BANK,
   ],
 };

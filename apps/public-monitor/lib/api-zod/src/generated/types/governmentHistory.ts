@@ -11,6 +11,7 @@ import type { HistoricalMinistry } from "./historicalMinistry";
 import type { HistoryChange } from "./historyChange";
 import type { HistoryMethod } from "./historyMethod";
 import type { HistorySource } from "./historySource";
+import type { OutcomeSeries } from "./outcomeSeries";
 
 export interface GovernmentHistory {
   schema_version: 1;
@@ -26,6 +27,7 @@ export interface GovernmentHistory {
   governments: HistoricalGovernment[];
   ministries: HistoricalMinistry[];
   budget_laws: BudgetLaw[];
+  outcomes: OutcomeSeries[];
   data_notes: string[];
   changes: HistoryChange[];
 }

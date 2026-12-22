@@ -186,6 +186,7 @@ function Method({ d }: { d: GovernmentHistory }) {
         <li><strong>תקציב מאושר:</strong> חלק מימי הכהונה שבהם כבר פורסם ברשומות חוק תקציב לשנה מלאה. תקציב ביניים לא נחשב.</li>
       </ul>
       <Note tone="warn">המדד מתאר יציבות ורציפות. הוא לא מודד את איכות המדיניות, מצב הכלכלה, הביטחון או שביעות הרצון. ממשלה יורשת גם מצב שקודמתה יצרה, למשל שנה שהתחילה בלי תקציב. לממשלה מכהנת המדד מוצג רק אחרי {nf.format(d.method.min_active_days)} ימים.</Note>
+      <p className="text-sm text-muted-foreground">צמיחה, אבטלה ואינפלציה מתארות את תקופת הכהונה ולא את השפעת הממשלה: הן מושפעות גם ממשברים עולמיים, ממלחמות ומהחלטות של ממשלות קודמות. לכל שנה יש ערך אחד, ולכן ממשלות שהתחלפו באמצע שנה חולקות אותו לפי ימי הכהונה. הגדרת האבטלה השתנתה לאורך השנים, ולכן השוואה בין תקופות רחוקות היא בקירוב. הנתון מוצג רק כשהוא מכסה לפחות 75% מהכהונה.</p>
       <p className="text-sm text-muted-foreground">ביצוע תקציב ושאילתות מוצגים בנפרד ולא נכנסים למדד, כי אין להם נתונים לכל השנים. נתון חסר מסומן "אין נתון" ולא נספר כאפס.</p>
       <ul className="space-y-1 text-sm">{d.sources.map((s) => { const url = safeUrl(s.url); return <li key={s.id}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">{s.name}</a> : s.name}: {s.covers}</li>; })}</ul>
       <details className="text-sm"><summary className="cursor-pointer font-medium text-primary">תיקונים והערות על נתוני המקור ({nf.format(d.data_notes.length)})</summary><ul dir="ltr" className="mt-2 list-disc space-y-1 ps-5 text-start">{d.data_notes.map((n) => <li key={n}>{n}</li>)}</ul></details>
@@ -219,7 +220,7 @@ export default function GovernmentsPage() {
   return (
     <>
       <PageHeader eyebrow="השוואה" title="כל ממשלות ישראל ומשרדיהן">
-        ממשלות, שרים ומשרדים מ-1948 ועד היום, עם מדד אחיד שמאפשר להשוות ביניהם ונתונים מהכנסת ומתקציב המדינה.
+        ממשלות, שרים ומשרדים מ-1948 ועד היום, עם מדד אחיד שמאפשר להשוות ביניהם ונתונים מהכנסת, מתקציב המדינה ומהבנק העולמי.
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
         {q.isLoading ? <div aria-busy="true" className="space-y-3"><span className="sr-only">טוען…</span><Skeleton className="h-24 w-full" /><Skeleton className="h-96 w-full" /></div>

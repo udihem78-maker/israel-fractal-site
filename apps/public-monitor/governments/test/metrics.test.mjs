@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assertComplete, budgetCoverage, budgetExecution, buildComparison, countHandovers, dayNumber, diffDatasets, mergeStints, questionStats } from "../lib/metrics.mjs";
+import { assertComplete, budgetCoverage, budgetExecution, buildComparison, countHandovers, dayNumber, diffDatasets, mergeStints, outcomeAverage, questionStats } from "../lib/metrics.mjs";
+import { parseSeries } from "../lib/outcomes.mjs";
 import { budgetLaws, fiscalYears, stintKind } from "../countries/il.mjs";
 
 const head = (person_id, start, end, extra = {}) => ({ person_id, name: `P${person_id}`, gender: "female", ministry_id: 1, government: 1, kind: "head", title: "שר", start, end, ...extra });
@@ -17,7 +18,7 @@ const model = (over = {}) => ({
   ],
   questions: [],
   budget_laws: [{ fiscal_start: "2000-01-01", fiscal_end: "2000-12-31", published: "2000-07-01", status: "published" }],
-  budget_totals: [], budget: [], laws: ["2000-05-01", "2001-12-31"], ...over,
+  outcomes: [], budget_totals: [], budget: [], laws: ["2000-05-01", "2001-12-31"], ...over,
 });
 
 test("a tenure split by a new legislature is one tenure", () => {
@@ -74,7 +75,7 @@ test("the index is withheld for a new government and missing data stays null", (
 });
 
 test("changes are reported and data loss is refused", () => {
-  const published = (m, asOf) => ({ ...buildComparison(m, asOf), budget_laws: [] });
+  const published = (m, asOf) => ({ ...buildComparison(m, asOf), budget_laws: [], outcomes: m.outcomes });
   const before = published(model(), "2002-02-01");
   const next = model();
   next.stints[3].end = "2002-03-01";
@@ -84,6 +85,31 @@ test("changes are reported and data loss is refused", () => {
   assert.deepEqual(diffDatasets(before, published(model(), "2002-04-01"), "2002-04-01"), []);
   assert.doesNotThrow(() => assertComplete(before, after));
   assert.throws(() => assertComplete(before, { ...after, governments: after.governments.slice(1) }), /Fewer governments/);
+});
+
+test("outcomes are averaged by days in office, and rates compound", () => {
+  const [from, to] = [dayNumber("2001-01-01"), dayNumber("2003-01-01")];
+  const values = [{ year: 2001, value: 100 }, { year: 2002, value: -50 }];
+  assert.equal(outcomeAverage({ kind: "rate", values }, from, to), 0);
+  assert.equal(outcomeAverage({ kind: "level", values }, from, to), 25);
+  assert.equal(outcomeAverage({ kind: "level", values }, from, dayNumber("2004-01-01")), null);
+  assert.equal(outcomeAverage({ kind: "level", values }, dayNumber("2002-10-01"), to), null);
+});
+
+test("a new or revised year is logged, a shorter series is refused", () => {
+  const dataset = (values) => ({ ...buildComparison(model(), "2002-02-01"), budget_laws: [], outcomes: [{ id: "inflation", kind: "rate", values }] });
+  const [a, b, c] = [{ year: 2000, value: 1 }, { year: 2001, value: 2 }, { year: 2001, value: 2.5 }];
+  const events = (x, y) => diffDatasets(x, y, "2002-02-01").map((e) => [e.type, e.years]);
+  assert.deepEqual(events(dataset([a]), dataset([a, b])), [["outcome_added", [2001]]]);
+  assert.deepEqual(events(dataset([a, b]), dataset([a, c])), [["outcome_revised", [2001]]]);
+  assert.deepEqual(events({ ...dataset([a]), outcomes: undefined }, dataset([a])), []);
+  assert.throws(() => assertComplete(dataset([a, b]), dataset([a])), /Fewer years of inflation/);
+});
+
+test("a World Bank error body is refused", () => {
+  assert.throws(() => parseSeries([{ message: [{ id: "120" }] }], "X"), /unexpected response/);
+  const row = (date, value) => ({ indicator: { id: "X" }, date, value });
+  assert.deepEqual(parseSeries([{ pages: 1, total: 2 }, [row("2001", 1.234), row("2000", null)]], "X"), [{ year: 2001, value: 1.23 }]);
 });
 
 test("Israeli fiscal years and full-year budget acts", () => {

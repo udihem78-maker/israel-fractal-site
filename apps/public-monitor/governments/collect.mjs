@@ -23,7 +23,7 @@ const now = new Date();
 const asOf = now.toISOString().slice(0, 10);
 const model = await adapter.collect(asOf);
 const { governments, ministries } = buildComparison(model, asOf);
-const content = { governments, ministries, budget_laws: model.budget_laws, data_notes: model.notes };
+const content = { governments, ministries, budget_laws: model.budget_laws, outcomes: model.outcomes, data_notes: model.notes };
 const previous = await load(country);
 assertComplete(previous, content);
 

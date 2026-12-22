@@ -74,6 +74,18 @@ export interface ComparisonIndex {
   components: IndexComponents;
 }
 
+/**
+ * Yearly percentages averaged over the days in office. They describe the period, not an effect of the government.
+ */
+export interface OutcomeAverages {
+  /** @nullable */
+  gdp_per_capita_growth: number | null;
+  /** @nullable */
+  unemployment: number | null;
+  /** @nullable */
+  inflation: number | null;
+}
+
 export interface GovernmentIndicators {
   ministers: number;
   women_ministers: number;
@@ -89,6 +101,36 @@ export interface GovernmentIndicators {
   budget_execution_years: number[];
   questions: QuestionStats;
   government_laws: number;
+  outcomes: OutcomeAverages;
+}
+
+export type OutcomeSeriesId =
+  (typeof OutcomeSeriesId)[keyof typeof OutcomeSeriesId];
+
+export const OutcomeSeriesId = {
+  gdp_per_capita_growth: "gdp_per_capita_growth",
+  unemployment: "unemployment",
+  inflation: "inflation",
+} as const;
+
+export type OutcomeSeriesKind =
+  (typeof OutcomeSeriesKind)[keyof typeof OutcomeSeriesKind];
+
+export const OutcomeSeriesKind = {
+  rate: "rate",
+  level: "level",
+} as const;
+
+export interface OutcomeYear {
+  year: number;
+  value: number;
+}
+
+export interface OutcomeSeries {
+  id: OutcomeSeriesId;
+  code: string;
+  kind: OutcomeSeriesKind;
+  values: OutcomeYear[];
 }
 
 export interface GovernmentMinistry {
@@ -177,6 +219,8 @@ export interface HistoryChange {
   before?: string | null;
   /** @nullable */
   date?: string | null;
+  outcome?: string;
+  years?: number[];
 }
 
 export interface GovernmentHistory {
@@ -193,6 +237,7 @@ export interface GovernmentHistory {
   governments: HistoricalGovernment[];
   ministries: HistoricalMinistry[];
   budget_laws: BudgetLaw[];
+  outcomes: OutcomeSeries[];
   data_notes: string[];
   changes: HistoryChange[];
 }

@@ -17,4 +17,6 @@ export interface HistoryChange {
   before?: string | null;
   /** @nullable */
   date?: string | null;
+  outcome?: string;
+  years?: number[];
 }

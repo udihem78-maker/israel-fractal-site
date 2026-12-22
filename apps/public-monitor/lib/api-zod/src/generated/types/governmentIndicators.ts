@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { OutcomeAverages } from "./outcomeAverages";
 import type { QuestionStats } from "./questionStats";
 
 export interface GovernmentIndicators {
@@ -22,4 +23,5 @@ export interface GovernmentIndicators {
   budget_execution_years: number[];
   questions: QuestionStats;
   government_laws: number;
+  outcomes: OutcomeAverages;
 }

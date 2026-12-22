@@ -7,6 +7,7 @@ export const MIN_ACTIVE_DAYS = 180;
 export const ANSWER_WINDOW_DAYS = 60;
 const MIN_QUESTIONS = { government: 30, ministry: 20 };
 const HANDOVER_GAP_DAYS = 120;
+const MIN_OUTCOME_SHARE = 0.75;
 const DAY = 86400_000;
 
 export const dayNumber = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY);
@@ -100,6 +101,22 @@ export function budgetExecution(rows, start, end) {
   return { execution_pct: days >= MIN_ACTIVE_DAYS && revised > 0 ? round((100 * executed) / revised) : null, years: years.map((y) => y.year) };
 }
 
+/**
+ * Yearly values averaged over the days in office that fall in each calendar year. A year has one value, so a
+ * government sworn in mid-year shares it with its predecessor. Null when the series covers too little of the term.
+ */
+export function outcomeAverage({ kind, values }, start, end) {
+  let known = 0;
+  let sum = 0;
+  for (const { year, value } of values) {
+    const days = overlap(start, end, dayNumber(`${year}-01-01`), dayNumber(`${year + 1}-01-01`));
+    known += days;
+    sum += days * (kind === "rate" ? Math.log(1 + value / 100) : value);
+  }
+  if (known < MIN_ACTIVE_DAYS || known < MIN_OUTCOME_SHARE * (end - start)) return null;
+  return round(kind === "rate" ? 100 * (Math.exp(sum / known) - 1) : sum / known);
+}
+
 export function buildComparison(model, asOfIso) {
   const asOf = dayNumber(asOfIso);
   const ministriesById = new Map(model.ministries.map((m) => [m.id, m]));
@@ -152,6 +169,7 @@ export function buildComparison(model, asOfIso) {
         budget_execution_pct: execution.execution_pct, budget_execution_years: execution.years,
         questions: questionStats(model.questions.filter((q) => q.government === g.number), asOf, MIN_QUESTIONS.government),
         government_laws: model.laws.filter((d) => dayNumber(d) >= start && dayNumber(d) < end).length,
+        outcomes: Object.fromEntries(model.outcomes.map((o) => [o.id, outcomeAverage(o, start, end)])),
       },
       ministries: ministries.map(({ years, ...m }) => m),
     };
@@ -211,6 +229,16 @@ export function diffDatasets(before, after, detectedOn) {
   const law = (l) => `${l.fiscal_start}|${l.published}`;
   const oldLaws = new Set(before.budget_laws.map(law));
   for (const l of after.budget_laws) if (!oldLaws.has(law(l))) add("budget_law_changed", { fiscal_start: l.fiscal_start, date: l.published });
+  // The first collection of a series is not a change in the world, so it is not logged.
+  for (const o of after.outcomes) {
+    const old = before.outcomes?.find((x) => x.id === o.id);
+    if (!old) continue;
+    const known = new Map(old.values.map((v) => [v.year, v.value]));
+    const added = o.values.filter((v) => !known.has(v.year)).map((v) => v.year);
+    const revised = o.values.filter((v) => known.has(v.year) && known.get(v.year) !== v.value).map((v) => v.year);
+    if (added.length) add("outcome_added", { outcome: o.id, years: added });
+    if (revised.length) add("outcome_revised", { outcome: o.id, years: revised });
+  }
   return events;
 }
 
@@ -220,6 +248,7 @@ export function assertComplete(before, after) {
   if (after.governments.length < (before?.governments.length ?? 1)) throw new Error("Fewer governments than the stored dataset");
   if (before && count(after) < count(before) * 0.98) throw new Error(`Ministerial tenures fell from ${count(before)} to ${count(after)}`);
   if (before && after.budget_laws.length < before.budget_laws.length) throw new Error("Fewer budget laws than the stored dataset");
+  for (const o of before?.outcomes ?? []) if ((after.outcomes.find((x) => x.id === o.id)?.values.length ?? 0) < o.values.length) throw new Error(`Fewer years of ${o.id} than the stored dataset`);
   if (after.governments.filter((g) => g.active).length !== 1) throw new Error("Expected exactly one government in office");
   for (const g of after.governments) if (g.days < 0 || !g.leaders.length) throw new Error(`Government ${g.number} has invalid dates or no leader`);
 }

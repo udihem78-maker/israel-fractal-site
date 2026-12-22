@@ -154,7 +154,7 @@ components:
         components: {$ref: "#/components/schemas/IndexComponents"}
     GovernmentIndicators:
       type: object
-      required: [ministers, women_ministers, deputy_ministers, ministries, handovers, handovers_per_ministry_year, budget_covered_days, budget_known_days, budget_execution_pct, budget_execution_years, questions, government_laws]
+      required: [ministers, women_ministers, deputy_ministers, ministries, handovers, handovers_per_ministry_year, budget_covered_days, budget_known_days, budget_execution_pct, budget_execution_years, questions, government_laws, outcomes]
       properties:
         ministers: {type: integer}
         women_ministers: {type: integer}
@@ -168,6 +168,29 @@ components:
         budget_execution_years: {type: array, items: {type: integer}}
         questions: {$ref: "#/components/schemas/QuestionStats"}
         government_laws: {type: integer}
+        outcomes: {$ref: "#/components/schemas/OutcomeAverages"}
+    OutcomeAverages:
+      type: object
+      description: Yearly percentages averaged over the days in office. They describe the period, not an effect of the government.
+      required: [gdp_per_capita_growth, unemployment, inflation]
+      properties:
+        gdp_per_capita_growth: {type: [number, "null"]}
+        unemployment: {type: [number, "null"]}
+        inflation: {type: [number, "null"]}
+    OutcomeSeries:
+      type: object
+      required: [id, code, kind, values]
+      properties:
+        id: {type: string, enum: [gdp_per_capita_growth, unemployment, inflation]}
+        code: {type: string}
+        kind: {type: string, enum: [rate, level]}
+        values: {type: array, items: {$ref: "#/components/schemas/OutcomeYear"}}
+    OutcomeYear:
+      type: object
+      required: [year, value]
+      properties:
+        year: {type: integer}
+        value: {type: number}
     GovernmentMinistry:
       type: object
       required: [id, category_id, name, heads, handovers, questions, execution_pct]
@@ -241,9 +264,11 @@ components:
         fiscal_start: {type: string}
         before: {type: [string, "null"]}
         date: {type: [string, "null"]}
+        outcome: {type: string}
+        years: {type: array, items: {type: integer}}
     GovernmentHistory:
       type: object
-      required: [schema_version, method, country, country_name, currency, sources, as_of, collected_at, source_digest, source_changed_on, governments, ministries, budget_laws, data_notes, changes]
+      required: [schema_version, method, country, country_name, currency, sources, as_of, collected_at, source_digest, source_changed_on, governments, ministries, budget_laws, outcomes, data_notes, changes]
       properties:
         schema_version: {type: integer, const: 1}
         method: {$ref: "#/components/schemas/HistoryMethod"}
@@ -258,6 +283,7 @@ components:
         governments: {type: array, items: {$ref: "#/components/schemas/HistoricalGovernment"}}
         ministries: {type: array, items: {$ref: "#/components/schemas/HistoricalMinistry"}}
         budget_laws: {type: array, items: {$ref: "#/components/schemas/BudgetLaw"}}
+        outcomes: {type: array, items: {$ref: "#/components/schemas/OutcomeSeries"}}
         data_notes: {type: array, items: {type: string}}
         changes: {type: array, items: {$ref: "#/components/schemas/HistoryChange"}}
     GovernmentDomain:

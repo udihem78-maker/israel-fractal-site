@@ -177,6 +177,15 @@ export const GetGovernmentHistoryResponse = zod.object({
           median_days: zod.number().nullable(),
         }),
         government_laws: zod.int(),
+        outcomes: zod
+          .object({
+            gdp_per_capita_growth: zod.number().nullable(),
+            unemployment: zod.number().nullable(),
+            inflation: zod.number().nullable(),
+          })
+          .describe(
+            "Yearly percentages averaged over the days in office. They describe the period, not an effect of the government.",
+          ),
       }),
       ministries: zod.array(
         zod.object({
@@ -244,6 +253,19 @@ export const GetGovernmentHistoryResponse = zod.object({
       status: zod.enum(["published", "never_passed", "unknown"]),
     }),
   ),
+  outcomes: zod.array(
+    zod.object({
+      id: zod.enum(["gdp_per_capita_growth", "unemployment", "inflation"]),
+      code: zod.string(),
+      kind: zod.enum(["rate", "level"]),
+      values: zod.array(
+        zod.object({
+          year: zod.int(),
+          value: zod.number(),
+        }),
+      ),
+    }),
+  ),
   data_notes: zod.array(zod.string()),
   changes: zod.array(
     zod.object({
@@ -255,6 +277,8 @@ export const GetGovernmentHistoryResponse = zod.object({
       fiscal_start: zod.string().optional(),
       before: zod.string().nullish(),
       date: zod.string().nullish(),
+      outcome: zod.string().optional(),
+      years: zod.array(zod.int()).optional(),
     }),
   ),
 });
