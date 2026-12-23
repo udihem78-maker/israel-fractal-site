@@ -55,7 +55,7 @@ app.use("/api", (_req, res) => {
 if (process.env.NODE_ENV === "production" && existsSync(webDirectory)) {
   app.use(express.static(fileURLToPath(webDirectory), { index: false }));
   const clientRoutes = [
-    "/", "/directory", "/bodies", "/domains", "/analysis", "/sources",
+    "/", "/directory", "/bodies", "/domains", "/governments", "/analysis", "/sources",
     "/account", "/sign-in", "/sign-in/*path", "/sign-up", "/sign-up/*path",
   ];
   app.get(clientRoutes, (_req, res) => {

@@ -5,6 +5,247 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface HistorySource {
+  id: string;
+  name: string;
+  url: string;
+  official: boolean;
+  covers: string;
+  /** Terms as stated by the publisher */
+  license: string;
+  /** @nullable */
+  license_url: string | null;
+}
+
+export interface HistoryMethod {
+  version: number;
+  full_term_days: number;
+  min_active_days: number;
+  answer_window_days: number;
+}
+
+export interface QuestionStats {
+  questions: number;
+  answered: number;
+  /** @nullable */
+  answered_in_window_pct: number | null;
+  /** @nullable */
+  median_days: number | null;
+}
+
+export interface LeaderTenure {
+  person_id: number;
+  name: string;
+  start: string;
+  /** @nullable */
+  end: string | null;
+}
+
+export interface HeadTenure {
+  person_id: number;
+  name: string;
+  title: string;
+  start: string;
+  /** @nullable */
+  end: string | null;
+}
+
+export interface IndexComponents {
+  tenure: number;
+  /** @nullable */
+  continuity: number | null;
+  /** @nullable */
+  budget: number | null;
+}
+
+/**
+ * @nullable
+ */
+export type ComparisonIndexWithheld =
+  (typeof ComparisonIndexWithheld)[keyof typeof ComparisonIndexWithheld] | null;
+
+export const ComparisonIndexWithheld = {
+  provisional: "provisional",
+  too_early: "too_early",
+  missing_data: "missing_data",
+} as const;
+
+export interface ComparisonIndex {
+  /** @nullable */
+  score: number | null;
+  /** @nullable */
+  withheld: ComparisonIndexWithheld;
+  components: IndexComponents;
+}
+
+/**
+ * Yearly percentages averaged over the days in office. They describe the period, not an effect of the government.
+ */
+export interface OutcomeAverages {
+  /** @nullable */
+  gdp_per_capita_growth: number | null;
+  /** @nullable */
+  unemployment: number | null;
+  /** @nullable */
+  inflation: number | null;
+}
+
+export interface GovernmentIndicators {
+  ministers: number;
+  women_ministers: number;
+  deputy_ministers: number;
+  ministries: number;
+  handovers: number;
+  /** @nullable */
+  handovers_per_ministry_year: number | null;
+  budget_covered_days: number;
+  budget_known_days: number;
+  /** @nullable */
+  budget_execution_pct: number | null;
+  budget_execution_years: number[];
+  questions: QuestionStats;
+  government_laws: number;
+  outcomes: OutcomeAverages;
+}
+
+export type OutcomeSeriesId =
+  (typeof OutcomeSeriesId)[keyof typeof OutcomeSeriesId];
+
+export const OutcomeSeriesId = {
+  gdp_per_capita_growth: "gdp_per_capita_growth",
+  unemployment: "unemployment",
+  inflation: "inflation",
+} as const;
+
+export type OutcomeSeriesKind =
+  (typeof OutcomeSeriesKind)[keyof typeof OutcomeSeriesKind];
+
+export const OutcomeSeriesKind = {
+  rate: "rate",
+  level: "level",
+} as const;
+
+export interface OutcomeYear {
+  year: number;
+  value: number;
+}
+
+export interface OutcomeSeries {
+  id: OutcomeSeriesId;
+  code: string;
+  kind: OutcomeSeriesKind;
+  values: OutcomeYear[];
+}
+
+export interface GovernmentMinistry {
+  id: number;
+  category_id: number;
+  name: string;
+  heads: HeadTenure[];
+  handovers: number;
+  questions: QuestionStats;
+  /** @nullable */
+  execution_pct: number | null;
+}
+
+export interface HistoricalGovernment {
+  number: number;
+  start: string;
+  /** @nullable */
+  end: string | null;
+  active: boolean;
+  provisional: boolean;
+  days: number;
+  leaders: LeaderTenure[];
+  index: ComparisonIndex;
+  indicators: GovernmentIndicators;
+  ministries: GovernmentMinistry[];
+}
+
+export interface MinistryBudgetYear {
+  year: number;
+  code: string;
+  title: string;
+  /** @nullable */
+  allocated: number | null;
+  /** @nullable */
+  revised: number | null;
+  /** @nullable */
+  executed: number | null;
+  /** @nullable */
+  share_of_state_pct: number | null;
+}
+
+export interface HistoricalMinistry {
+  category_id: number;
+  name: string;
+  first: string;
+  active: boolean;
+  governments: number[];
+  years: number;
+  heads: number;
+  handovers: number;
+  /** @nullable */
+  continuity: number | null;
+  /** @nullable */
+  median_head_days: number | null;
+  questions: QuestionStats;
+  budget: MinistryBudgetYear[];
+}
+
+export type BudgetLawStatus =
+  (typeof BudgetLawStatus)[keyof typeof BudgetLawStatus];
+
+export const BudgetLawStatus = {
+  published: "published",
+  never_passed: "never_passed",
+  unknown: "unknown",
+} as const;
+
+export interface BudgetLaw {
+  fiscal_start: string;
+  fiscal_end: string;
+  /** @nullable */
+  published: string | null;
+  /** @nullable */
+  source: string | null;
+  status: BudgetLawStatus;
+}
+
+export interface HistoryChange {
+  detected_on: string;
+  type: string;
+  government?: number;
+  ministry?: string;
+  person?: string;
+  fiscal_start?: string;
+  /** @nullable */
+  before?: string | null;
+  /** @nullable */
+  date?: string | null;
+  outcome?: string;
+  years?: number[];
+}
+
+export interface GovernmentHistory {
+  schema_version: 1;
+  method: HistoryMethod;
+  country: string;
+  country_name: string;
+  currency: string;
+  sources: HistorySource[];
+  as_of: string;
+  collected_at: string;
+  source_digest: string;
+  source_changed_on: string;
+  governments: HistoricalGovernment[];
+  ministries: HistoricalMinistry[];
+  budget_laws: BudgetLaw[];
+  outcomes: OutcomeSeries[];
+  data_notes: string[];
+  changes: HistoryChange[];
+}
+
 export type GovernmentDomainCoverage =
   (typeof GovernmentDomainCoverage)[keyof typeof GovernmentDomainCoverage];
 

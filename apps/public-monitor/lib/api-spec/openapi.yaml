@@ -25,6 +25,20 @@ paths:
                 $ref: "#/components/schemas/GovernmentDomains"
         "503":
           description: Stored activity unavailable
+  /public-monitor/governments:
+    get:
+      operationId: getGovernmentHistory
+      tags: [monitor]
+      summary: Read all governments, ministries and the comparison index; never collects upstream
+      responses:
+        "200":
+          description: Dated dataset; an indicator without source data is null, never zero
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernmentHistory"
+        "503":
+          description: Stored dataset missing or invalid
   /public-monitor/bodies:
     get:
       operationId: getPublicBodies
@@ -82,6 +96,198 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    HistorySource:
+      type: object
+      required: [id, name, url, official, covers, license, license_url]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        url: {type: string}
+        official: {type: boolean}
+        covers: {type: string}
+        license: {type: string, description: Terms as stated by the publisher, or a statement that none were found.}
+        license_url: {type: [string, "null"]}
+    HistoryMethod:
+      type: object
+      required: [version, full_term_days, min_active_days, answer_window_days]
+      properties:
+        version: {type: integer}
+        full_term_days: {type: integer}
+        min_active_days: {type: integer}
+        answer_window_days: {type: integer}
+    QuestionStats:
+      type: object
+      required: [questions, answered, answered_in_window_pct, median_days]
+      properties:
+        questions: {type: integer}
+        answered: {type: integer}
+        answered_in_window_pct: {type: [number, "null"]}
+        median_days: {type: [number, "null"]}
+    LeaderTenure:
+      type: object
+      required: [person_id, name, start, end]
+      properties:
+        person_id: {type: integer}
+        name: {type: string}
+        start: {type: string}
+        end: {type: [string, "null"]}
+    HeadTenure:
+      type: object
+      required: [person_id, name, title, start, end]
+      properties:
+        person_id: {type: integer}
+        name: {type: string}
+        title: {type: string}
+        start: {type: string}
+        end: {type: [string, "null"]}
+    IndexComponents:
+      type: object
+      required: [tenure, continuity, budget]
+      properties:
+        tenure: {type: number}
+        continuity: {type: [number, "null"]}
+        budget: {type: [number, "null"]}
+    ComparisonIndex:
+      type: object
+      required: [score, withheld, components]
+      properties:
+        score: {type: [number, "null"]}
+        withheld: {type: [string, "null"], enum: [provisional, too_early, missing_data, null]}
+        components: {$ref: "#/components/schemas/IndexComponents"}
+    GovernmentIndicators:
+      type: object
+      required: [ministers, women_ministers, deputy_ministers, ministries, handovers, handovers_per_ministry_year, budget_covered_days, budget_known_days, budget_execution_pct, budget_execution_years, questions, government_laws, outcomes]
+      properties:
+        ministers: {type: integer}
+        women_ministers: {type: integer}
+        deputy_ministers: {type: integer}
+        ministries: {type: integer}
+        handovers: {type: integer}
+        handovers_per_ministry_year: {type: [number, "null"]}
+        budget_covered_days: {type: integer}
+        budget_known_days: {type: integer}
+        budget_execution_pct: {type: [number, "null"]}
+        budget_execution_years: {type: array, items: {type: integer}}
+        questions: {$ref: "#/components/schemas/QuestionStats"}
+        government_laws: {type: integer}
+        outcomes: {$ref: "#/components/schemas/OutcomeAverages"}
+    OutcomeAverages:
+      type: object
+      description: Yearly percentages averaged over the days in office. They describe the period, not an effect of the government.
+      required: [gdp_per_capita_growth, unemployment, inflation]
+      properties:
+        gdp_per_capita_growth: {type: [number, "null"]}
+        unemployment: {type: [number, "null"]}
+        inflation: {type: [number, "null"]}
+    OutcomeSeries:
+      type: object
+      required: [id, code, kind, values]
+      properties:
+        id: {type: string, enum: [gdp_per_capita_growth, unemployment, inflation]}
+        code: {type: string}
+        kind: {type: string, enum: [rate, level]}
+        values: {type: array, items: {$ref: "#/components/schemas/OutcomeYear"}}
+    OutcomeYear:
+      type: object
+      required: [year, value]
+      properties:
+        year: {type: integer}
+        value: {type: number}
+    GovernmentMinistry:
+      type: object
+      required: [id, category_id, name, heads, handovers, questions, execution_pct]
+      properties:
+        id: {type: integer}
+        category_id: {type: integer}
+        name: {type: string}
+        heads: {type: array, items: {$ref: "#/components/schemas/HeadTenure"}}
+        handovers: {type: integer}
+        questions: {$ref: "#/components/schemas/QuestionStats"}
+        execution_pct: {type: [number, "null"]}
+    HistoricalGovernment:
+      type: object
+      required: [number, start, end, active, provisional, days, leaders, index, indicators, ministries]
+      properties:
+        number: {type: integer}
+        start: {type: string}
+        end: {type: [string, "null"]}
+        active: {type: boolean}
+        provisional: {type: boolean}
+        days: {type: integer}
+        leaders: {type: array, items: {$ref: "#/components/schemas/LeaderTenure"}}
+        index: {$ref: "#/components/schemas/ComparisonIndex"}
+        indicators: {$ref: "#/components/schemas/GovernmentIndicators"}
+        ministries: {type: array, items: {$ref: "#/components/schemas/GovernmentMinistry"}}
+    MinistryBudgetYear:
+      type: object
+      required: [year, code, title, allocated, revised, executed, share_of_state_pct]
+      properties:
+        year: {type: integer}
+        code: {type: string}
+        title: {type: string}
+        allocated: {type: [number, "null"]}
+        revised: {type: [number, "null"]}
+        executed: {type: [number, "null"]}
+        share_of_state_pct: {type: [number, "null"]}
+    HistoricalMinistry:
+      type: object
+      required: [category_id, name, first, active, governments, years, heads, handovers, continuity, median_head_days, questions, budget]
+      properties:
+        category_id: {type: integer}
+        name: {type: string}
+        first: {type: string}
+        active: {type: boolean}
+        governments: {type: array, items: {type: integer}}
+        years: {type: number}
+        heads: {type: integer}
+        handovers: {type: integer}
+        continuity: {type: [number, "null"]}
+        median_head_days: {type: [number, "null"]}
+        questions: {$ref: "#/components/schemas/QuestionStats"}
+        budget: {type: array, items: {$ref: "#/components/schemas/MinistryBudgetYear"}}
+    BudgetLaw:
+      type: object
+      required: [fiscal_start, fiscal_end, published, source, status]
+      properties:
+        fiscal_start: {type: string}
+        fiscal_end: {type: string}
+        published: {type: [string, "null"]}
+        source: {type: [string, "null"]}
+        status: {type: string, enum: [published, never_passed, unknown]}
+    HistoryChange:
+      type: object
+      required: [detected_on, type]
+      properties:
+        detected_on: {type: string}
+        type: {type: string}
+        government: {type: integer}
+        ministry: {type: string}
+        person: {type: string}
+        fiscal_start: {type: string}
+        before: {type: [string, "null"]}
+        date: {type: [string, "null"]}
+        outcome: {type: string}
+        years: {type: array, items: {type: integer}}
+    GovernmentHistory:
+      type: object
+      required: [schema_version, method, country, country_name, currency, sources, as_of, collected_at, source_digest, source_changed_on, governments, ministries, budget_laws, outcomes, data_notes, changes]
+      properties:
+        schema_version: {type: integer, const: 1}
+        method: {$ref: "#/components/schemas/HistoryMethod"}
+        country: {type: string}
+        country_name: {type: string}
+        currency: {type: string}
+        sources: {type: array, items: {$ref: "#/components/schemas/HistorySource"}}
+        as_of: {type: string}
+        collected_at: {type: string}
+        source_digest: {type: string}
+        source_changed_on: {type: string}
+        governments: {type: array, items: {$ref: "#/components/schemas/HistoricalGovernment"}}
+        ministries: {type: array, items: {$ref: "#/components/schemas/HistoricalMinistry"}}
+        budget_laws: {type: array, items: {$ref: "#/components/schemas/BudgetLaw"}}
+        outcomes: {type: array, items: {$ref: "#/components/schemas/OutcomeSeries"}}
+        data_notes: {type: array, items: {type: string}}
+        changes: {type: array, items: {$ref: "#/components/schemas/HistoryChange"}}
     GovernmentDomain:
       type: object
       required: [id, name, ministry_ids, source_keys, coverage, note]
