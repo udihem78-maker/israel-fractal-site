@@ -2,15 +2,15 @@ import type { GovernmentDomains, GovernmentDomainCoverage, GovernmentObservation
 import { heCollator } from "./snapshot";
 
 export const COVERAGE: Record<GovernmentDomainCoverage, { label: string; desc: string; cls: string }> = {
-  activity_connected: { label: "מחובר לפעילות", desc: "קיים מקור פעילות מתוארך שנאסף בהצלחה.", cls: "border-emerald-300 bg-emerald-50 text-emerald-900" },
-  directory_only: { label: "מדריך בלבד", desc: "רק רישום בקטלוג הממשלתי; אין נתוני פעילות.", cls: "border-sky-300 bg-sky-50 text-sky-900" },
-  historical: { label: "היסטורי", desc: "יש נתונים מתוארכים ממסמך עבר בלבד; אינם מצב נוכחי.", cls: "border-amber-300 bg-amber-50 text-amber-950" },
-  blocked: { label: "חסום", desc: "המקור קיים אך האיסוף נכשל או נחסם.", cls: "border-red-300 bg-red-50 text-red-900" },
-  not_connected: { label: "לא מחובר", desc: "לא חובר מקור כלשהו לתחום זה.", cls: "border-slate-300 bg-slate-100 text-slate-800" },
+  activity_connected: { label: "מחובר לפעילות", desc: "קיים מקור פעילות מתוארך שנאסף בהצלחה.", cls: "border-olive bg-olive/10 text-olive" },
+  directory_only: { label: "מדריך בלבד", desc: "רק רישום בקטלוג הממשלתי; אין נתוני פעילות.", cls: "border-rule bg-background text-foreground" },
+  historical: { label: "היסטורי", desc: "יש נתונים מתוארכים ממסמך עבר בלבד; אינם מצב נוכחי.", cls: "border-signal/50 bg-signal/5 text-foreground" },
+  blocked: { label: "חסום", desc: "המקור קיים אך האיסוף נכשל או נחסם.", cls: "border-signal bg-signal/10 text-signal" },
+  not_connected: { label: "לא מחובר", desc: "לא חובר מקור כלשהו לתחום זה.", cls: "border-rule bg-panel text-foreground" },
 };
 
 export function coverageInfo(c: string | null | undefined) {
-  return (c && c in COVERAGE ? COVERAGE[c as GovernmentDomainCoverage] : null) ?? { label: "כיסוי לא ידוע", desc: "ערך כיסוי שאינו מוכר.", cls: "border-slate-300 bg-slate-100 text-slate-800" };
+  return (c && c in COVERAGE ? COVERAGE[c as GovernmentDomainCoverage] : null) ?? { label: "כיסוי לא ידוע", desc: "ערך כיסוי שאינו מוכר.", cls: "border-rule bg-panel text-foreground" };
 }
 
 export function coverageCounts(d: GovernmentDomains | undefined) {

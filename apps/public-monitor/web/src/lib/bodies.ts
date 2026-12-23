@@ -29,12 +29,12 @@ export function sourceState(s: BodySource): SourceState {
 }
 
 export const STATE_LABELS: Record<SourceState, { label: string; cls: string }> = {
-  running: { label: "איסוף מתבצע כעת", cls: "border-primary/30 bg-secondary text-primary" },
+  running: { label: "איסוף מתבצע כעת", cls: "border-ink bg-background text-foreground" },
   initial: { label: "טרם נאסף", cls: "border-border bg-muted text-muted-foreground" },
   error: { label: "לא זמין — האיסוף נכשל", cls: "border-destructive/40 bg-destructive/10 text-destructive" },
-  partial: { label: "מוצג עותק קודם; העדכון האחרון נכשל", cls: "border-amber-400 bg-amber-50 text-amber-950" },
-  empty: { label: "נאסף, ללא רשומות תקינות", cls: "border-amber-400 bg-amber-50 text-amber-950" },
-  ok: { label: "נאסף", cls: "border-emerald-300 bg-emerald-50 text-emerald-900" },
+  partial: { label: "מוצג עותק קודם; העדכון האחרון נכשל", cls: "border-signal/50 bg-signal/5 text-foreground" },
+  empty: { label: "נאסף, ללא רשומות תקינות", cls: "border-signal/50 bg-signal/5 text-foreground" },
+  ok: { label: "נאסף", cls: "border-olive bg-olive/10 text-olive" },
 };
 
 export function filterBodies(d: BodyDirectory | undefined, q: string, kind: string): PublicBody[] {

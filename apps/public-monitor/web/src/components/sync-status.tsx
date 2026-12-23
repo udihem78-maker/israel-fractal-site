@@ -13,8 +13,8 @@ export function SyncStatus() {
   }, [success, qc]);
   const s = query.data;
   return (
-    <section aria-labelledby="sync-title" className="space-y-3 rounded-xl border border-primary/25 bg-card p-5" data-testid="sync-status">
-      <h2 id="sync-title" className="text-xl font-bold">עדכון מהמקורות</h2>
+    <section aria-labelledby="sync-title" className="space-y-3" data-testid="sync-status">
+      <h2 id="sync-title" className="section-title">עדכון מהמקורות</h2>
       {query.isError ? <p role="alert">לא ניתן לברר כרגע את מצב האיסוף. אין להסיק שהנתונים מעודכנים.</p> :
         !s ? <p role="status">בודק את מצב העדכון…</p> : <>
           <p role="status" className="font-medium">
@@ -22,13 +22,13 @@ export function SyncStatus() {
               s.last_error ? "העדכון האחרון לא הושלם — העותק התקין האחרון נשמר." :
               s.last_success ? "המשיכה האחרונה הושלמה ועברה בדיקות תקינות." : "טרם הושלם איסוף ישיר; מוצג העותק המקורי."}
           </p>
-          <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+          <dl className="grid gap-x-4 gap-y-2 text-sm grid-cols-[auto_1fr]">
             <dt className="text-muted-foreground">תזמון</dt><dd>{s.enabled ? `אחת ל־${s.interval_hours} שעות, כל עוד השרת פועל` : "אינו פעיל"}</dd>
             <dt className="text-muted-foreground">ניסיון אחרון</dt><dd><D v={s.last_attempt} time fallback="טרם בוצע" /></dd>
             <dt className="text-muted-foreground">הצלחה אחרונה</dt><dd><D v={s.last_success} time fallback="טרם נרשמה" /></dd>
             <dt className="text-muted-foreground">ניסיון הבא</dt><dd>{s.running ? "ייקבע בסיום האיסוף" : <D v={s.next_attempt} time fallback="בהפעלת השרת" />}</dd>
           </dl>
-          {s.last_error && <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-950">{s.last_error}</p>}
+          {s.last_error && <p className="bg-signal/5 p-3 text-sm text-foreground">{s.last_error}</p>}
           <p className="text-sm text-muted-foreground">
             קבצים ציבוריים מכנסת פתוחה: אנשים, שיוכי תפקידים, סוגי תפקידים, משרדים, תצפיות ועדות ורישומי הצבעות היסטוריים.
             בכשל, ניסיון נוסף אחרי כשעה. עד 90 ימי איסוף נשמרים, רשומה אחת לכל יום איסוף ב־UTC.

@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { ExternalLink } from "lucide-react";
 import { SnapshotGate } from "@/components/gate";
 import { D, Note, PageHeader } from "@/components/shell";
 import { coverageLabels, coverageStatus, nf, safeUrl, sourceLabels } from "@/lib/snapshot";
@@ -9,8 +8,8 @@ import { SyncStatus } from "@/components/sync-status";
 function L({ href, children, testid }: { href: string | null; children: React.ReactNode; testid: string }) {
   if (!href) return <span className="text-muted-foreground">קישור אינו זמין</span>;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" data-testid={testid} className="inline-flex items-center gap-1 break-all font-medium text-primary hover:underline">
-      {children}<ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="sr-only">(נפתח בלשונית חדשה)</span>
+    <a href={href} target="_blank" rel="noopener noreferrer" data-testid={testid} className="break-all text-link">
+      {children}<span aria-hidden> ↗</span><span className="sr-only">(נפתח בלשונית חדשה)</span>
     </a>
   );
 }
@@ -25,17 +24,17 @@ export default function Sources() {
           <>
             <PageHeader eyebrow="שקיפות" title="מקורות ומתודולוגיה">
               כל מספר נגזר מהאיסוף התקין האחרון. כאן מפורט מאין הגיע, מתי, כיצד הוא מתעדכן ומה חסר בו.{" "}
-              <Link href="/bodies" className="font-semibold text-primary underline" data-testid="link-sources-bodies">מקורות מדריך הגופים</Link>{" · "}
-              <Link href="/domains" className="font-semibold text-primary underline" data-testid="link-sources-domains">כיסוי תחומי הממשלה ומקור הפעילות</Link>
+              <Link href="/bodies" className="text-link" data-testid="link-sources-bodies">מקורות מדריך הגופים</Link>{" · "}
+              <Link href="/domains" className="text-link" data-testid="link-sources-domains">כיסוי תחומי הממשלה ומקור הפעילות</Link>
             </PageHeader>
             <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
               <SyncStatus />
               <section aria-labelledby="h-files" className="space-y-3">
-                <h2 id="h-files" className="text-xl font-bold">קבצי מקור</h2>
+                <h2 id="h-files" className="section-title">קבצי מקור</h2>
                 <p className="text-sm text-muted-foreground">אזהרות העדכניות לכל קובץ מופיעות למעלה. Last-Modified הוא תאריך שינוי הקובץ כפי שדווח בשרת, ולא תאריך הפעילות שבתוכו.</p>
-                <ul className="grid gap-3 md:grid-cols-2">
+                <ul className="grid gap-x-10 md:grid-cols-2">
                   {Object.entries(s.sources ?? {}).map(([k, src]) => (
-                    <li key={k} className="space-y-2 rounded-xl border bg-card p-4 text-sm">
+                    <li key={k} className="space-y-2 border-b border-rule py-4 text-sm">
                       <h3 className="font-bold">{sourceLabels[k] ?? k}</h3>
                       <L href={safeUrl(src.url)} testid={`link-source-${k}`}><bdi>{src.url}</bdi></L>
                       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -48,8 +47,8 @@ export default function Sources() {
                 </ul>
               </section>
 
-              <section aria-labelledby="h-repo" className="space-y-3 rounded-xl border bg-card p-5 text-sm">
-                <h2 id="h-repo" className="text-xl font-bold">מקור העותק וייחוס</h2>
+              <section aria-labelledby="h-repo" className="space-y-3 text-sm">
+                <h2 id="h-repo" className="section-title">מקור העותק וייחוס</h2>
                 <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr]">
                   <dt className="text-muted-foreground">מקור הנתונים המוצגים</dt><dd>{s.dataset_origin === "direct_collection" ? "איסוף ישיר של קובצי כנסת פתוחה — לא מתוך המאגר המקורי" : "עותק מוצמד מהמאגר המקורי; טרם הוחלף באיסוף ישיר"}</dd>
                   <dt className="text-muted-foreground">מאגר</dt><dd><L href={repo} testid="link-repo"><bdi>{s.repository}</bdi></L></dd>
@@ -62,8 +61,8 @@ export default function Sources() {
                 </dl>
               </section>
 
-              <section aria-labelledby="h-method" className="space-y-3 rounded-xl border bg-card p-5">
-                <h2 id="h-method" className="text-xl font-bold">מתודולוגיה ומעמד המקור</h2>
+              <section aria-labelledby="h-method" className="space-y-3">
+                <h2 id="h-method" className="section-title">מתודולוגיה ומעמד המקור</h2>
                 <ul className="list-disc space-y-2 ps-5 text-sm">
                   <li><strong>מקור משני:</strong> הנתונים הם עותק של Open Knesset (כנסת פתוחה), לא שליפה ישירה מאתר הכנסת הרשמי. מצב הרשימה: <bdi className="hash">{s.roster_status}</bdi>.</li>
                   <li><strong>מקור ראשי:</strong> בבדיקה ב־30.10.2026 ממשק הכנסת הפנה לדף חסימה גאוגרפית (HTML, לא נתוני OData). לא התאפשר אימות רשומות ההצבעה מול המקור הראשי.</li>
@@ -78,12 +77,12 @@ export default function Sources() {
 
               <section aria-labelledby="h-cov" className="space-y-3">
                 <VotingCoverage snap={s} />
-                <h2 id="h-cov" className="text-xl font-bold">מה אינו מחובר</h2>
+                <h2 id="h-cov" className="section-title">מה אינו מחובר</h2>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {Object.entries(s.coverage ?? {}).map(([k, v]) => (
-                    <li key={k} className="flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 text-sm">
+                    <li key={k} className="flex items-center justify-between gap-3 border-t border-rule py-3 text-sm">
                       <span className="font-medium">{coverageLabels[k] ?? k}</span>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{coverageStatus[v] ?? v}</span>
+                      <span className="bg-signal/5 px-2 py-0.5 text-xs font-semibold text-signal">{coverageStatus[v] ?? v}</span>
                     </li>
                   ))}
                 </ul>

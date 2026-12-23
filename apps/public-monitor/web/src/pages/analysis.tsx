@@ -3,13 +3,13 @@ import { SnapshotGate } from "@/components/gate";
 import { D, Note, PageHeader } from "@/components/shell";
 import { meetingBins, meetingWindows, nf, summarize } from "@/lib/snapshot";
 
-const BLUE = "#1F74AD";
-const tick = { fontSize: 13, fill: "#3d4a63" };
+const SERIES = "var(--signal)";
+const tick = { fontSize: 15, fill: "var(--text-muted)" };
 
 function Tip({ active, payload, label, unit }: { active?: boolean; payload?: { value: number }[]; label?: string; unit: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div dir="rtl" className="rounded-md border bg-card px-3 py-2 text-[13px]">
+    <div dir="rtl" className="border bg-card px-3 py-2 text-sm">
       <div className="font-semibold">{label}</div>
       <div>{nf.format(payload[0].value)} {unit}</div>
     </div>
@@ -18,8 +18,8 @@ function Tip({ active, payload, label, unit }: { active?: boolean; payload?: { v
 
 function Card({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="space-y-4 rounded-xl border bg-card p-5 md:p-6">
-      <h2 id={id} className="text-xl font-bold">{title}</h2>
+    <section aria-labelledby={id} className="space-y-4">
+      <h2 id={id} className="section-title">{title}</h2>
       {children}
     </section>
   );
@@ -52,21 +52,21 @@ export default function Analysis() {
                 <div dir="ltr" className="h-[260px]" aria-hidden>
                   <ResponsiveContainer width="100%" height="100%" debounce={0}>
                     <BarChart data={coverage} layout="vertical" margin={{ left: 8, right: 16 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e1e7f0" horizontal={false} />
+                      <CartesianGrid stroke="var(--rule)" horizontal={false} />
                       <XAxis type="number" domain={[0, "auto"]} allowDecimals={false} reversed tick={tick} />
-                      <YAxis type="category" dataKey="label" orientation="right" width={120} tick={tick} />
+                      <YAxis type="category" dataKey="label" orientation="right" width={140} tick={tick} />
                       <Tooltip content={<Tip unit="אנשים" />} cursor={false} isAnimationActive={false} />
-                      <Bar dataKey="value" fill={BLUE} isAnimationActive={false} radius={[3, 0, 0, 3]}>
-                        <LabelList dataKey="value" position="inside" style={{ fontSize: 13, fill: "#fff", direction: "ltr" }} />
+                      <Bar dataKey="value" fill={SERIES} isAnimationActive={false}>
+                        <LabelList dataKey="value" position="inside" style={{ fontSize: 15, fill: "var(--bg)", direction: "ltr" }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
                 <details className="text-sm">
-                  <summary className="cursor-pointer font-medium text-primary">טבלת הנתונים של התרשים</summary>
-                  <table className="mt-2 w-full max-w-md border text-sm">
+                  <summary className="cursor-pointer text-link">טבלת הנתונים של התרשים</summary>
+                  <table className="mt-2 w-full max-w-md text-sm">
                     <caption className="sr-only">כיסוי תפקידים (קטגוריות חופפות)</caption>
-                    <thead className="bg-muted/60"><tr><th scope="col" className="p-2 text-right">קטגוריה</th><th scope="col" className="p-2 text-right">אנשים</th></tr></thead>
+                    <thead><tr><th scope="col" className="p-2 text-right">קטגוריה</th><th scope="col" className="p-2 text-right">אנשים</th></tr></thead>
                     <tbody>{coverage.map((c) => <tr key={c.label} className="border-t"><td className="p-2">{c.label}</td><td className="p-2">{nf.format(c.value)}</td></tr>)}</tbody>
                   </table>
                 </details>
@@ -85,21 +85,21 @@ export default function Analysis() {
                 <div dir="ltr" className="h-[280px]" aria-hidden>
                   <ResponsiveContainer width="100%" height="100%" debounce={0}>
                     <BarChart data={bins} margin={{ top: 20, left: 0, right: 8 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e1e7f0" vertical={false} />
-                      <XAxis dataKey="label" tick={tick} interval={0} />
-                      <YAxis domain={[0, "auto"]} allowDecimals={false} tick={tick} width={36} />
+                      <CartesianGrid stroke="var(--rule)" vertical={false} />
+                      <XAxis dataKey="label" tick={tick} interval={0} tickFormatter={(label: string) => label.split(" / ")[0]} />
+                      <YAxis domain={[0, "auto"]} allowDecimals={false} tick={tick} width={44} />
                       <Tooltip content={<Tip unit="אנשים" />} cursor={false} isAnimationActive={false} />
-                      <Bar dataKey="count" fill={BLUE} isAnimationActive={false} radius={[3, 3, 0, 0]}>
-                        <LabelList dataKey="count" position="top" style={{ fontSize: 13, fill: "#1b2540" }} />
+                      <Bar dataKey="count" fill={SERIES} isAnimationActive={false}>
+                        <LabelList dataKey="count" position="top" style={{ fontSize: 15, fill: "var(--text)" }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
                 <details className="text-sm">
-                  <summary className="cursor-pointer font-medium text-primary">טבלת הנתונים של התרשים</summary>
-                  <table className="mt-2 w-full max-w-md border text-sm">
+                  <summary className="cursor-pointer text-link">טבלת הנתונים של התרשים</summary>
+                  <table className="mt-2 w-full max-w-md text-sm">
                     <caption className="sr-only">התפלגות ישיבות ועדה מתועדות</caption>
-                    <thead className="bg-muted/60"><tr><th scope="col" className="p-2 text-right">טווח ישיבות</th><th scope="col" className="p-2 text-right">אנשים</th></tr></thead>
+                    <thead><tr><th scope="col" className="p-2 text-right">טווח ישיבות</th><th scope="col" className="p-2 text-right">אנשים</th></tr></thead>
                     <tbody>{bins.map((b) => <tr key={b.key} className="border-t"><td className="p-2">{b.label}</td><td className="p-2">{nf.format(b.count)}</td></tr>)}</tbody>
                   </table>
                 </details>
@@ -114,10 +114,10 @@ export default function Analysis() {
                 {hist.length === 0 ? (
                   <p className="text-sm text-muted-foreground">אין רשומות היסטוריה בעותק.</p>
                 ) : (
-                  <div className="overflow-x-auto rounded-lg border">
+                  <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <caption className="sr-only">תצפיות איסוף מתוארכות</caption>
-                      <thead className="bg-muted/60 text-right">
+                      <thead>
                         <tr>
                           <th scope="col" className="p-2">תאריך</th><th scope="col" className="p-2">נאסף</th>
                           <th scope="col" className="p-2">סוף פעילות במקור</th><th scope="col" className="p-2">חברי כנסת</th><th scope="col" className="p-2">משרדים</th>

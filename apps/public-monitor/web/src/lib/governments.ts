@@ -13,6 +13,8 @@ export const WITHHELD: Record<NonNullable<ComparisonIndex["withheld"]>, string> 
   missing_data: "חסר נתון",
 };
 
+export const period = (g: HistoricalGovernment) => `${fmtDate(g.start)} עד ${g.end ? fmtDate(g.end) : "היום"}`;
+
 export function duration(days: number): string {
   if (days < 60) return `${nf.format(days)} ימים`;
   const months = Math.round(days / 30.44);
@@ -38,22 +40,30 @@ export const OUTCOME_NAMES: Record<string, string> = {
 };
 
 const pct = (v: number | null) => (v === null ? null : `${nf.format(v)}%`);
-export const COMPARISON_ROWS: { label: string; note?: string; value: (g: HistoricalGovernment) => string | null }[] = [
-  { label: "ראש הממשלה", value: leaderNames },
-  { label: "תקופה", value: (g) => `${fmtDate(g.start)} עד ${g.end ? fmtDate(g.end) : "היום"}` },
-  { label: "משך כהונה", value: (g) => duration(g.days) },
-  { label: "ימי כהונה עם תקציב שנתי מאושר", value: (g) => (g.indicators.budget_known_days ? `${nf.format(g.indicators.budget_covered_days)} מתוך ${nf.format(g.indicators.budget_known_days)}` : null) },
-  { label: "חילופי שרים בראש משרדים", value: (g) => nf.format(g.indicators.handovers) },
-  { label: "שרים", note: "אנשים שונים לאורך הכהונה, כולל שרים בלי תיק", value: (g) => nf.format(g.indicators.ministers) },
-  { label: "נשים בין השרים", value: (g) => nf.format(g.indicators.women_ministers) },
-  { label: "סגני שרים", value: (g) => nf.format(g.indicators.deputy_ministers) },
-  { label: "משרדים עם שר", value: (g) => nf.format(g.indicators.ministries) },
-  { label: "ביצוע התקציב", note: "ביצוע מתוך התקציב המעודכן, משנת 1997", value: (g) => pct(g.indicators.budget_execution_pct) },
-  { label: "שאילתות שנענו בתוך 60 יום", note: "שאילתות רגילות, משנת 2013", value: (g) => pct(g.indicators.questions.answered_in_window_pct) },
-  { label: "חוקים ממשלתיים שפורסמו", note: "כמות, לא איכות", value: (g) => nf.format(g.indicators.government_laws) },
-  { label: "צמיחת התוצר לנפש בתקופה", note: "ממוצע שנתי, משנת 1961", value: (g) => pct(g.indicators.outcomes.gdp_per_capita_growth) },
-  { label: "אבטלה בתקופה", note: "ממוצע שנתי, משנת 1969", value: (g) => pct(g.indicators.outcomes.unemployment) },
-  { label: "אינפלציה בתקופה", note: "ממוצע שנתי, משנת 1960", value: (g) => pct(g.indicators.outcomes.inflation) },
+type ComparisonRow = { label: string; note?: string; text?: boolean; value: (g: HistoricalGovernment) => string | null };
+/** Rows by subject. Rows marked `text` hold words; the rest are figures and are set as such. */
+export const COMPARISON_GROUPS: { title: string; rows: ComparisonRow[] }[] = [
+  { title: "יציבות ורציפות", rows: [
+    { label: "משך כהונה", text: true, value: (g) => duration(g.days) },
+    { label: "חילופי שרים בראש משרדים", value: (g) => nf.format(g.indicators.handovers) },
+    { label: "ימי כהונה עם תקציב שנתי מאושר", text: true, value: (g) => (g.indicators.budget_known_days ? `${nf.format(g.indicators.budget_covered_days)} מתוך ${nf.format(g.indicators.budget_known_days)}` : null) },
+  ] },
+  { title: "הרכב הממשלה", rows: [
+    { label: "שרים", note: "אנשים שונים לאורך הכהונה, כולל שרים בלי תיק", value: (g) => nf.format(g.indicators.ministers) },
+    { label: "נשים בין השרים", value: (g) => nf.format(g.indicators.women_ministers) },
+    { label: "סגני שרים", value: (g) => nf.format(g.indicators.deputy_ministers) },
+    { label: "משרדים עם שר", value: (g) => nf.format(g.indicators.ministries) },
+  ] },
+  { title: "תקציב ועבודה מול הכנסת", rows: [
+    { label: "ביצוע התקציב", note: "ביצוע מתוך התקציב המעודכן, משנת 1997", value: (g) => pct(g.indicators.budget_execution_pct) },
+    { label: "שאילתות שנענו בתוך 60 יום", note: "שאילתות רגילות, משנת 2013", value: (g) => pct(g.indicators.questions.answered_in_window_pct) },
+    { label: "חוקים ממשלתיים שפורסמו", note: "כמות, לא איכות", value: (g) => nf.format(g.indicators.government_laws) },
+  ] },
+  { title: "הכלכלה בתקופת הכהונה", rows: [
+    { label: "צמיחת התוצר לנפש בתקופה", note: "ממוצע שנתי, משנת 1961", value: (g) => pct(g.indicators.outcomes.gdp_per_capita_growth) },
+    { label: "אבטלה בתקופה", note: "ממוצע שנתי, משנת 1969", value: (g) => pct(g.indicators.outcomes.unemployment) },
+    { label: "אינפלציה בתקופה", note: "ממוצע שנתי, משנת 1960", value: (g) => pct(g.indicators.outcomes.inflation) },
+  ] },
 ];
 
 export function describeChange(c: HistoryChange): string {

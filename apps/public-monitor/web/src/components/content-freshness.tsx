@@ -4,7 +4,7 @@ import { D } from "./shell";
 
 function Signal({ signal, activity }: { signal: FreshnessSignal; activity: boolean }) {
   const label = activity ? "פעילות" : "שינוי קובץ HTTP";
-  return <p className={signal.status === "stale" ? "font-medium text-amber-950" : ""}>
+  return <p className={signal.status === "stale" ? "font-medium text-foreground" : ""}>
     {label}: {signal.status === "unknown"
       ? "לא ידוע — אין תאריך תקף זמין; אין להסיק עדכניות או היעדר פעילות."
       : <>
@@ -26,10 +26,10 @@ export function ContentFreshnessNotice({ freshness }: { freshness: ContentFreshn
       בדיקה: <D v={freshness.evaluated_at} time /> · איסוף העותק שנבדק: <D v={freshness.snapshot_fetched_at} time />.
       תאריך פעילות מופק כעת רק מתצפיות הוועדות; במקורות האחרים אין תאריך אירוע שניתן להעריך.
     </p>
-    <ul className="grid gap-3 lg:grid-cols-2">
+    <ul className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
       {freshness.sources.map((source) => <li key={source.key}
         data-testid={`freshness-${source.key}`}
-        className={`space-y-1 rounded-lg border p-3 text-sm ${source.activity.status === "stale" || source.http_modified.status === "stale" ? "border-amber-300 bg-amber-50 text-amber-950" : "bg-muted/30"}`}>
+        className={`space-y-1 border-s-2 py-1 ps-4 text-sm ${source.activity.status === "stale" || source.http_modified.status === "stale" ? "border-signal" : "border-rule"}`}>
         <h4 className="font-bold">{sourceLabels[source.key] ?? source.key}</h4>
         <Signal signal={source.activity} activity />
         <Signal signal={source.http_modified} activity={false} />
