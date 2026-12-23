@@ -19,7 +19,7 @@ export function SnapshotGate({ children }: { children: (s: PublicSnapshot) => Re
       </div>
     );
   }
-  if (q.isError || !q.data) {
+  if (!q.data) {
     const msg = q.error instanceof Error ? q.error.message : null;
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center" role="alert" data-testid="status-snapshot-error">
@@ -35,5 +35,16 @@ export function SnapshotGate({ children }: { children: (s: PublicSnapshot) => Re
       </div>
     );
   }
-  return <>{children(q.data)}</>;
+  return (
+    <>
+      {q.isError && (
+        <div className="mx-auto max-w-6xl px-4 pt-4" role="alert" data-testid="status-snapshot-cached">
+          <p className="rounded-md border border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-950">
+            טעינה מחדש של העותק מהשרת נכשלה. מוצג העותק האחרון שנטען ונשמר בזיכרון הדפדפן; ייתכן שאינו מעודכן. כשל זה אינו מעיד על כשל באיסוף מהמקורות.
+          </p>
+        </div>
+      )}
+      {children(q.data)}
+    </>
+  );
 }

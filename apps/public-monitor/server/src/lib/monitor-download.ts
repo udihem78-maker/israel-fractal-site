@@ -15,6 +15,10 @@ const paths = {
   positions: ["members/kns_position/kns_position.csv", ["PositionID", "Description"]],
   ministries: ["knesset/kns_govministry/kns_govministry.csv", ["GovMinistryID", "Name", "GovID", "IsActive"]],
   attendance: ["people/committees/committee-meeting-attendees-mks-stats/mk_attendance.csv", ["meeting_start_date", "knesset_num", "committee_id", "mk_id"]],
+  vote_headers: ["votes/view_vote_rslts_hdr_approved/view_vote_rslts_hdr_approved.csv", ["vote_id", "knesset_num", "vote_date", "sess_item_dscr", "vote_item_dscr"]],
+  vote_details: ["votes/vote_rslts_kmmbr_shadow/vote_rslts_kmmbr_shadow.csv", ["vote_id", "kmmbr_id", "vote_result", "knesset_num"]],
+  vote_members: ["votes/view_vote_mk_individual/view_vote_mk_individual.csv", ["vip_id", "mk_individual_id"]],
+  vote_labels: ["votes/vote_result_type/vote_result_type.csv", ["result_type_id", "result_type_name"]],
 } as const;
 export type SourceKey = keyof typeof paths;
 export type Row = Record<string, string>;
@@ -59,7 +63,7 @@ export async function withSources<T>(
       if (response.headers.get("content-type")?.includes("text/html")) throw new Error(`Source ${key}: HTML instead of CSV`);
       let size = 0;
       const hash = createHash("sha256");
-      const limit = key === "attendance" ? 180_000_000 : 20_000_000;
+      const limit = key === "attendance" || key === "vote_details" ? 180_000_000 : 20_000_000;
       const meter = new Transform({
         transform(chunk, _encoding, done) {
           size += chunk.length;

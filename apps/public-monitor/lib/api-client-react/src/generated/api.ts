@@ -19,6 +19,9 @@ import type {
 } from "@tanstack/react-query";
 
 import type {
+  BodyDirectory,
+  GovernmentDomains,
+  GovernmentHistory,
   HealthStatus,
   MonitorSyncStatus,
   PublicSnapshot,
@@ -50,6 +53,467 @@ const withQueryKey = <T extends object, K>(
   }
   return result;
 };
+
+export const getGetGovernmentDomainsUrl = () => {
+  return `/api/public-monitor/domains`;
+};
+
+/**
+ * @summary Read government domain coverage and dated activity; never collects upstream
+ */
+export const getGovernmentDomains = async (
+  options?: Parameters<typeof customFetch>[1],
+): Promise<GovernmentDomains> => {
+  return customFetch<GovernmentDomains>(getGetGovernmentDomainsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetGovernmentDomainsQueryKey = () => {
+  return [`/api/public-monitor/domains`] as const;
+};
+
+export const getGetGovernmentDomainsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getGovernmentDomains>>,
+  TError = ErrorType<void>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof getGovernmentDomains>>,
+      TError,
+      TData
+    >
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetGovernmentDomainsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getGovernmentDomains>>
+  > = ({ signal }) => getGovernmentDomains({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getGovernmentDomains>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetGovernmentDomainsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getGovernmentDomains>>
+>;
+export type GetGovernmentDomainsQueryError = ErrorType<void>;
+
+export function useGetGovernmentDomains<
+  TData = Awaited<ReturnType<typeof getGovernmentDomains>>,
+  TError = ErrorType<void>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentDomains>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentDomains>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentDomains>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentDomains<
+  TData = Awaited<ReturnType<typeof getGovernmentDomains>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentDomains>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentDomains>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentDomains>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentDomains<
+  TData = Awaited<ReturnType<typeof getGovernmentDomains>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentDomains>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary Read government domain coverage and dated activity; never collects upstream
+ */
+
+export function useGetGovernmentDomains<
+  TData = Awaited<ReturnType<typeof getGovernmentDomains>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentDomains>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetGovernmentDomainsQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getGetGovernmentHistoryUrl = () => {
+  return `/api/public-monitor/governments`;
+};
+
+/**
+ * @summary Read all governments, ministries and the comparison index; never collects upstream
+ */
+export const getGovernmentHistory = async (
+  options?: Parameters<typeof customFetch>[1],
+): Promise<GovernmentHistory> => {
+  return customFetch<GovernmentHistory>(getGetGovernmentHistoryUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetGovernmentHistoryQueryKey = () => {
+  return [`/api/public-monitor/governments`] as const;
+};
+
+export const getGetGovernmentHistoryQueryOptions = <
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof getGovernmentHistory>>,
+      TError,
+      TData
+    >
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetGovernmentHistoryQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getGovernmentHistory>>
+  > = ({ signal }) => getGovernmentHistory({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getGovernmentHistory>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetGovernmentHistoryQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getGovernmentHistory>>
+>;
+export type GetGovernmentHistoryQueryError = ErrorType<void>;
+
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentHistory>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernmentHistory>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernmentHistory>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary Read all governments, ministries and the comparison index; never collects upstream
+ */
+
+export function useGetGovernmentHistory<
+  TData = Awaited<ReturnType<typeof getGovernmentHistory>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getGovernmentHistory>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetGovernmentHistoryQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+export const getGetPublicBodiesUrl = () => {
+  return `/api/public-monitor/bodies`;
+};
+
+/**
+ * @summary Read validated public bodies and per-source collection status
+ */
+export const getPublicBodies = async (
+  options?: Parameters<typeof customFetch>[1],
+): Promise<BodyDirectory> => {
+  return customFetch<BodyDirectory>(getGetPublicBodiesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetPublicBodiesQueryKey = () => {
+  return [`/api/public-monitor/bodies`] as const;
+};
+
+export const getGetPublicBodiesQueryOptions = <
+  TData = Awaited<ReturnType<typeof getPublicBodies>>,
+  TError = ErrorType<void>,
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<Awaited<ReturnType<typeof getPublicBodies>>, TError, TData>
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetPublicBodiesQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicBodies>>> = ({
+    signal,
+  }) => getPublicBodies({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getPublicBodies>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetPublicBodiesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getPublicBodies>>
+>;
+export type GetPublicBodiesQueryError = ErrorType<void>;
+
+export function useGetPublicBodies<
+  TData = Awaited<ReturnType<typeof getPublicBodies>>,
+  TError = ErrorType<void>,
+>(
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPublicBodies>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicBodies>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicBodies>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetPublicBodies<
+  TData = Awaited<ReturnType<typeof getPublicBodies>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPublicBodies>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicBodies>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicBodies>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetPublicBodies<
+  TData = Awaited<ReturnType<typeof getPublicBodies>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPublicBodies>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+};
+/**
+ * @summary Read validated public bodies and per-source collection status
+ */
+
+export function useGetPublicBodies<
+  TData = Awaited<ReturnType<typeof getPublicBodies>>,
+  TError = ErrorType<void>,
+>(
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof getPublicBodies>>,
+        TError,
+        TData
+      >
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>;
+} {
+  const queryOptions = getGetPublicBodiesQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
 
 export const getGetMonitorSyncStatusUrl = () => {
   return `/api/public-monitor/sync-status`;

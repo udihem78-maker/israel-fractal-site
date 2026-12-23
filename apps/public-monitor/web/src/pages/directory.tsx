@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { PublicSnapshot } from "@workspace/api-client-react";
 import { Search, RotateCcw, ChevronLeft, ChevronRight, Users, Building2 } from "lucide-react";
+import { Link } from "wouter";
 import { SnapshotGate } from "@/components/gate";
 import { PageHeader, Note } from "@/components/shell";
 import { DetailDialog, type Selection } from "@/components/detail-dialog";
@@ -63,7 +64,8 @@ function Directory({ s }: { s: PublicSnapshot }) {
   return (
     <>
       <PageHeader eyebrow="מדריך" title="אנשים ומשרדים">
-        מיון ברירת מחדל: אלפביתי בעברית. לחיצה על שורה פותחת כרטיס מפורט עם תפקידים, תאריכים ומקור.
+        מיון ברירת מחדל: אלפביתי בעברית. לחיצה על שורה פותחת כרטיס מפורט עם תפקידים, תאריכים ומקור.{" "}
+        <Link href="/bodies" className="font-semibold text-primary underline" data-testid="link-directory-bodies">למדריך הגופים הציבוריים</Link>
       </PageHeader>
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
         <div role="tablist" aria-label="סוג רשומה" className="inline-flex rounded-lg border bg-card p-1">

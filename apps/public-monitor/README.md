@@ -3,7 +3,10 @@
 The Hebrew RTL prototype now lives in this product repository, isolated from the
 existing static research site. Overview, people/ministry directory, detail dialogs,
 coverage analysis and source methodology use React/Vite, Express and PostgreSQL.
-There are no accounts, analytics, public write endpoints or performance ratings.
+A body directory (`/bodies`) and government domains (`/domains`) have their own
+sources and collectors. `/governments` compares every government and ministry since
+1948; its data, index method and daily monitor are in [`governments/`](governments/README.md).
+There are no analytics, public write endpoints or ratings of people and factions. Accounts are off by default; see "Optional sign-in".
 
 ## Local development
 
@@ -48,26 +51,33 @@ belong to the chosen hosting platform.
 Migrations are ordered SQL files under `lib/db/migrations/`. A transaction and
 advisory lock serialize migration runs; a checksum prevents silently editing
 applied migrations. Add a new migration for future schema changes. The app
-checks the table before accepting traffic; it does not mutate schemas on startup.
+checks its three tables before accepting traffic; it does not mutate schemas on startup.
+`002_body_and_government_sources.sql` adds the two source tables, so run
+`pnpm db:migrate` before starting this version.
 Back up the database before production migrations. There is no destructive
 automatic rollback; rolling back application code should keep stored snapshots.
 
-`/api/healthz` is liveness; `/api/readyz` checks database/table access. The two
-public read endpoints are `/api/public-monitor/snapshot` and
-`/api/public-monitor/sync-status`. Production Express serves only the four
-known client routes and the compiled `web/dist` assets, not repository files.
+`/api/healthz` is liveness; `/api/readyz` checks database/table access. The five
+public read endpoints under `/api/public-monitor/` are `snapshot`, `sync-status`,
+`bodies`, `domains` and `governments`. Production Express serves only the known client routes and the compiled `web/dist` assets, not repository files.
 The same-origin design does not enable broad CORS access.
 
 ## One authoritative collector
 
-Set `MONITOR_SYNC_ENABLED=true` only on the intended collection runtime. Keep
-that process running: the collector checks due time every minute, collects every
+Set `MONITOR_SYNC_ENABLED=true` only on the intended collection runtime. It turns
+on all three collectors: Open Knesset (daily), public bodies from data.gov.il
+(daily) and the Prime Minister's Office 2023 activity report (weekly). Each has its
+own table and advisory lock, and one failing source does not affect the others. Keep
+that process running: the main collector checks due time every minute, collects every
 24 hours, retries failure after one hour, and keeps up to 90 daily history entries.
 PostgreSQL session advisory locks prevent concurrent collectors against the
 **same database**; they do not coordinate different databases or the old Python
 collector. API-only processes can leave collection disabled.
 
-Five fixed Open Knesset CSV URLs are allowlisted. Downloads have time/size limits,
+The Open Knesset CSV URLs are a fixed allowlist, including four voting files.
+Voting records are historical (2003-10-20 to 2021-07-13), partial, and limited to
+50 per person; see `docs/voting-source-investigation.md` and
+`docs/government-domain-sources.md`. Downloads have time/size limits,
 reject redirects and HTML responses, and stream to temporary files that are
 deleted afterward. Validated data, collection history and success metadata
 switch in one SQL update. Failure preserves the last good snapshot. Invalid
@@ -94,6 +104,16 @@ Preserve these domain rules when continuing development:
 - Missing metrics stay null; overlapping role groups are not distinct people.
 - Fresh collection success must not hide stale underlying events.
 
+## Optional sign-in
+
+The Replit prototype has Clerk sign-in. It is kept but off by default: no page or
+endpoint needs an account, and accounts grant no permissions. To turn it on, set
+`CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` for the server, and
+`VITE_CLERK_PUBLISHABLE_KEY` (public) when building the web app. Without them
+there are no sign-in links, `/sign-in`, `/sign-up` and `/account` show the
+not-found page, and no Clerk code is loaded. Sign-in with real keys has not been
+tested outside Replit.
+
 ## Checks and API contract
 
 ```sh
@@ -104,9 +124,12 @@ pnpm codegen
 # Dedicated disposable PostgreSQL database with a name ending in "_test":
 pnpm db:migrate
 MONITOR_TEST_DATABASE=true pnpm test:integration
+# Browser check of the filtered CSV download:
+pnpm test:download
 ```
 
-Integration tests mutate only an explicitly acknowledged test database and cover
+`pnpm test` needs no database. `pnpm test:integration` also runs the three
+collector suites, which create and drop their own temporary schemas. Integration tests mutate only an explicitly acknowledged test database and cover
 repeatable migrations, fallback/storage reads, read-only API behavior, due-time
 and advisory locking, invalid data, and a **stubbed HTML upstream failure**.
 They do not claim a live source collection succeeded.
@@ -134,7 +157,9 @@ in every Pages artifact upload. Do not enable two authoritative pipelines.
 ## Import provenance
 
 Source prototype: https://replit.com/@enh1/yshrl-prqtlyt-lvkh-mqb-tsybvry
-at commit `b1ba7f0163f5e3229af6e9f984f918b19d932dd7`.
+at commit `b1ba7f0163f5e3229af6e9f984f918b19d932dd7`, then merged with the later
+Replit work up to commit `99820d00baf94b2b1a560cfdefa41cf799b7ac93` (body directory,
+government domains, historical votes, sign-in and tests).
 
 The unchanged pinned fallback comes from this repository's PR #1 revision
 `dbd36bd26042d93ff8d3fcfc1eef8bf3abb36296`; hashes and import time remain in

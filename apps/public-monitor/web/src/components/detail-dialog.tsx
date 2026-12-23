@@ -3,6 +3,7 @@ import { useRef } from "react";
 import type { Ministry, Person, PublicSnapshot, Role } from "@workspace/api-client-react";
 import { X, ExternalLink } from "lucide-react";
 import { D, Note } from "@/components/shell";
+import { VotingCoverage } from "@/components/voting-coverage";
 import { cleanFaction, nf, personType, rolesForMinistry, safeUrl, heCollator } from "@/lib/snapshot";
 
 export type Selection = { kind: "person"; id: string } | { kind: "ministry"; id: string } | null;
@@ -95,6 +96,26 @@ function PersonBody({ p, snap, onSelect }: { p: Person; snap: PublicSnapshot; on
             {o?.value === 0 && " אפס פירושו שלא תועדו ישיבות בחלון — אין בכך הוכחה להיעדרות."}
             {(o?.value === null || o?.value === undefined) && " הערך אינו זמין (למשל כהונה שאינה בחלון ההיסטורי) — שונה מאפס."}
           </p>
+        </div>
+      </Section>
+      <Section title="הצבעות מתוארכות — ארכיון חלקי">
+        <VotingCoverage snap={snap} />
+        {p.votes?.length ? (
+          <ul className="space-y-3" data-testid="person-votes">
+            {p.votes.map((v) => <li key={v.id} className="rounded-lg border p-3 text-sm">
+              <div className="font-semibold"><D v={v.date} /> · כנסת {v.knesset} · {v.result ?? "אופן ההצבעה אינו זמין"}</div>
+              <p className="my-2">{v.title ?? "נושא אינו זמין"}</p>
+              <p className="text-muted-foreground">מזהה הצבעה: <bdi>{v.id}</bdi>{v.result === null && v.result_code !== null ? ` · קוד מקור לא מפוענח: ${v.result_code}` : ""}</p>
+              <ExtLink href={v.secondary_url} testid={`vote-source-${v.id}`}>מקור משני — קובץ פירוט CSV (לפי מזהה ההצבעה)</ExtLink>
+              <p className="mt-1 text-muted-foreground">{v.primary_url
+                ? <ExtLink href={v.primary_url} testid={`vote-primary-${v.id}`}>רשומה במקור הראשי</ExtLink>
+                : "קישור לרשומה ראשית מאומתת אינו זמין."}</p>
+            </li>)}
+          </ul>
+        ) : <p className="text-sm text-muted-foreground">לא זמינות רשומות הצבעה מקושרות לאדם זה בעותק השמור.</p>}
+        <div className="flex flex-wrap gap-3 text-sm">
+          <ExtLink href="https://production.oknesset.org/pipelines/data/votes/" testid="vote-secondary-index">ארכיון המקור המשני</ExtLink>
+          <ExtLink href="https://knesset.gov.il/Odata/ParliamentInfo.svc/$metadata" testid="vote-primary-endpoint">הממשק הרשמי שנבדק (גישה חסומה בבדיקה)</ExtLink>
         </div>
       </Section>
       {ministries.length > 0 && (

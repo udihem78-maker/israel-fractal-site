@@ -1,7 +1,9 @@
+import { Link } from "wouter";
 import { ExternalLink } from "lucide-react";
 import { SnapshotGate } from "@/components/gate";
 import { D, Note, PageHeader } from "@/components/shell";
 import { coverageLabels, coverageStatus, nf, safeUrl, sourceLabels } from "@/lib/snapshot";
+import { VotingCoverage } from "@/components/voting-coverage";
 import { SyncStatus } from "@/components/sync-status";
 
 function L({ href, children, testid }: { href: string | null; children: React.ReactNode; testid: string }) {
@@ -22,7 +24,9 @@ export default function Sources() {
         return (
           <>
             <PageHeader eyebrow="שקיפות" title="מקורות ומתודולוגיה">
-              כל מספר נגזר מהאיסוף התקין האחרון. כאן מפורט מאין הגיע, מתי, כיצד הוא מתעדכן ומה חסר בו.
+              כל מספר נגזר מהאיסוף התקין האחרון. כאן מפורט מאין הגיע, מתי, כיצד הוא מתעדכן ומה חסר בו.{" "}
+              <Link href="/bodies" className="font-semibold text-primary underline" data-testid="link-sources-bodies">מקורות מדריך הגופים</Link>{" · "}
+              <Link href="/domains" className="font-semibold text-primary underline" data-testid="link-sources-domains">כיסוי תחומי הממשלה ומקור הפעילות</Link>
             </PageHeader>
             <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
               <SyncStatus />
@@ -62,17 +66,18 @@ export default function Sources() {
                 <h2 id="h-method" className="text-xl font-bold">מתודולוגיה ומעמד המקור</h2>
                 <ul className="list-disc space-y-2 ps-5 text-sm">
                   <li><strong>מקור משני:</strong> הנתונים הם עותק של Open Knesset (כנסת פתוחה), לא שליפה ישירה מאתר הכנסת הרשמי. מצב הרשימה: <bdi className="hash">{s.roster_status}</bdi>.</li>
-                  <li><strong>מקור ראשי:</strong> ניסיון קודם לשליפה ישירה מהכנסת החזיר דף HTML של חסימה גאוגרפית למרות קוד HTTP 200. הדבר לא נבדק מחדש כעת.</li>
+                  <li><strong>מקור ראשי:</strong> בבדיקה ב־30.10.2026 ממשק הכנסת הפנה לדף חסימה גאוגרפית (HTML, לא נתוני OData). לא התאפשר אימות רשומות ההצבעה מול המקור הראשי.</li>
                   <li>מספרי הכנסת ({s.knesset}) והממשלה ({s.government}) הם כפי שדווחו במקור, ואינם מוכיחים שאלה הכנסת או הממשלה האחרונות.</li>
                   <li>ישיבות ועדה מתועדות נספרות לפי צמדי מזהה ועדה ותאריך תחילת ישיבה ייחודיים שבהם האדם מתועד, בחלון <D v={s.activity.start} />–<D v={s.activity.end} /> (אירוע אחרון: <D v={s.activity.latest_event_at} />). אין זה שיעור נוכחות או הבטחת שלמות.</li>
                   <li>{s.dataset_origin === "direct_collection" ? "קובצי CSV הורדו באפליקציה הזו ונבדקו באמצעות סכמת העמודות, שדות חובה, תאריכים וקשרים בין רשומות. גיבובי SHA-256 חושבו מהבתים שהתקבלו; Last-Modified הוא דיווח שרת המקור, לא תאריך האירוע. גיבובי העותק וההיסטוריה חושבו מ־JSON מנורמל. אלה בדיקות תקינות טכנית, לא אימות עצמאי של התוכן." : "גיבובי קובצי JSON נבדקו מול העותק המוצמד. גיבובי CSV ו־Last-Modified בעותק זה דווחו בידי האוסף המקורי. הגיבובים המוצגים לעותק ולהיסטוריה מחושבים מ־JSON מנורמל עם סדר מפתחות קבוע, ונבדקים מחדש בכל קריאה מהמסד."}</li>
                   <li>הנתונים והיסטוריית האיסוף נשמרים במסד הנתונים רק לאחר הצלחת כל הבדיקות. בכשל מוצג העותק התקין האחרון עם הודעת מצב; לא מחליפים נתונים חסרים באפסים.</li>
                   <li>ריבוי איסופים אינו מעיד כשלעצמו על פעילות חדשה. זהו מדריך ולוח תצפיות מתוארכות — לא הערכה רציפה ומלאה של מוסדות הציבור.</li>
-                  <li>אין ציונים מורכבים, דירוגים, המלצות, עמדה מפלגתית או טענות בזמן אמת.</li>
+                  <li>אין ציונים לאנשים או לסיעות, המלצות, עמדה מפלגתית או טענות בזמן אמת.</li>
                 </ul>
               </section>
 
               <section aria-labelledby="h-cov" className="space-y-3">
+                <VotingCoverage snap={s} />
                 <h2 id="h-cov" className="text-xl font-bold">מה אינו מחובר</h2>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {Object.entries(s.coverage ?? {}).map(([k, v]) => (

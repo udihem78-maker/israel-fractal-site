@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
+import { AuthControls, authEnabled } from "./auth-gate";
 import { Link, useLocation } from "wouter";
-import { useQueryClient } from "@tanstack/react-query";
+import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { getGetPublicSnapshotQueryKey, useGetPublicSnapshot, useGetMonitorSyncStatus, getGetMonitorSyncStatusQueryKey } from "@workspace/api-client-react";
 import { RotateCw, ShieldAlert, Info } from "lucide-react";
 import { fmtDate, safeUrl } from "@/lib/snapshot";
@@ -31,24 +32,28 @@ export function IsraelFlag({ className = "" }: { className?: string }) {
 
 const NAV = [
   { href: "/", label: "סקירה" },
+  { href: "/governments", label: "השוואת ממשלות" },
   { href: "/directory", label: "מדריך אנשים ומשרדים" },
+  { href: "/bodies", label: "מדריך גופים" },
+  { href: "/domains", label: "תחומי ממשלה" },
   { href: "/analysis", label: "ניתוח כיסוי" },
   { href: "/sources", label: "מקורות ומתודולוגיה" },
 ];
 
 export function ReloadButton() {
   const qc = useQueryClient();
-  const q = useGetPublicSnapshot();
+  // Observe activity without starting a request when the error button mounts.
+  const isFetching = useIsFetching({ queryKey: getGetPublicSnapshotQueryKey() }) > 0;
   return (
     <button
       type="button"
       data-testid="button-reload-snapshot"
       onClick={() => { void qc.refetchQueries({ queryKey: getGetPublicSnapshotQueryKey() }); void qc.refetchQueries({ queryKey: getGetMonitorSyncStatusQueryKey() }); }}
-      disabled={q.isFetching}
+      disabled={isFetching}
       title="טוען שוב את העותק התקין האחרון השמור בשרת. אינו מפעיל איסוף מהמקורות החיצוניים."
       className="inline-flex items-center gap-2 rounded-md border border-primary/30 bg-card px-3 py-2 text-sm font-medium text-primary transition hover:bg-secondary active:scale-[.98] disabled:opacity-60"
     >
-      <RotateCw className={`h-4 w-4 ${q.isFetching ? "animate-spin" : ""}`} aria-hidden />
+      <RotateCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} aria-hidden />
       טעינה מחדש של העותק השמור
       <span className="sr-only">(אינו מסנכרן מול המקור החיצוני)</span>
     </button>
@@ -69,7 +74,7 @@ export function CaveatBar() {
         {status.data?.last_error && <span role="status">העדכון האחרון לא הושלם; נשמר העותק התקין האחרון.</span>}
         {s && (
           <span className="text-amber-900/80">
-            נאסף: <bdi>{fmtDate(s.fetched_at, true)}</bdi> · תזמון איסוף: {s.sync_active ? "יומי, כשהשרת פועל" : "לא פעיל"}
+            עותק האנשים והמשרדים נאסף: <bdi>{fmtDate(s.fetched_at, true)}</bdi> · תזמון איסוף: {s.sync_active ? "יומי, כשהשרת פועל" : "לא פעיל"}
           </span>
         )}
         <Link href="/sources" className="font-semibold underline underline-offset-2" data-testid="link-caveat-sources">
@@ -103,7 +108,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <nav aria-label="ניווט ראשי" className="order-3 w-full overflow-x-auto md:order-none md:w-auto md:flex-1">
-            <ul className="flex gap-1">
+            <ul className="flex gap-1 md:flex-wrap">
               {NAV.map((n) => {
                 const active = n.href === "/" ? loc === "/" : loc.startsWith(n.href);
                 return (
@@ -117,7 +122,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       }`}
                     >
                       {n.label}
-                      {active && <span className="absolute inset-x-3 -bottom-[13px] hidden h-[3px] rounded-full bg-primary md:block" />}
+                      {active && <span className="absolute inset-x-3 bottom-0 hidden h-[3px] rounded-full bg-primary md:block" />}
                     </Link>
                   </li>
                 );
@@ -127,6 +132,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="ms-auto md:ms-0">
             <ReloadButton />
           </div>
+          <AuthControls />
         </div>
       </header>
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
@@ -136,9 +142,11 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 text-sm text-muted-foreground md:grid-cols-[1fr_auto]">
           <div className="space-y-1">
             <p>
-              ישראל פרקטלית היא כלי עיון בלתי מפלגתי. אין כאן דירוגים, המלצות או טענות בזמן אמת — רק מה שהמקור המתועד מראה, עם גבולותיו.
+              ישראל פרקטלית היא כלי עיון בלתי מפלגתי. אין כאן המלצות או ציונים לאנשים ולסיעות. מדד השוואת הממשלות מתאר יציבות ורציפות בלבד, לפי שיטה גלויה, ולא את איכות המדיניות.
             </p>
-            <p>אין חשבונות משתמש, אין אנליטיקה ואין מעקב.</p>
+            <p>{authEnabled
+              ? "התחברות היא לבחירתכם — הנתונים פתוחים לכולם. אין אנליטיקה; ההתחברות משתמשת בעוגיות חיוניות."
+              : "הנתונים פתוחים לכולם, ללא חשבון וללא אנליטיקה."}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/sources" className="font-medium text-primary underline-offset-2 hover:underline" data-testid="link-footer-sources">
