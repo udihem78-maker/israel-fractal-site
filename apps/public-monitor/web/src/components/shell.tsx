@@ -39,8 +39,8 @@ export function CaveatBar() {
   const status = useGetMonitorSyncStatus({ query: { queryKey: getGetMonitorSyncStatusQueryKey(), refetchInterval: 30_000 } });
   const s = q.data;
   return (
-    <div className="border-b bg-paper" role="note" data-testid="banner-caveat">
-      <p className="mx-auto max-w-6xl px-4 py-2 text-xs">
+    <div role="note" data-testid="banner-caveat">
+      <p className="py-2 text-xs">
         <strong className="text-signal">עותק נתונים שמור, לא אומת באופן עצמאי.</strong>{" "}
         אין לראות בו רשימת מינויים נוכחית מאומתת.{" "}
         {s && <>נאסף ב-<bdi>{fmtDate(s.fetched_at)}</bdi>.{" "}</>}
@@ -64,7 +64,13 @@ export function Shell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:right-3 focus:top-3 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-background">
         דילוג לתוכן הראשי
       </a>
-      <CaveatBar />
+      <div className="border-b bg-paper">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4">
+          <CaveatBar />
+          {/* Kept out of the header: beside seven links they do not fit on one row. */}
+          {authEnabled && <div className="py-2"><AuthControls /></div>}
+        </div>
+      </div>
       <header className="sticky top-0 z-40 border-b border-ink bg-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 lg:flex-nowrap">
           <Link href="/" className="display whitespace-nowrap py-3 text-2xl font-bold" data-testid="link-home">ישראל פרקטלית</Link>
@@ -79,6 +85,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <li key={n.href} className="border-t lg:border-0">
                     <Link
                       href={n.href}
+                      onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
                       data-testid={`link-nav-${n.href.replace("/", "") || "home"}`}
                       className={`block whitespace-nowrap px-3 py-3 text-sm lg:px-2.5 lg:py-1.5 ${active ? "bg-ink font-medium text-background" : "hover:bg-panel"}`}
@@ -90,7 +97,6 @@ export function Shell({ children }: { children: ReactNode }) {
               })}
             </ul>
           </nav>
-          <AuthControls />
         </div>
       </header>
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
