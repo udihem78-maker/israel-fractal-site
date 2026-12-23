@@ -10,6 +10,8 @@ Work in progress. Scores are model assessments by the author, not facts, and the
 | `index.html` | Landing page and language picker |
 | `he/`, `en/`, `ar/` | The report in Hebrew, English and Arabic |
 | `papers/` | Academic drafts, not published on the site |
+| `apps/public-monitor/` | Public monitor, a separate Node and PostgreSQL app ([README](apps/public-monitor/README.md)), not published on the site |
+| `.github/workflows/governments-monitor.yml` | Collects government data daily into `apps/public-monitor/governments/data/` |
 | `.github/workflows/deploy-pages.yml` | Publishes the site on push to `master` |
 
 Only the files copied in the "Collect the public pages" step of the workflow are published. To publish a new file or folder, add it there.
