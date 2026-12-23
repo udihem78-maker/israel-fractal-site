@@ -121,6 +121,8 @@ export const GetGovernmentHistoryResponse = zod.object({
       url: zod.string(),
       official: zod.boolean(),
       covers: zod.string(),
+      license: zod.string().describe("Terms as stated by the publisher"),
+      license_url: zod.string().nullable(),
     }),
   ),
   as_of: zod.string(),

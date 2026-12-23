@@ -45,7 +45,7 @@ export const COMPARISON_ROWS: { label: string; note?: string; value: (g: Histori
   { label: "ימי כהונה עם תקציב שנתי מאושר", value: (g) => (g.indicators.budget_known_days ? `${nf.format(g.indicators.budget_covered_days)} מתוך ${nf.format(g.indicators.budget_known_days)}` : null) },
   { label: "חילופי שרים בראש משרדים", value: (g) => nf.format(g.indicators.handovers) },
   { label: "שרים", note: "אנשים שונים לאורך הכהונה, כולל שרים בלי תיק", value: (g) => nf.format(g.indicators.ministers) },
-  { label: "מהם שרות", value: (g) => nf.format(g.indicators.women_ministers) },
+  { label: "נשים בין השרים", value: (g) => nf.format(g.indicators.women_ministers) },
   { label: "סגני שרים", value: (g) => nf.format(g.indicators.deputy_ministers) },
   { label: "משרדים עם שר", value: (g) => nf.format(g.indicators.ministries) },
   { label: "ביצוע התקציב", note: "ביצוע מתוך התקציב המעודכן, משנת 1997", value: (g) => pct(g.indicators.budget_execution_pct) },
@@ -76,11 +76,13 @@ export function describeChange(c: HistoryChange): string {
 
 export function governmentsCsv(d: GovernmentHistory): string {
   const header = ["ממשלה", "ראש הממשלה", "תחילה", "סיום", "ימים", "מדד", "סיבה שאין מדד", "משך כהונה (0-100)", "רציפות שרים (0-100)", "תקציב מאושר (0-100)",
-    "חילופי שרים", "שרים", "שרות", "סגני שרים", "משרדים", "ביצוע תקציב %", "שאילתות", "נענו בתוך 60 יום %", "חוקים ממשלתיים", "צמיחת תוצר לנפש %", "אבטלה %", "אינפלציה %", "נכון לתאריך"];
+    "חילופי שרים", "שרים", "נשים בין השרים", "סגני שרים", "משרדים", "ביצוע תקציב %", "שאילתות", "נענו בתוך 60 יום %", "חוקים ממשלתיים", "צמיחת תוצר לנפש %", "אבטלה %", "אינפלציה %", "נכון לתאריך"];
   const rows = d.governments.map((g) => [g.number, leaderNames(g), g.start, g.end, g.days, g.index.score, g.index.withheld && WITHHELD[g.index.withheld],
     g.index.components.tenure, g.index.components.continuity, g.index.components.budget, g.indicators.handovers, g.indicators.ministers, g.indicators.women_ministers,
     g.indicators.deputy_ministers, g.indicators.ministries, g.indicators.budget_execution_pct, g.indicators.questions.questions, g.indicators.questions.answered_in_window_pct, g.indicators.government_laws,
     g.indicators.outcomes.gdp_per_capita_growth, g.indicators.outcomes.unemployment, g.indicators.outcomes.inflation, d.as_of]);
+  // The file travels without the page, so it carries the credits its data requires.
+  const credits = d.sources.map((s) => ["מקור", s.name, s.url, s.license, s.license_url]);
   // Missing values stay empty; they are not zero.
-  return `\uFEFF${[header, ...rows].map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n")}\r\n`;
+  return `\uFEFF${[header, ...rows, [], ...credits].map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n")}\r\n`;
 }

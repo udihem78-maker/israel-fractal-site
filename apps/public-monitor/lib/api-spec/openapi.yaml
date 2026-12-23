@@ -98,13 +98,15 @@ components:
   schemas:
     HistorySource:
       type: object
-      required: [id, name, url, official, covers]
+      required: [id, name, url, official, covers, license, license_url]
       properties:
         id: {type: string}
         name: {type: string}
         url: {type: string}
         official: {type: boolean}
         covers: {type: string}
+        license: {type: string, description: Terms as stated by the publisher, or a statement that none were found.}
+        license_url: {type: [string, "null"]}
     HistoryMethod:
       type: object
       required: [version, full_term_days, min_active_days, answer_window_days]

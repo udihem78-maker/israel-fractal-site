@@ -2,7 +2,8 @@
 import { getJson } from "./sources.mjs";
 
 const API = "https://api.worldbank.org/v2";
-export const SOURCE = { id: "worldbank", name: "הבנק העולמי, World Development Indicators", url: "https://data.worldbank.org", official: false, covers: "צמיחה לנפש, אבטלה ואינפלציה לפי שנה" };
+export const SOURCE = { id: "worldbank", name: "הבנק העולמי, World Development Indicators", url: "https://data.worldbank.org", official: false, covers: "צמיחה לנפש, אבטלה ואינפלציה לפי שנה",
+  license: "CC BY 4.0. ערכים שנתיים עוגלו ומוצעו לפי ימי כהונה", license_url: "https://creativecommons.org/licenses/by/4.0/" };
 // rate: yearly changes that compound, so they are averaged geometrically. level: averaged arithmetically.
 export const OUTCOMES = [
   { id: "gdp_per_capita_growth", code: "NY.GDP.PCAP.KD.ZG", kind: "rate" },

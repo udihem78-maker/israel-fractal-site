@@ -156,8 +156,10 @@ export async function collect(asOf) {
 export const meta = {
   country: "IL", name: "ישראל", currency: "ILS",
   sources: [
-    { id: "knesset", name: "הכנסת, ParliamentInfo OData", url: KNESSET, official: true, covers: "ממשלות, שרים, משרדים, שאילתות וחוקים" },
-    { id: "obudget", name: "מפתח התקציב (הסדנא לידע ציבורי), עותק של נתוני משרד האוצר", url: BUDGET, official: false, covers: "תקציב המדינה וביצועו מ-1997" },
+    { id: "knesset", name: "הכנסת, ParliamentInfo OData", url: KNESSET, official: true, covers: "ממשלות, שרים, משרדים, שאילתות וחוקים",
+      license: "Other (Open), לפי רישום המאגר ב-data.gov.il", license_url: "https://data.gov.il/dataset/odata" },
+    { id: "obudget", name: "מפתח התקציב (הסדנא לידע ציבורי), עותק של נתוני משרד האוצר", url: BUDGET, official: false, covers: "תקציב המדינה וביצועו מ-1997",
+      license: "CC BY-SA 4.0. הסכומים חושבו לאחוזים ולממוצעים, והעיבוד זמין באותו רישיון", license_url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     WORLD_BANK,
   ],
 };

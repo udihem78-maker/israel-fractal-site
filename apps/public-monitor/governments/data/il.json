@@ -15,25 +15,31 @@
    "name": "הכנסת, ParliamentInfo OData",
    "url": "https://knesset.gov.il/OdataV4/ParliamentInfo",
    "official": true,
-   "covers": "ממשלות, שרים, משרדים, שאילתות וחוקים"
+   "covers": "ממשלות, שרים, משרדים, שאילתות וחוקים",
+   "license": "Other (Open), לפי רישום המאגר ב-data.gov.il",
+   "license_url": "https://data.gov.il/dataset/odata"
   },
   {
    "id": "obudget",
    "name": "מפתח התקציב (הסדנא לידע ציבורי), עותק של נתוני משרד האוצר",
    "url": "https://next.obudget.org/api/query",
    "official": false,
-   "covers": "תקציב המדינה וביצועו מ-1997"
+   "covers": "תקציב המדינה וביצועו מ-1997",
+   "license": "CC BY-SA 4.0. הסכומים חושבו לאחוזים ולממוצעים, והעיבוד זמין באותו רישיון",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
    "id": "worldbank",
    "name": "הבנק העולמי, World Development Indicators",
    "url": "https://data.worldbank.org",
    "official": false,
-   "covers": "צמיחה לנפש, אבטלה ואינפלציה לפי שנה"
+   "covers": "צמיחה לנפש, אבטלה ואינפלציה לפי שנה",
+   "license": "CC BY 4.0. ערכים שנתיים עוגלו ומוצעו לפי ימי כהונה",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
  ],
- "as_of": "2026-12-22",
- "collected_at": "2026-12-22T22:02:50.350Z",
+ "as_of": "2026-12-23",
+ "collected_at": "2026-12-23T14:08:25.076Z",
  "source_digest": "ad61fa82f54496c8f13b97a5a647ebfc48d03672e0df04542cc267eaf260dc3b",
  "source_changed_on": "2026-12-22",
  "governments": [
@@ -22475,7 +22481,7 @@
    "end": null,
    "active": true,
    "provisional": false,
-   "days": 12,
+   "days": 13,
    "leaders": [
     {
      "person_id": 30836,
@@ -22488,7 +22494,7 @@
     "score": null,
     "withheld": "too_early",
     "components": {
-     "tenure": 0.8,
+     "tenure": 0.9,
      "continuity": 100,
      "budget": 100
     }
@@ -22500,8 +22506,8 @@
     "ministries": 25,
     "handovers": 0,
     "handovers_per_ministry_year": 0,
-    "budget_covered_days": 12,
-    "budget_known_days": 12,
+    "budget_covered_days": 13,
+    "budget_known_days": 13,
     "budget_execution_pct": null,
     "budget_execution_years": [],
     "questions": {
@@ -25861,7 +25867,7 @@
     37,
     38
    ],
-   "years": 42.7,
+   "years": 42.8,
    "heads": 30,
    "handovers": 34,
    "continuity": 45.1,
@@ -28671,7 +28677,7 @@
    "years": 14.3,
    "heads": 6,
    "handovers": 5,
-   "continuity": 70.4,
+   "continuity": 70.5,
    "median_head_days": 564,
    "questions": {
     "questions": 6,

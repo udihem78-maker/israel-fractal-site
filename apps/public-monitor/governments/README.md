@@ -59,6 +59,12 @@ years; each revision is written to the change log.
 - Ministry groups are the Knesset's own categories. Budget sections are mapped to them in `countries/il.mjs`; separate
   development sections are not included. Amounts are nominal.
 
+## Licences
+
+Each source in `data/il.json` carries `license` and `license_url`, shown on the page and written into the CSV. Budget
+figures come from BudgetKey under CC BY-SA 4.0, so the budget-derived values in the dataset are shared under the same
+licence. Details for all sources of the app: [`docs/data-licenses.md`](../docs/data-licenses.md).
+
 ## Adding a country
 
 Add `countries/<code>.mjs` exporting `meta` and `collect(asOf)`, which returns the normalized model:

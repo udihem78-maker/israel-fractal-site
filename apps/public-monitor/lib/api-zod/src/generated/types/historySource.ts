@@ -12,4 +12,8 @@ export interface HistorySource {
   url: string;
   official: boolean;
   covers: string;
+  /** Terms as stated by the publisher */
+  license: string;
+  /** @nullable */
+  license_url: string | null;
 }
