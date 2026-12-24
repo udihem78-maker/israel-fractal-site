@@ -1,7 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useRef } from "react";
 import type { Ministry, Person, PublicSnapshot, Role } from "@workspace/api-client-react";
-import { X, ExternalLink } from "lucide-react";
 import { D, Note } from "@/components/shell";
 import { VotingCoverage } from "@/components/voting-coverage";
 import { cleanFaction, nf, personType, rolesForMinistry, safeUrl, heCollator } from "@/lib/snapshot";
@@ -12,9 +11,8 @@ function ExtLink({ href, children, testid }: { href: string | null | undefined; 
   const u = safeUrl(href);
   if (!u) return <span className="text-muted-foreground">קישור אינו זמין</span>;
   return (
-    <a href={u} target="_blank" rel="noopener noreferrer" data-testid={testid} className="inline-flex items-center gap-1 font-medium text-primary underline-offset-2 hover:underline">
-      {children}
-      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+    <a href={u} target="_blank" rel="noopener noreferrer" data-testid={testid} className="text-link">
+      {children}<span aria-hidden> ↗</span>
       <span className="sr-only">(נפתח בלשונית חדשה)</span>
     </a>
   );
@@ -23,10 +21,10 @@ function ExtLink({ href, children, testid }: { href: string | null | undefined; 
 function RoleTable({ roles, caption }: { roles: Role[]; caption: string }) {
   if (!roles.length) return <p className="text-sm text-muted-foreground">אין רשומות בעותק.</p>;
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-muted/60 text-right">
+        <thead>
           <tr>
             <th scope="col" className="p-2 font-semibold">תפקיד</th>
             <th scope="col" className="p-2 font-semibold">גוף</th>
@@ -66,8 +64,8 @@ function PersonBody({ p, snap, onSelect }: { p: Person; snap: PublicSnapshot; on
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2">
-        {personType(p).map((t) => <span key={t} className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{t}</span>)}
-        <span className="rounded-full border px-3 py-1 text-xs">סיעה: {cleanFaction(p.faction)}</span>
+        {personType(p).map((t) => <span key={t} className="tag border-transparent bg-panel">{t}</span>)}
+        <span className="tag">סיעה: {cleanFaction(p.faction)}</span>
       </div>
       <Note tone="warn">
         תאריך סיום ריק פירושו שלא נרשם סיום במקור — <strong>אין זה אישור שהתפקיד נוכחי</strong>.
@@ -80,13 +78,13 @@ function PersonBody({ p, snap, onSelect }: { p: Person; snap: PublicSnapshot; on
       </Section>
       <Section title="ועדות">
         {p.committees.length ? (
-          <ul className="flex flex-wrap gap-2">{p.committees.map((c) => <li key={c} className="rounded-md border bg-card px-2 py-1 text-sm">{c}</li>)}</ul>
+          <ul className="flex flex-wrap gap-2">{p.committees.map((c) => <li key={c} className="border bg-card px-2 py-1 text-sm">{c}</li>)}</ul>
         ) : <p className="text-sm text-muted-foreground">לא רשומות ועדות בעותק.</p>}
       </Section>
       <Section title="ישיבות ועדה מתועדות (חלון היסטורי)">
-        <div className="rounded-lg border bg-card p-4">
+        <div className="border-t border-rule pt-4">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="text-3xl font-extrabold text-primary" data-testid="text-person-meetings">
+            <span className="figure text-6xl" data-testid="text-person-meetings">
               {o?.value === null || o?.value === undefined ? "לא זמין" : nf.format(o.value)}
             </span>
             {o && <span className="text-sm text-muted-foreground">בחלון <D v={o.start} /> – <D v={o.end} /></span>}
@@ -102,7 +100,7 @@ function PersonBody({ p, snap, onSelect }: { p: Person; snap: PublicSnapshot; on
         <VotingCoverage snap={snap} />
         {p.votes?.length ? (
           <ul className="space-y-3" data-testid="person-votes">
-            {p.votes.map((v) => <li key={v.id} className="rounded-lg border p-3 text-sm">
+            {p.votes.map((v) => <li key={v.id} className="border-t border-rule py-3 text-sm">
               <div className="font-semibold"><D v={v.date} /> · כנסת {v.knesset} · {v.result ?? "אופן ההצבעה אינו זמין"}</div>
               <p className="my-2">{v.title ?? "נושא אינו זמין"}</p>
               <p className="text-muted-foreground">מזהה הצבעה: <bdi>{v.id}</bdi>{v.result === null && v.result_code !== null ? ` · קוד מקור לא מפוענח: ${v.result_code}` : ""}</p>
@@ -123,7 +121,7 @@ function PersonBody({ p, snap, onSelect }: { p: Person; snap: PublicSnapshot; on
           <ul className="flex flex-wrap gap-2">
             {ministries.map((m) => (
               <li key={m.id}>
-                <button type="button" onClick={() => onSelect({ kind: "ministry", id: m.id })} className="rounded-md border bg-card px-2 py-1 text-sm text-primary hover:bg-secondary" data-testid={`button-open-ministry-${m.id}`}>{m.name}</button>
+                <button type="button" onClick={() => onSelect({ kind: "ministry", id: m.id })} className="border bg-card px-2 py-1 text-sm text-primary hover:bg-secondary" data-testid={`button-open-ministry-${m.id}`}>{m.name}</button>
               </li>
             ))}
           </ul>
@@ -156,10 +154,10 @@ function MinistryBody({ m, snap, onSelect }: { m: Ministry; snap: PublicSnapshot
         {people.length === 0 ? <p className="text-sm text-muted-foreground">אין נושאי תפקיד מקושרים למשרד זה בעותק.</p> : (
           <ul className="space-y-3">
             {people.map(({ id, p }) => (
-              <li key={id} className="rounded-lg border bg-card p-3">
+              <li key={id} className="border-t border-rule py-3">
                 {p ? (
                   <>
-                    <button type="button" onClick={() => onSelect({ kind: "person", id })} className="font-semibold text-primary hover:underline" data-testid={`button-open-person-${id}`}>{p.name}</button>
+                    <button type="button" onClick={() => onSelect({ kind: "person", id })} className="text-link" data-testid={`button-open-person-${id}`}>{p.name}</button>
                     <div className="mt-2"><RoleTable roles={rolesForMinistry(p, m.id)} caption={`תפקידי ${p.name} במשרד`} /></div>
                   </>
                 ) : <span className="text-muted-foreground">מזהה <span className="hash">{id}</span> אינו מופיע ברשימת האנשים</span>}
@@ -183,7 +181,7 @@ export function DetailDialog({ sel, snap, onSelect }: { sel: Selection; snap: Pu
   return (
     <DialogPrimitive.Root open={!!sel} onOpenChange={(o) => !o && onSelect(null)}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[hsl(220_55%_14%/0.45)] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
           dir="rtl"
           onOpenAutoFocus={() => {
@@ -198,14 +196,14 @@ export function DetailDialog({ sel, snap, onSelect }: { sel: Selection; snap: Pu
         >
           <div className="flex items-start justify-between gap-3 border-b bg-card px-5 py-4">
             <div>
-              <p className="text-xs font-semibold text-primary">{person ? "כרטיס אדם" : "כרטיס משרד"}</p>
-              <DialogPrimitive.Title className="text-2xl font-extrabold">{title}</DialogPrimitive.Title>
+              <p className="text-xs text-muted-foreground">{person ? "כרטיס אדם" : "כרטיס משרד"}</p>
+              <DialogPrimitive.Title className="text-2xl font-bold">{title}</DialogPrimitive.Title>
               <DialogPrimitive.Description className="text-sm text-muted-foreground">
                 מתוך עותק שמור שלא אומת באופן עצמאי
               </DialogPrimitive.Description>
             </div>
-            <DialogPrimitive.Close className="rounded-md p-2 hover:bg-muted" aria-label="סגירה" data-testid="button-close-detail">
-              <X className="h-5 w-5" />
+            <DialogPrimitive.Close className="p-2 hover:bg-muted" aria-label="סגירה" data-testid="button-close-detail">
+              <span aria-hidden className="text-xl leading-none">×</span>
             </DialogPrimitive.Close>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5">

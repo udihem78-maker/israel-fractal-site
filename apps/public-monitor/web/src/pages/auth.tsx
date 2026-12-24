@@ -25,7 +25,7 @@ function AuthPage({ signUp }: { signUp: boolean }) {
     {signUp ?
       <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /> :
       <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />}
-    <p className="text-center"><Link href="/directory" className="font-medium text-primary underline">המשך לעיון ללא חשבון</Link></p>
+    <p className="text-center"><Link href="/directory" className="text-link">המשך לעיון ללא חשבון</Link></p>
   </section>;
 }
 
@@ -35,14 +35,14 @@ export function AccountPage() {
   if (!isSignedIn) return <Redirect to="/" />;
   return <section className="mx-auto max-w-3xl space-y-6 px-4 py-12">
     <h1 className="text-3xl font-bold">החשבון שלי</h1>
-    <div className="space-y-3 rounded-xl border bg-card p-6">
+    <div className="space-y-3 border-t border-ink pt-4">
       <p>שלום, <span data-testid="user-name-display">{user.fullName || user.firstName || "ברוכים הבאים"}</span></p>
       <p>כתובת דוא״ל: <bdi data-testid="user-email-display">{user.primaryEmailAddress?.emailAddress || "לא הוגדרה"}</bdi></p>
       <p className="text-sm text-muted-foreground">החשבון אינו משנה את הגישה לנתונים הציבוריים ואינו מקנה הרשאות ניהול. אין כאן עדיין העדפות שמורות או מידע אישי נוסף.</p>
     </div>
     <div className="flex flex-wrap gap-4">
-      <Link href="/directory" className="rounded-md bg-primary px-4 py-2 text-primary-foreground">למדריך הציבורי</Link>
-      <Link href="/analysis" className="rounded-md border px-4 py-2 text-primary">לניתוח הכיסוי</Link>
+      <Link href="/directory" className="button button-solid">למדריך הציבורי</Link>
+      <Link href="/analysis" className="button">לניתוח הכיסוי</Link>
     </div>
   </section>;
 }

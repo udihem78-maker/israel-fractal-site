@@ -8,6 +8,14 @@ sources and collectors. `/governments` compares every government and ministry si
 1948; its data, index method and daily monitor are in [`governments/`](governments/README.md).
 There are no analytics, public write endpoints or ratings of people and factions. Accounts are off by default; see "Optional sign-in".
 
+## Visual design
+
+The interface follows the "Hemli design system": its colour, type and table rules
+are implemented once, as tokens and components in `web/src/index.css`. Pages use those
+names and hold no colours of their own. The accent colour marks a measured value or a
+warning, olive a confirmed state. No text is set below 14.5px. Light and dark follow
+the reader's system setting.
+
 ## Local development
 
 Requires Node **24**, pnpm **10.34.0** and PostgreSQL (tested with PostgreSQL 17).
