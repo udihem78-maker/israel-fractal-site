@@ -70,6 +70,19 @@ public read endpoints under `/api/public-monitor/` are `snapshot`, `sync-status`
 `bodies`, `domains` and `governments`. Production Express serves only the known client routes and the compiled `web/dist` assets, not repository files.
 The same-origin design does not enable broad CORS access.
 
+## Private preview without a server
+
+`pnpm build:preview` builds the web app and runs the real migrations, collectors and
+read endpoints once against an in-process PostgreSQL. It writes each endpoint's
+response to `web/dist/api/public-monitor/*.json`, so the result is static files.
+Data is as of the build: nothing updates until the next build, and the collector is
+shown as disabled. A source that fails is reported in the app, as in production.
+
+`vercel.json` describes this build for Vercel and marks every response `noindex`.
+It does not restrict access. The hosting project must require sign-in on **all**
+deployments, production addresses included, before the first deployment. This is a
+trial build, not the production setup described above.
+
 ## One authoritative collector
 
 Set `MONITOR_SYNC_ENABLED=true` only on the intended collection runtime. It turns
