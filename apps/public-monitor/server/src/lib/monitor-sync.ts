@@ -1,7 +1,7 @@
 import { pool } from "@workspace/db";
 import { logger } from "./logger";
 import { loadPinnedSnapshot, sealSnapshot, validateSnapshot } from "./public-snapshot";
-import { withSources } from "./monitor-download";
+import { VOTE_SOURCES, withSources } from "./monitor-download";
 import { buildDirectory, addObservations } from "./monitor-directory";
 import { contentFreshness } from "./monitor-freshness";
 import { collectVotes } from "./monitor-votes";
@@ -9,6 +9,7 @@ import { collectVotes } from "./monitor-votes";
 const DAY = 86400_000;
 const RETRY = 3600_000;
 const LOCK = 7364921;
+const VOTES_UNAVAILABLE = "האנשים, המשרדים ותצפיות הוועדות עודכנו. קובצי ההצבעות ההיסטוריים לא היו זמינים במקור, ולכן לא עודכנו.";
 const iso = (value: Date | null) => value?.toISOString() ?? null;
 
 // Each worker owns its in-process state. Dependencies let regression tests exercise
@@ -110,7 +111,9 @@ export function createMonitorSync(
         const prior = state.snapshot
           ? validateSnapshot(state.snapshot)
           : await pinnedSnapshot();
-        const collected = await collectSources(async (files, sources) => {
+        let votesCollected = true;
+        const collected = await collectSources(async (files, sources, votesAvailable) => {
+          votesCollected = votesAvailable;
           const now = new Date().toISOString();
           const directory = await collectDirectory(files, now.slice(0, 10));
           const activity = await collectObservations(
@@ -118,7 +121,17 @@ export function createMonitorSync(
             directory,
             now.slice(0, 10),
           );
-          const voting = await collectVoting(files, directory.people.map((p) => p.id), now);
+          // Without the archive keep the votes already stored, with their own
+          // collection date and sources. A person with none stays without a list.
+          const voting = votesAvailable
+            ? await collectVoting(files, directory.people.map((p) => p.id), now)
+            : {
+                votes: new Map(prior.people.flatMap((p) => p.votes ? [[p.id, p.votes] as const] : [])),
+                coverage: prior.voting,
+              };
+          const priorVoteSources = votesAvailable ? {} : Object.fromEntries(
+            VOTE_SOURCES.flatMap((key) => prior.sources[key] ? [[key, prior.sources[key]]] : []),
+          );
           if (
             Date.parse(activity.end) < Date.parse(prior.activity.end) ||
             directory.knesset < prior.knesset ||
@@ -144,10 +157,10 @@ export function createMonitorSync(
           const raw = {
             ...directory,
             activity,
-            sources,
+            sources: { ...sources, ...priorVoteSources },
             fetched_at: now,
             coverage: prior.coverage,
-            people: directory.people.map((p) => ({ ...p, votes: voting.votes.get(p.id) ?? [] })),
+            people: directory.people.map((p) => ({ ...p, votes: voting.votes.get(p.id) ?? (votesAvailable ? [] : undefined) })),
             voting: voting.coverage,
             roster_status: "secondary_source_not_independently_verified",
           };
@@ -168,11 +181,13 @@ export function createMonitorSync(
         const success = new Date();
         // Data, history and success metadata switch together; failures never overwrite the old snapshot.
         await client.query(
-          "UPDATE monitor_sync SET snapshot = $1::jsonb, last_success = $2, next_attempt = $3, last_error = NULL, running = false WHERE id = 1",
+          "UPDATE monitor_sync SET snapshot = $1::jsonb, last_success = $2, next_attempt = $3, last_error = $4, running = false WHERE id = 1",
           [
             JSON.stringify(collected),
             success,
             new Date(success.getTime() + DAY),
+            // Also stops the early recollection of snapshots without votes.
+            votesCollected ? null : VOTES_UNAVAILABLE,
           ],
         );
         logger.info(

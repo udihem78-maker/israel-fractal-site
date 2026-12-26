@@ -21,6 +21,9 @@ const paths = {
   vote_labels: ["votes/vote_result_type/vote_result_type.csv", ["result_type_id", "result_type_name"]],
 } as const;
 export type SourceKey = keyof typeof paths;
+// A historical archive: its absence must not stop the roster from updating.
+export const VOTE_SOURCES = ["vote_headers", "vote_details", "vote_members", "vote_labels"] as const satisfies readonly SourceKey[];
+const isVoteSource = (key: SourceKey) => (VOTE_SOURCES as readonly SourceKey[]).includes(key);
 export type Row = Record<string, string>;
 export type SourceMeta = { url: string; last_modified: string | null; sha256: string; bytes: number };
 
@@ -45,20 +48,30 @@ export async function* csvRows(file: string, key: SourceKey): AsyncGenerator<Row
 }
 
 export async function withSources<T>(
-  consume: (files: Record<SourceKey, string>, sources: Record<SourceKey, SourceMeta>) => Promise<T>,
+  consume: (files: Record<SourceKey, string>, sources: Record<SourceKey, SourceMeta>, votesAvailable: boolean) => Promise<T>,
 ): Promise<T> {
   const dir = await mkdtemp(join(tmpdir(), "public-monitor-"));
   const files = {} as Record<SourceKey, string>;
   const sources = {} as Record<SourceKey, SourceMeta>;
+  let votesAvailable = true;
   const signal = AbortSignal.timeout(10 * 60_000);
   try {
     for (const key of Object.keys(paths) as SourceKey[]) {
+      if (!votesAvailable && isVoteSource(key)) continue;
       const url = `https://production.oknesset.org/pipelines/data/${paths[key][0]}`;
       const response = await fetch(url, {
         redirect: "error",
         headers: { "User-Agent": "IsraelFractal-Companion-Monitor/1.0", Accept: "text/csv" },
         signal,
       });
+      if (!response.ok && isVoteSource(key)) {
+        await response.body?.cancel();
+        logger.warn({ source: key, status: response.status }, "Voting archive unavailable; collecting without it");
+        votesAvailable = false;
+        // The files are only usable together, so none is listed as a source.
+        for (const vote of VOTE_SOURCES) { delete files[vote]; delete sources[vote]; }
+        continue;
+      }
       if (!response.ok || !response.body) throw new Error(`Source ${key}: HTTP ${response.status}`);
       if (response.headers.get("content-type")?.includes("text/html")) throw new Error(`Source ${key}: HTML instead of CSV`);
       let size = 0;
@@ -77,7 +90,7 @@ export async function withSources<T>(
       sources[key] = { url, last_modified: response.headers.get("last-modified"), sha256: hash.digest("hex"), bytes: size };
       logger.info({ source: key, bytes: size }, "Downloaded public source");
     }
-    return await consume(files, sources);
+    return await consume(files, sources, votesAvailable);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

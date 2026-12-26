@@ -100,7 +100,9 @@ Voting records are historical (2003-10-20 to 2021-07-13), partial, and limited t
 50 per person; see `docs/voting-source-investigation.md` and
 `docs/government-domain-sources.md`. Downloads have time/size limits,
 reject redirects and HTML responses, and stream to temporary files that are
-deleted afterward. Validated data, collection history and success metadata
+deleted afterward. If the voting files are missing upstream, the roster still updates: votes already stored
+are kept with their own collection date, and the app reports a partial update.
+Validated data, collection history and success metadata
 switch in one SQL update. Failure preserves the last good snapshot. Invalid
 stored data returns 503 rather than hiding corruption behind a fallback.
 

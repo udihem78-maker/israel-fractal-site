@@ -1,6 +1,7 @@
 import { useGetMonitorSyncStatus, getGetMonitorSyncStatusQueryKey, getGetPublicSnapshotQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { isPartialUpdate } from "@/lib/snapshot";
 import { D } from "./shell";
 import { ContentFreshnessNotice } from "./content-freshness";
 
@@ -19,6 +20,7 @@ export function SyncStatus() {
         !s ? <p role="status">בודק את מצב העדכון…</p> : <>
           <p role="status" className="font-medium">
             {s.running ? "מתבצעת משיכה ואימות של קובצי המקור; העותק הקודם מוצג עד להשלמה." :
+              isPartialUpdate(s) ? "המשיכה האחרונה הושלמה חלקית: אחד המקורות לא היה זמין." :
               s.last_error ? "העדכון האחרון לא הושלם — העותק התקין האחרון נשמר." :
               s.last_success ? "המשיכה האחרונה הושלמה ועברה בדיקות תקינות." : "טרם הושלם איסוף ישיר; מוצג העותק המקורי."}
           </p>
