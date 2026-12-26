@@ -70,6 +70,19 @@ public read endpoints under `/api/public-monitor/` are `snapshot`, `sync-status`
 `bodies`, `domains` and `governments`. Production Express serves only the known client routes and the compiled `web/dist` assets, not repository files.
 The same-origin design does not enable broad CORS access.
 
+## Private preview without a server
+
+`pnpm build:preview` builds the web app and runs the real migrations, collectors and
+read endpoints once against an in-process PostgreSQL. It writes each endpoint's
+response to `web/dist/api/public-monitor/*.json`, so the result is static files.
+Data is as of the build: nothing updates until the next build, and the collector is
+shown as disabled. A source that fails is reported in the app, as in production.
+
+`vercel.json` describes this build for Vercel and marks every response `noindex`.
+It does not restrict access. The hosting project must require sign-in on **all**
+deployments, production addresses included, before the first deployment. This is a
+trial build, not the production setup described above.
+
 ## One authoritative collector
 
 Set `MONITOR_SYNC_ENABLED=true` only on the intended collection runtime. It turns
@@ -87,7 +100,9 @@ Voting records are historical (2003-10-20 to 2021-07-13), partial, and limited t
 50 per person; see `docs/voting-source-investigation.md` and
 `docs/government-domain-sources.md`. Downloads have time/size limits,
 reject redirects and HTML responses, and stream to temporary files that are
-deleted afterward. Validated data, collection history and success metadata
+deleted afterward. If the voting files are missing upstream, the roster still updates: votes already stored
+are kept with their own collection date, and the app reports a partial update.
+Validated data, collection history and success metadata
 switch in one SQL update. Failure preserves the last good snapshot. Invalid
 stored data returns 503 rather than hiding corruption behind a fallback.
 

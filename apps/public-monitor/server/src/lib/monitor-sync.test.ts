@@ -27,7 +27,7 @@ let prior: Snapshot;
 let downloads = 0;
 let pinnedReads = 0;
 let mode:
-  "success" | "download" | "invalid" | "activity" | "knesset" | "government";
+  "success" | "no-votes" | "download" | "invalid" | "activity" | "knesset" | "government";
 let duringCollection: (() => Promise<void>) | undefined;
 
 function worker() {
@@ -48,7 +48,7 @@ function worker() {
       const sources = structuredClone(prior.sources);
       for (const source of Object.values(sources))
         source.last_modified = now.toUTCString();
-      return consume(files, sources);
+      return consume(files, sources, mode !== "no-votes");
     },
     buildDirectory: async () => {
       const snapshot = structuredClone(prior);
@@ -61,7 +61,7 @@ function worker() {
       return snapshot as unknown as Awaited<ReturnType<typeof buildDirectory>>;
     },
     addObservations: async () => ({
-      ...prior.activity,
+      ...prior.activity, awaiting_first_events: false,
       ...(mode === "activity" ? { end: "2000-01-01" } : {}),
     }),
     collectVotes: async (_files, ids, collectedAt) => ({
@@ -223,6 +223,37 @@ for (const failure of [
     assert.deepEqual((await state()).last_success, failed.next_attempt);
   });
 }
+
+test("a missing voting archive still updates the roster, says so, and waits a day", async () => {
+  mode = "no-votes";
+  const sync = worker();
+  await sync.tick();
+  const saved = await state();
+  const snapshot = validateSnapshot(saved.snapshot);
+  assert.equal(snapshot.fetched_at, now.toISOString());
+  assert.equal(snapshot.voting, undefined);
+  assert.ok(snapshot.people.every((p) => p.votes === undefined), "missing votes must not look like an empty record");
+  assert.deepEqual(saved.last_success, now);
+  assert.deepEqual(saved.next_attempt, new Date(now.getTime() + day));
+  assert.match(saved.last_error, /הצבעות/);
+  await sync.tick();
+  assert.equal(downloads, 1, "a snapshot without votes must not be recollected every minute");
+});
+
+test("a voting archive that disappears keeps the stored votes with their own date and sources", async (t) => {
+  const sync = worker();
+  await sync.tick();
+  const first = validateSnapshot((await state()).snapshot);
+  t.mock.timers.setTime(now.getTime() + day);
+  mode = "no-votes";
+  await sync.tick();
+  const second = validateSnapshot((await state()).snapshot);
+  assert.equal(downloads, 2);
+  assert.equal(second.fetched_at, new Date(now.getTime() + day).toISOString());
+  assert.equal(second.voting?.collected_at, now.toISOString());
+  assert.deepEqual(second.voting, first.voting);
+  assert.deepEqual(second.people.map((p) => p.votes), first.people.map((p) => p.votes));
+});
 
 test("interrupted worker with a future retry clears running without changing retained data or schedule", async () => {
   const next = new Date(now.getTime() + hour);

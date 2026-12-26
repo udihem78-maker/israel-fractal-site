@@ -45,6 +45,23 @@ test("historical observations deduplicate meetings, preserve zero/null and ignor
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test("a new Knesset without committee events keeps the earlier window and claims no values", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "monitor-test-"));
+  try {
+    const file = join(dir, "attendance");
+    const header = "knesset_num,committee_id,meeting_start_date,mk_id\n";
+    const directory = () => ({ knesset: 26, people: [{ id: "a", is_mk: true, mk_start: "2020-01-01", metrics: {} }] }) as unknown as Awaited<ReturnType<typeof buildDirectory>>;
+    await writeFile(file, `${header}25,1,2025-08-11 10:00:00,a\n`);
+    const target = directory();
+    const activity = await addObservations(file, target, "2026-12-26");
+    assert.deepEqual([activity.start, activity.end, activity.awaiting_first_events], ["2025-07-13", "2025-08-11", true]);
+    assert.equal(target.people[0].metrics.documented_committee_meetings.value, null);
+    // Rows of a later term mean the roster itself is behind: still a failure.
+    await writeFile(file, `${header}25,1,2025-08-11 10:00:00,a\n27,1,2026-01-01 10:00:00,a\n`);
+    await assert.rejects(addObservations(file, directory(), "2026-12-26"), /No dated committee observations/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test("invalid new collection is rejected before replacing the stored snapshot", async () => {
   const base = JSON.parse(await readFile(new URL("../../data/public-monitor/national.json", import.meta.url), "utf8"));
   const history = JSON.parse(await readFile(new URL("../../data/public-monitor/history.json", import.meta.url), "utf8"));

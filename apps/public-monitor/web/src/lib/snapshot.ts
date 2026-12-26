@@ -107,3 +107,13 @@ export function rolesForMinistry(p: Person, ministryId: string): Role[] {
   return [...p.roles, ...p.role_history]
     .filter((r, i, arr) => r.ministry_id === ministryId && arr.findIndex((x) => x.id === r.id) === i);
 }
+
+/** The last collection succeeded but recorded a source it had to do without. */
+export function isPartialUpdate(s: { last_attempt: string | null; last_success: string | null; last_error: string | null }) {
+  return !!(s.last_error && s.last_success && s.last_attempt && Date.parse(s.last_success) >= Date.parse(s.last_attempt));
+}
+
+/** False for a new Knesset: the source has no committee events for it yet. */
+export function hasMeetingData(people: Person[]) {
+  return people.some((p) => typeof p.metrics?.documented_committee_meetings?.value === "number");
+}
