@@ -10,7 +10,7 @@
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm typecheck:libs && pnpm --filter @workspace/api-server --filter @workspace/israel-public-monitor typecheck",
     "build": "pnpm typecheck && pnpm --filter @workspace/israel-public-monitor build && pnpm --filter @workspace/api-server build",
-    "build:preview": "pnpm --filter @workspace/israel-public-monitor build && node --import tsx scripts/build-static-preview.ts",
+    "build:preview": "VITE_CLERK_PUBLISHABLE_KEY= pnpm --filter @workspace/israel-public-monitor build && node --import tsx scripts/build-static-preview.ts",
     "start": "pnpm --filter @workspace/api-server start",
     "collect:governments": "node governments/collect.mjs",
     "test": "node --test \"governments/test/*.test.mjs\" && node --import tsx --test \"server/src/lib/!(*-sync).test.ts\" \"web/src/components/*.test.ts\" && pnpm --filter @workspace/israel-public-monitor test",
