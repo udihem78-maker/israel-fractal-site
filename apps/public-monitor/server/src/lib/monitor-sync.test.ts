@@ -61,7 +61,7 @@ function worker() {
       return snapshot as unknown as Awaited<ReturnType<typeof buildDirectory>>;
     },
     addObservations: async () => ({
-      ...prior.activity,
+      ...prior.activity, awaiting_first_events: false,
       ...(mode === "activity" ? { end: "2000-01-01" } : {}),
     }),
     collectVotes: async (_files, ids, collectedAt) => ({

@@ -9,7 +9,6 @@ import { collectVotes } from "./monitor-votes";
 const DAY = 86400_000;
 const RETRY = 3600_000;
 const LOCK = 7364921;
-const VOTES_UNAVAILABLE = "האנשים, המשרדים ותצפיות הוועדות עודכנו. קובצי ההצבעות ההיסטוריים לא היו זמינים במקור, ולכן לא עודכנו.";
 const iso = (value: Date | null) => value?.toISOString() ?? null;
 
 // Each worker owns its in-process state. Dependencies let regression tests exercise
@@ -111,9 +110,10 @@ export function createMonitorSync(
         const prior = state.snapshot
           ? validateSnapshot(state.snapshot)
           : await pinnedSnapshot();
-        let votesCollected = true;
+        // What the source did not have; recorded with the successful collection.
+        const missing: string[] = [];
         const collected = await collectSources(async (files, sources, votesAvailable) => {
-          votesCollected = votesAvailable;
+          if (!votesAvailable) missing.push("קובצי ההצבעות ההיסטוריים לא היו זמינים במקור, ולכן רישומי ההצבעות לא עודכנו.");
           const now = new Date().toISOString();
           const directory = await collectDirectory(files, now.slice(0, 10));
           const activity = await collectObservations(
@@ -121,6 +121,7 @@ export function createMonitorSync(
             directory,
             now.slice(0, 10),
           );
+          if (activity.awaiting_first_events) missing.push(`במקור עדיין אין תצפיות ועדה לכנסת ה־${directory.knesset}.`);
           // Without the archive keep the votes already stored, with their own
           // collection date and sources. A person with none stays without a list.
           const voting = votesAvailable
@@ -187,7 +188,7 @@ export function createMonitorSync(
             success,
             new Date(success.getTime() + DAY),
             // Also stops the early recollection of snapshots without votes.
-            votesCollected ? null : VOTES_UNAVAILABLE,
+            missing.length ? ["רשימת האנשים והמשרדים עודכנה.", ...missing].join(" ") : null,
           ],
         );
         logger.info(

@@ -46,7 +46,7 @@ export function CaveatBar() {
         {s && <>נאסף ב-<bdi>{fmtDate(s.fetched_at)}</bdi>.{" "}</>}
         {status.isError && <span role="status">מצב העדכון אינו זמין כרגע.{" "}</span>}
         {status.data?.last_error && <span role="status">{isPartialUpdate(status.data)
-          ? "העדכון האחרון חלקי: רישומי ההצבעות לא עודכנו."
+          ? "העדכון האחרון חלקי; הפירוט בעמוד המקורות."
           : "העדכון האחרון לא הושלם; נשמר העותק התקין האחרון."}{" "}</span>}
         <Link href="/sources" className="text-link" data-testid="link-caveat-sources">מה הנתונים אינם כוללים</Link>
       </p>
