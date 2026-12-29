@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { SnapshotGate } from "@/components/gate";
 import { D, Note, PageHeader } from "@/components/shell";
-import { meetingBins, meetingWindows, nf, summarize } from "@/lib/snapshot";
+import { hasMeetingData, meetingBins, meetingWindows, nf, summarize } from "@/lib/snapshot";
 
 const SERIES = "var(--signal)";
 const tick = { fontSize: 15, fill: "var(--text-muted)" };
@@ -78,6 +78,7 @@ export default function Analysis() {
                   {windows.map((w, i) => <span key={i}>{i > 0 && " / "}<D v={w.start} />–<D v={w.end} />{windows.length > 1 && ` (${nf.format(w.n)})`}</span>)}.
                   {windows.length > 1 && " שימו לב: נמצאו כמה חלונות שונים."}
                 </p>
+                {!hasMeetingData(s.people) && <Note tone="warn">במקור עדיין אין תצפיות ועדה לכנסת ה־{s.knesset}. החלון שייך לכנסת קודמת, ולכן כל האנשים מסומנים &quot;לא זמין&quot;.</Note>}
                 <Note tone="warn">
                   זה אינו שיעור נוכחות ואינו מדד ביצועים. אפס פירושו שלא תועדו ישיבות בחלון — לא הוכחה להיעדרות.
                   &quot;לא זמין&quot; (null) מוצג בנפרד ושונה מאפס.

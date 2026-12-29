@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npx --yes pnpm@10.34.0 install --frozen-lockfile",
+  "buildCommand": "npx --yes pnpm@10.34.0 build:preview",
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    { "source": "/api/public-monitor/:name(snapshot|sync-status|bodies|domains|governments)", "destination": "/api/public-monitor/:name.json" },
+    { "source": "/:page(directory|bodies|domains|governments|analysis|sources|account|sign-in|sign-up)", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}

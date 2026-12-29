@@ -72,12 +72,25 @@ export async function buildDirectory(files: Record<SourceKey, string>, today: st
 }
 
 export async function addObservations(file: string, directory: Awaited<ReturnType<typeof buildDirectory>>, today: string) {
-  let latest = "";
+  let latest = "", latestEarlier = "", newestTerm = 0;
   for await (const row of csvRows(file, "attendance")) {
-    if (Number(row.knesset_num) !== directory.knesset) continue;
+    const term = Number(row.knesset_num);
+    newestTerm = Math.max(newestTerm, term || 0);
     const d = day(row.meeting_start_date);
+    if (term !== directory.knesset) {
+      if (term < directory.knesset && validDate(d) && d <= today && d > latestEarlier) latestEarlier = d;
+      continue;
+    }
     if (!validDate(d)) throw new Error("Invalid committee event date");
     if (d <= today && d > latest) latest = d;
+  }
+  // A new Knesset starts with no committee events in the source. Keep the window of
+  // the last documented one, and claim no value for anyone in the new directory.
+  if (!latest && latestEarlier && newestTerm < directory.knesset) {
+    const start = new Date(Date.parse(latestEarlier) - 29 * 86400_000).toISOString().slice(0, 10);
+    for (const p of directory.people) p.metrics.documented_committee_meetings =
+      { value: null, start, end: latestEarlier, status: "historical", is_attendance_rate: false };
+    return { status: "historical", start, end: latestEarlier, latest_event_at: latestEarlier, awaiting_first_events: true };
   }
   // Do not replace the last valid collection with a silently incomplete activity feed.
   if (!latest) throw new Error("No dated committee observations for source legislature");
@@ -96,5 +109,5 @@ export async function addObservations(file: string, directory: Awaited<ReturnTyp
     p.metrics.documented_committee_meetings = { value: eligible ? seen.get(p.id)!.size : null,
       start, end: latest, status: "historical", is_attendance_rate: false };
   }
-  return { status: "historical", start, end: latest, latest_event_at: latest };
+  return { status: "historical", start, end: latest, latest_event_at: latest, awaiting_first_events: false };
 }

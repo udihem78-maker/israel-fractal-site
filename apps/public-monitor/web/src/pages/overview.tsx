@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { SnapshotGate } from "@/components/gate";
 import { D, Note } from "@/components/shell";
-import { nf, summarize } from "@/lib/snapshot";
+import { hasMeetingData, nf, summarize } from "@/lib/snapshot";
 import { SyncStatus } from "@/components/sync-status";
 
 function Stat({ label, value, hint, testid }: { label: string; value: number; hint: string; testid: string }) {
@@ -73,7 +73,9 @@ export default function Overview() {
                     <dt className="text-muted-foreground">סיום</dt><dd><D v={s.activity.end} /></dd>
                     <dt className="text-muted-foreground">אירוע אחרון</dt><dd><D v={s.activity.latest_event_at} /></dd>
                   </dl>
-                  <p className="mt-3 text-sm text-muted-foreground">פעילות הוועדות מתועדת רק עד התאריך הזה — מוקדם בהרבה ממועד האיסוף.</p>
+                  <p className="mt-3 text-sm text-muted-foreground">{hasMeetingData(s.people)
+                    ? "פעילות הוועדות מתועדת רק עד התאריך הזה — מוקדם בהרבה ממועד האיסוף."
+                    : `החלון שייך לכנסת קודמת. במקור עדיין אין תצפיות ועדה לכנסת ה־${s.knesset}, ולכן לא מוצגים ערכים.`}</p>
                 </div>
                 <div className="border-t border-ink pt-4">
                   <h3 className="font-bold">איסוף העותק</h3>

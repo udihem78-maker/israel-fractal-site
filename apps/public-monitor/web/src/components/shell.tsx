@@ -3,7 +3,7 @@ import { AuthControls, authEnabled } from "./auth-gate";
 import { Link, useLocation } from "wouter";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { getGetPublicSnapshotQueryKey, useGetPublicSnapshot, useGetMonitorSyncStatus, getGetMonitorSyncStatusQueryKey } from "@workspace/api-client-react";
-import { fmtDate, safeUrl } from "@/lib/snapshot";
+import { fmtDate, isPartialUpdate, safeUrl } from "@/lib/snapshot";
 
 const NAV = [
   { href: "/", label: "סקירה" },
@@ -45,7 +45,9 @@ export function CaveatBar() {
         אין לראות בו רשימת מינויים נוכחית מאומתת.{" "}
         {s && <>נאסף ב-<bdi>{fmtDate(s.fetched_at)}</bdi>.{" "}</>}
         {status.isError && <span role="status">מצב העדכון אינו זמין כרגע.{" "}</span>}
-        {status.data?.last_error && <span role="status">העדכון האחרון לא הושלם; נשמר העותק התקין האחרון.{" "}</span>}
+        {status.data?.last_error && <span role="status">{isPartialUpdate(status.data)
+          ? "העדכון האחרון חלקי; הפירוט בעמוד המקורות."
+          : "העדכון האחרון לא הושלם; נשמר העותק התקין האחרון."}{" "}</span>}
         <Link href="/sources" className="text-link" data-testid="link-caveat-sources">מה הנתונים אינם כוללים</Link>
       </p>
     </div>

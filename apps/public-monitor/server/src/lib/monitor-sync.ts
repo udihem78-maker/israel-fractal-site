@@ -1,7 +1,7 @@
 import { pool } from "@workspace/db";
 import { logger } from "./logger";
 import { loadPinnedSnapshot, sealSnapshot, validateSnapshot } from "./public-snapshot";
-import { withSources } from "./monitor-download";
+import { VOTE_SOURCES, withSources } from "./monitor-download";
 import { buildDirectory, addObservations } from "./monitor-directory";
 import { contentFreshness } from "./monitor-freshness";
 import { collectVotes } from "./monitor-votes";
@@ -110,7 +110,10 @@ export function createMonitorSync(
         const prior = state.snapshot
           ? validateSnapshot(state.snapshot)
           : await pinnedSnapshot();
-        const collected = await collectSources(async (files, sources) => {
+        // What the source did not have; recorded with the successful collection.
+        const missing: string[] = [];
+        const collected = await collectSources(async (files, sources, votesAvailable) => {
+          if (!votesAvailable) missing.push("קובצי ההצבעות ההיסטוריים לא היו זמינים במקור, ולכן רישומי ההצבעות לא עודכנו.");
           const now = new Date().toISOString();
           const directory = await collectDirectory(files, now.slice(0, 10));
           const activity = await collectObservations(
@@ -118,7 +121,18 @@ export function createMonitorSync(
             directory,
             now.slice(0, 10),
           );
-          const voting = await collectVoting(files, directory.people.map((p) => p.id), now);
+          if (activity.awaiting_first_events) missing.push(`במקור עדיין אין תצפיות ועדה לכנסת ה־${directory.knesset}.`);
+          // Without the archive keep the votes already stored, with their own
+          // collection date and sources. A person with none stays without a list.
+          const voting = votesAvailable
+            ? await collectVoting(files, directory.people.map((p) => p.id), now)
+            : {
+                votes: new Map(prior.people.flatMap((p) => p.votes ? [[p.id, p.votes] as const] : [])),
+                coverage: prior.voting,
+              };
+          const priorVoteSources = votesAvailable ? {} : Object.fromEntries(
+            VOTE_SOURCES.flatMap((key) => prior.sources[key] ? [[key, prior.sources[key]]] : []),
+          );
           if (
             Date.parse(activity.end) < Date.parse(prior.activity.end) ||
             directory.knesset < prior.knesset ||
@@ -144,10 +158,10 @@ export function createMonitorSync(
           const raw = {
             ...directory,
             activity,
-            sources,
+            sources: { ...sources, ...priorVoteSources },
             fetched_at: now,
             coverage: prior.coverage,
-            people: directory.people.map((p) => ({ ...p, votes: voting.votes.get(p.id) ?? [] })),
+            people: directory.people.map((p) => ({ ...p, votes: voting.votes.get(p.id) ?? (votesAvailable ? [] : undefined) })),
             voting: voting.coverage,
             roster_status: "secondary_source_not_independently_verified",
           };
@@ -168,11 +182,13 @@ export function createMonitorSync(
         const success = new Date();
         // Data, history and success metadata switch together; failures never overwrite the old snapshot.
         await client.query(
-          "UPDATE monitor_sync SET snapshot = $1::jsonb, last_success = $2, next_attempt = $3, last_error = NULL, running = false WHERE id = 1",
+          "UPDATE monitor_sync SET snapshot = $1::jsonb, last_success = $2, next_attempt = $3, last_error = $4, running = false WHERE id = 1",
           [
             JSON.stringify(collected),
             success,
             new Date(success.getTime() + DAY),
+            // Also stops the early recollection of snapshots without votes.
+            missing.length ? ["רשימת האנשים והמשרדים עודכנה.", ...missing].join(" ") : null,
           ],
         );
         logger.info(
