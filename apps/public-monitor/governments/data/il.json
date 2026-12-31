@@ -38,10 +38,10 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
  ],
- "as_of": "2026-12-30",
- "collected_at": "2026-12-30T03:24:53.640Z",
- "source_digest": "4f5d0ff5e0b50530bb701a746f14f6748892e05f8444b362a72e9412b69e31e1",
- "source_changed_on": "2026-12-30",
+ "as_of": "2026-12-31",
+ "collected_at": "2026-12-31T03:24:54.094Z",
+ "source_digest": "7715fab11ba587184776f42e3236b43bc9ab2c1564969c965c2870fd6964fe23",
+ "source_changed_on": "2026-12-31",
  "governments": [
   {
    "number": 0,
@@ -22481,7 +22481,7 @@
    "end": null,
    "active": true,
    "provisional": false,
-   "days": 20,
+   "days": 21,
    "leaders": [
     {
      "person_id": 30836,
@@ -22506,8 +22506,8 @@
     "ministries": 25,
     "handovers": 0,
     "handovers_per_ministry_year": 0,
-    "budget_covered_days": 20,
-    "budget_known_days": 20,
+    "budget_covered_days": 21,
+    "budget_known_days": 21,
     "budget_execution_pct": null,
     "budget_execution_years": [],
     "questions": {
@@ -25830,7 +25830,7 @@
    "years": 6.5,
    "heads": 5,
    "handovers": 4,
-   "continuity": 53.9,
+   "continuity": 54,
    "median_head_days": 315,
    "questions": {
     "questions": 5,
@@ -26197,7 +26197,7 @@
     9,
     38
    ],
-   "years": 77.8,
+   "years": 77.9,
    "heads": 22,
    "handovers": 32,
    "continuity": 66.3,
