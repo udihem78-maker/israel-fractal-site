@@ -38,10 +38,10 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
  ],
- "as_of": "2026-12-31",
- "collected_at": "2026-12-31T03:24:54.094Z",
- "source_digest": "7715fab11ba587184776f42e3236b43bc9ab2c1564969c965c2870fd6964fe23",
- "source_changed_on": "2026-12-31",
+ "as_of": "2027-01-01",
+ "collected_at": "2027-01-01T03:26:38.914Z",
+ "source_digest": "e7a78ed5a6abc334226649832e8013864e54d8145d5cf8fdda3b3636bc2b4c63",
+ "source_changed_on": "2027-01-01",
  "governments": [
   {
    "number": 0,
@@ -22481,7 +22481,7 @@
    "end": null,
    "active": true,
    "provisional": false,
-   "days": 21,
+   "days": 22,
    "leaders": [
     {
      "person_id": 30836,
@@ -22494,7 +22494,7 @@
     "score": null,
     "withheld": "too_early",
     "components": {
-     "tenure": 1.4,
+     "tenure": 1.5,
      "continuity": 100,
      "budget": 100
     }
@@ -22506,8 +22506,8 @@
     "ministries": 25,
     "handovers": 0,
     "handovers_per_ministry_year": 0,
-    "budget_covered_days": 21,
-    "budget_known_days": 21,
+    "budget_covered_days": 22,
+    "budget_known_days": 22,
     "budget_execution_pct": null,
     "budget_execution_years": [],
     "questions": {
@@ -25133,7 +25133,7 @@
     37,
     38
    ],
-   "years": 64.1,
+   "years": 64.2,
    "heads": 31,
    "handovers": 37,
    "continuity": 56.2,
@@ -27460,7 +27460,7 @@
     37,
     38
    ],
-   "years": 3.8,
+   "years": 3.9,
    "heads": 2,
    "handovers": 1,
    "continuity": 77.1,
@@ -30933,6 +30933,13 @@
    "published": "2026-06-16",
    "source": "KNS_Bill",
    "status": "published"
+  },
+  {
+   "fiscal_start": "2027-01-01",
+   "fiscal_end": "2027-12-31",
+   "published": null,
+   "source": null,
+   "status": "unknown"
   }
  ],
  "outcomes": [
@@ -31730,6 +31737,7 @@
   "Budget 1998-01-01: used the full-year act of 1998-03-19; the law register lists 1997-03-19",
   "Budget 2000-01-01: dated from the law register only (2000-03-20)",
   "Budget 2001-01-01: dated from the law register only (2001-05-14)",
-  "Budget 2020-01-01: never_passed"
+  "Budget 2020-01-01: never_passed",
+  "Budget 2027-01-01: unknown"
  ]
 }

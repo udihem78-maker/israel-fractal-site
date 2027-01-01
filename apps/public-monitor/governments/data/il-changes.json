@@ -1,1 +1,8 @@
-[]
+[
+ {
+  "detected_on": "2027-01-01",
+  "type": "budget_law_changed",
+  "fiscal_start": "2027-01-01",
+  "date": null
+ }
+]
